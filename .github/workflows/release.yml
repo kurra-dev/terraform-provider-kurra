@@ -1,0 +1,33 @@
+name: release
+
+# Dormant until a v* tag is pushed, since this provider isn't published
+# anywhere yet (see README.md's Status section). GitHub Releases only:
+# unsigned SHA256SUMS (see .goreleaser.yml's own comment for why),
+# no Terraform Registry publish, so no GPG secret is needed here; the
+# default GITHUB_TOKEN is enough.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  goreleaser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
