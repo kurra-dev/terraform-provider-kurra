@@ -1,0 +1,243 @@
+package provider
+
+import (
+	"context"
+
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+
+	kurraclient "github.com/kurra-dev/terraform-provider-kurra/internal/client"
+)
+
+var (
+	_ resource.Resource                = &upstreamCredentialResource{}
+	_ resource.ResourceWithConfigure   = &upstreamCredentialResource{}
+	_ resource.ResourceWithImportState = &upstreamCredentialResource{}
+)
+
+var upstreamCredentialFieldPaths = map[string]path.Path{
+	"name":        path.Root("name"),
+	"description": path.Root("description"),
+	"scheme":      path.Root("scheme"),
+	"username":    path.Root("username"),
+	"secret":      path.Root("secret"),
+}
+
+func NewUpstreamCredentialResource() resource.Resource {
+	return &upstreamCredentialResource{}
+}
+
+type upstreamCredentialResource struct {
+	client *kurraclient.Client
+}
+
+// upstreamCredentialResourceModel deliberately never populates Secret from
+// kurra: it is write-only and refreshed state must keep it null.
+type upstreamCredentialResourceModel struct {
+	ID            types.String `tfsdk:"id"`
+	TenantID      types.String `tfsdk:"tenant_id"`
+	Name          types.String `tfsdk:"name"`
+	Description   types.String `tfsdk:"description"`
+	Scheme        types.String `tfsdk:"scheme"`
+	Username      types.String `tfsdk:"username"`
+	Secret        types.String `tfsdk:"secret"`
+	SecretVersion types.String `tfsdk:"secret_version"`
+	CreatedAt     types.String `tfsdk:"created_at"`
+	UpdatedAt     types.String `tfsdk:"updated_at"`
+}
+
+func (r *upstreamCredentialResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_upstream_credential"
+}
+
+func (r *upstreamCredentialResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		MarkdownDescription: "Manages a named, tenant-wide credential that mirror registries " +
+			"(`kurra_registry` with `kind = \"mirror\"`) reference through `upstream_credential_id` " +
+			"to authenticate to their upstream. It replaces the per-ecosystem `kurra_credential` " +
+			"of earlier kurra versions. kurra never returns a credential's secret on any read " +
+			"path, so `secret` is a write-only attribute (requires Terraform CLI >= 1.11) and " +
+			"drift on its value can't be detected: to rotate it, change `secret` *and* bump " +
+			"`secret_version`. kurra refuses to delete a credential a registry still references. " +
+			"Requires a `provider \"kurra\"` token belonging to this exact tenant.",
+		Attributes: map[string]schema.Attribute{
+			"id": schema.StringAttribute{
+				Computed:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"tenant_id": schema.StringAttribute{
+				Required:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
+			"name": schema.StringAttribute{
+				Required: true,
+			},
+			"description": schema.StringAttribute{
+				Optional: true,
+			},
+			"scheme": schema.StringAttribute{
+				Required:            true,
+				MarkdownDescription: "`bearer`, `basic`, or `raw`.",
+				Validators:          []validator.String{stringvalidator.OneOf("bearer", "basic", "raw")},
+			},
+			"username": schema.StringAttribute{
+				Optional:            true,
+				MarkdownDescription: "`basic` scheme only.",
+			},
+			"secret": schema.StringAttribute{
+				Required:  true,
+				WriteOnly: true,
+				Sensitive: true,
+				MarkdownDescription: "The bearer token, basic-auth password, or raw auth header " +
+					"value, depending on `scheme`. Never stored in state or returned by kurra on any read.",
+			},
+			"secret_version": schema.StringAttribute{
+				Optional: true,
+				MarkdownDescription: "An arbitrary value (e.g. `\"2\"`) you change whenever you change " +
+					"`secret`, since Terraform can't see changes to a write-only attribute. Any change " +
+					"here makes the next apply send the current `secret` to kurra.",
+			},
+			"created_at": schema.StringAttribute{
+				Computed:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"updated_at": schema.StringAttribute{
+				Computed: true,
+			},
+		},
+	}
+}
+
+func (r *upstreamCredentialResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
+	r.client = configureResourceClient(req, &resp.Diagnostics)
+}
+
+// Create and Update read Secret from req.Config, not req.Plan: a
+// write-only attribute's planned value is always null.
+func (r *upstreamCredentialResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	var plan, config upstreamCredentialResourceModel
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	cred, err := r.client.CreateUpstreamCredential(ctx, plan.TenantID.ValueString(), kurraclient.CreateUpstreamCredentialInput{
+		Name:        plan.Name.ValueString(),
+		Description: plan.Description.ValueString(),
+		Scheme:      plan.Scheme.ValueString(),
+		Username:    plan.Username.ValueString(),
+		Secret:      config.Secret.ValueString(),
+	})
+	if err != nil {
+		addAPIError(&resp.Diagnostics, "Error creating kurra_upstream_credential", err, upstreamCredentialFieldPaths)
+		return
+	}
+
+	model := upstreamCredentialModelFromClient(cred)
+	model.SecretVersion = plan.SecretVersion
+	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
+}
+
+func (r *upstreamCredentialResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	var state upstreamCredentialResourceModel
+	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	cred, err := r.client.GetUpstreamCredential(ctx, state.TenantID.ValueString(), state.ID.ValueString())
+	if kurraclient.IsNotFound(err) {
+		resp.State.RemoveResource(ctx)
+		return
+	}
+	if err != nil {
+		resp.Diagnostics.AddError("Error reading kurra_upstream_credential", err.Error())
+		return
+	}
+
+	model := upstreamCredentialModelFromClient(cred)
+	model.SecretVersion = state.SecretVersion
+	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
+}
+
+func (r *upstreamCredentialResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	var plan, config upstreamCredentialResourceModel
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	resp.Diagnostics.Append(req.Config.Get(ctx, &config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	// PATCH leaves nil fields alone, so an attribute removed from the
+	// config is cleared by sending an explicit empty string. The secret is
+	// always re-sent: it is write-only, so the config is the only source,
+	// and sending the same value again changes nothing.
+	description := plan.Description.ValueString()
+	username := plan.Username.ValueString()
+	cred, err := r.client.UpdateUpstreamCredential(ctx, plan.TenantID.ValueString(), plan.ID.ValueString(), kurraclient.UpdateUpstreamCredentialInput{
+		Name:        plan.Name.ValueStringPointer(),
+		Description: &description,
+		Scheme:      plan.Scheme.ValueStringPointer(),
+		Username:    &username,
+		Secret:      config.Secret.ValueStringPointer(),
+	})
+	if err != nil {
+		addAPIError(&resp.Diagnostics, "Error updating kurra_upstream_credential", err, upstreamCredentialFieldPaths)
+		return
+	}
+
+	model := upstreamCredentialModelFromClient(cred)
+	model.SecretVersion = plan.SecretVersion
+	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
+}
+
+func (r *upstreamCredentialResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	var state upstreamCredentialResourceModel
+	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	err := r.client.DeleteUpstreamCredential(ctx, state.TenantID.ValueString(), state.ID.ValueString())
+	if err != nil && !kurraclient.IsNotFound(err) {
+		resp.Diagnostics.AddError("Error deleting kurra_upstream_credential", err.Error())
+	}
+}
+
+// ImportState cannot recover Secret; acceptance tests for this resource
+// must use ImportStateVerifyIgnore: []string{"secret", "secret_version"}.
+func (r *upstreamCredentialResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	parts, ok := splitImportID(req.ID, 2)
+	if !ok {
+		resp.Diagnostics.AddError("Unexpected Import Identifier", `Expected import identifier of the form "tenant_id/credential_id", got: `+req.ID)
+		return
+	}
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("tenant_id"), parts[0])...)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
+}
+
+func upstreamCredentialModelFromClient(cr *kurraclient.UpstreamCredential) upstreamCredentialResourceModel {
+	model := upstreamCredentialResourceModel{
+		ID:        types.StringValue(cr.ID),
+		TenantID:  types.StringValue(cr.TenantID),
+		Name:      types.StringValue(cr.Name),
+		Scheme:    types.StringValue(cr.Scheme),
+		Secret:    types.StringNull(),
+		CreatedAt: types.StringValue(cr.CreatedAt),
+		UpdatedAt: types.StringValue(cr.UpdatedAt),
+	}
+	if cr.Description != "" {
+		model.Description = types.StringValue(cr.Description)
+	}
+	if cr.Username != "" {
+		model.Username = types.StringValue(cr.Username)
+	}
+	return model
+}

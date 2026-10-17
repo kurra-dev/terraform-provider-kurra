@@ -1,0 +1,21 @@
+name: Feature or resource request
+description: Ask for a new resource, data source or attribute
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to manage?
+      description: The kurra API endpoint(s) involved, if you know them, and what you do by hand today.
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: What would the configuration look like?
+      render: hcl
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Enterprise entitlement needed? Anything that can't be updated in place?

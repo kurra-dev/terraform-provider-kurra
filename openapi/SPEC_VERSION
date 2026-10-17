@@ -1,0 +1,21 @@
+kurra-dev/kurra@6efca310 (main) plus the unmerged request-optionality fix
+(branch fix/request-optional-fields; enterprise submodule 8f36002 plus local
+edits). Re-pin to the merge commit once that change lands.
+docs/openapi/swagger.yaml, REGENERATED (not copied) from that tree
+
+Produced with kurra's own `make openapi-gen EDITION=enterprise` invocation
+(swag init with --requiredByDefault) so it includes the routes that live in the
+enterprise/ submodule. Bump by regenerating the same way (or re-copying once
+kurra's committed spec is current), update the SHAs above, and run
+`make generate`. No edits are made to the spec itself.
+
+kurra's spec marks a request field required unless its struct tag carries
+`omitempty`, and the generated client sends every required field. The request
+fields that kurra treats as optional (PATCH bodies, defaulted creates) must
+therefore carry `omitempty` upstream, or this client sends "" / 0 / false for
+them; internal/client's omit-when-unset tests catch a regression.
+
+`make generate` runs swagger2openapi with --patch: kurra's annotations for
+POST .../tenants/{tenant_id}/restore leave `required: true` off a path
+parameter, which the tool reports as "Patchable". Path parameters are always
+required, so the patch is a no-op in effect.

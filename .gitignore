@@ -1,0 +1,5 @@
+/terraform-provider-kurra
+/dist/
+.DS_Store
+openapi/.openapi3.tmp.yaml
+coverage.out
