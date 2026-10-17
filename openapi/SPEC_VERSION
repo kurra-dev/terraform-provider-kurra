@@ -1,12 +1,10 @@
-kurra-dev/kurra@6efca310 (main) plus the unmerged request-optionality fix
-(branch fix/request-optional-fields; enterprise submodule 8f36002 plus local
-edits). Re-pin to the merge commit once that change lands.
-docs/openapi/swagger.yaml, REGENERATED (not copied) from that tree
+kurra-dev/kurra@0313ae69 (main; enterprise submodule b606a63)
+docs/openapi/swagger.yaml, copied from that commit
 
-Produced with kurra's own `make openapi-gen EDITION=enterprise` invocation
-(swag init with --requiredByDefault) so it includes the routes that live in the
-enterprise/ submodule. Bump by regenerating the same way (or re-copying once
-kurra's committed spec is current), update the SHAs above, and run
+Produced by kurra's own `make openapi-gen EDITION=enterprise` invocation
+(swag init with --requiredByDefault), so it includes the routes that live in
+the enterprise/ submodule. Bump by re-copying kurra's committed spec once it is
+current (or regenerating it the same way), update the SHAs above, and run
 `make generate`. No edits are made to the spec itself.
 
 kurra's spec marks a request field required unless its struct tag carries
