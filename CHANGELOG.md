@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- **Tracks kurra `6efca310`** (main) plus kurra's request-optionality fix.
-  `data.kurra_artifacts` packages gain a computed `hosted` attribute (true for
+- **Tracks kurra `0313ae69`** (main), which includes the request-optionality
+  fix. `data.kurra_artifacts` packages gain a computed `hosted` attribute (true for
   a package published to a hosted registry). The new `GET /discovery` and
   tenant purge endpoints are deliberately not exposed: purge is an irreversible
   asynchronous operation that doesn't fit Terraform's model.
