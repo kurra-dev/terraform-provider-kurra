@@ -28,11 +28,11 @@ import (
 // Ensure KurraProvider satisfies the expected interfaces.
 var _ provider.Provider = &KurraProvider{}
 
-// tokenPattern matches kurra's bearer-token format ("cg_" + 64 hex
+// tokenPattern matches kurra's bearer-token format ("kurra_" + 64 hex
 // chars, per kurra's internal/auth/auth.go). Checked client-side purely
-// to turn an obviously-malformed token into a clear config-time error
+// to turn an obviously-malformed token into a clear config-time warning
 // instead of a bare 401 from the server.
-var tokenPattern = regexp.MustCompile(`^cg_[0-9a-f]{64}$`)
+var tokenPattern = regexp.MustCompile(`^kurra_[0-9a-f]{64}$`)
 
 // KurraProvider is the kurra Terraform provider implementation.
 type KurraProvider struct {
@@ -84,8 +84,8 @@ func (p *KurraProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp
 			"token": schema.StringAttribute{
 				Optional:  true,
 				Sensitive: true,
-				MarkdownDescription: "Bearer token for kurra's admin API (format `cg_<64 hex " +
-					"chars>`, minted via `POST /api/v1/tenants/{tenant_id}/tokens` or printed once " +
+				MarkdownDescription: "Bearer token for kurra's admin API (format `kurra_<64 hex " +
+					"chars>`, minted via `POST /api/v1/me/tokens` or printed once " +
 					"by a fresh deployment's bootstrap). Falls back to the `KURRA_TOKEN` " +
 					"environment variable if unset. See this provider's top-level description for " +
 					"which resources a given token's scope can manage.",
@@ -154,7 +154,7 @@ func (p *KurraProvider) Configure(ctx context.Context, req provider.ConfigureReq
 		resp.Diagnostics.AddAttributeWarning(
 			path.Root("token"),
 			"Unexpected kurra token format",
-			fmt.Sprintf("Expected a token of the form cg_<64 hex characters>; proceeding anyway "+
+			fmt.Sprintf("Expected a token of the form kurra_<64 hex characters>; proceeding anyway "+
 				"in case kurra's token format has changed since this provider (v%s) was built. "+
 				"Requests will fail with a 401 if the token is actually invalid.", p.version),
 		)

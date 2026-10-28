@@ -15,7 +15,7 @@ import (
 // object is gone or the API is down.
 
 // validToken0 is the token fakeProviderConfig configures.
-var validToken0 = "cg_" + strings.Repeat("0", 64)
+var validToken0 = "kurra_" + strings.Repeat("0", 64)
 
 const spConfig = `
 resource "kurra_service_principal" "sp" {

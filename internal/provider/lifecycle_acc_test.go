@@ -26,7 +26,7 @@ func fakeProviderConfig(url string) string {
 	return fmt.Sprintf(`
 provider "kurra" {
   endpoint = %q
-  token    = "cg_%s"
+  token    = "kurra_%s"
 }
 `, url, strings.Repeat("0", 64))
 }
