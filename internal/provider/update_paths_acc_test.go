@@ -93,6 +93,8 @@ resource "kurra_upstream_credential" "c" {
   scheme    = "basic"
   username  = "bot"
   secret    = "pw"
+
+  allowed_upstreams = ["https://registry-1.docker.io/"]
 }
 
 resource "kurra_registry" "m" {
@@ -143,6 +145,8 @@ resource "kurra_upstream_credential" "c" {
   tenant_id = "tenant_1"
   secret    = "pw"
   %s
+
+  allowed_upstreams = ["https://registry-1.docker.io/"]
 }
 `, body)
 	}

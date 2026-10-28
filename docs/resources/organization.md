@@ -37,4 +37,3 @@ resource "kurra_organization" "this" {
 ### Read-Only
 
 - `created_at` (String) RFC 3339 creation timestamp.
-- `max_tenants` (Number) The organization's tenant quota.

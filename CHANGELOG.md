@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+- **Tracks kurra `b4bc665c`** (main). Breaking, but this provider is still
+  unreleased:
+  - `kurra_upstream_credential`: new required `allowed_upstreams` (1 to 25
+    upstream URL prefixes the credential may be sent to); kurra now rejects a
+    create without it.
+  - `kurra_license_policy`: new `unknown_action` (`block`, the default, or
+    `allow`) for packages whose license cannot be read.
+  - `kurra_tenant`: `max_upstreams` is gone (kurra removed it).
+  - `kurra_organization`: `max_tenants` is gone (kurra no longer returns it on
+    the organization; the limit is `max_tenants` on `data.kurra_entitlements`).
+  - `data.kurra_entitlements`: `max_upstreams`, `hosted_registry`,
+    `osv_proactive_sync`, `private_network_allowlist` and `private_registry`
+    are gone; new `max_mirrors`, `max_hosted_registries` and
+    `max_registry_hostnames`.
+  - `kurra_registry`: custom hostnames. `hostname` is settable on create (for
+    docker, terraform and OCI helm registries) and `slug` is now optional when
+    it is given (kurra derives it). Changing `hostname` later makes the new
+    host the primary in place; the previous primary keeps serving. New
+    computed `hostnames` lists every host, primary first.
+  - `data.kurra_security_advisories`: each package row gains `worst_epss`,
+    `kev_count`, `kev_ransomware` and `worst_kev` (CISA Known Exploited
+    Vulnerabilities), and each advisory gains `epss`.
+  - Not exposed: releasing a non-primary registry hostname
+    (`DELETE /tenants/{id}/registry-hostnames/{hostname}`), and signature keys
+    (the `cosign` and `notation` key types), because the provider has no
+    signing-key resource.
+
 - **Tracks kurra `0313ae69`** (main), which includes the request-optionality
   fix. `data.kurra_artifacts` packages gain a computed `hosted` attribute (true for
   a package published to a hosted registry). The new `GET /discovery` and

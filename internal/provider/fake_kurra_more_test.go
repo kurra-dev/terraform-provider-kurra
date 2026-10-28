@@ -3,6 +3,7 @@ package provider
 import (
 	"encoding/json"
 	"net/http"
+	"sort"
 	"strings"
 )
 
@@ -71,7 +72,7 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 			if !ok {
 				// Organizations are bootstrap-created in kurra; the fake has
 				// one per id on first touch.
-				org = map[string]any{"id": scope, "name": "acme", "max_tenants": 5, "created_at": "2026-01-01T00:00:00Z"}
+				org = map[string]any{"id": scope, "name": "acme", "created_at": "2026-01-01T00:00:00Z"}
 				c("orgs")[scope] = org
 			}
 			switch r.Method {
@@ -103,7 +104,7 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 				if slug == nil || slug == "" {
 					slug = "derived-" + id // kurra derives one from the name with a random suffix
 				}
-				t := map[string]any{"id": id, "organization_id": scope, "name": body["name"], "slug": slug, "max_upstreams": 10, "created_at": "2026-01-01T00:00:00Z", "_scope": scope}
+				t := map[string]any{"id": id, "organization_id": scope, "name": body["name"], "slug": slug, "created_at": "2026-01-01T00:00:00Z", "_scope": scope}
 				c("tenants")[id] = t
 				reply(201, view(t))
 			case r.Method == http.MethodGet && len(rest) == 1:
@@ -166,7 +167,7 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 			case r.Method == http.MethodPost && len(rest) == 1:
 				id := f.id("cred")
 				m := map[string]any{"id": id, "tenant_id": scope, "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z", "registries": []any{}}
-				merge(m, body, "name", "scheme", "username", "description")
+				merge(m, body, "name", "scheme", "username", "description", "allowed_upstreams")
 				c("creds")[id] = m
 				c("credsecret")[id] = map[string]any{"secret": body["secret"]}
 				reply(201, m)
@@ -180,7 +181,7 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 				case http.MethodGet:
 					reply(200, m)
 				case http.MethodPatch:
-					merge(m, body, "name", "scheme", "username", "description")
+					merge(m, body, "name", "scheme", "username", "description", "allowed_upstreams")
 					if sec, ok := body["secret"]; ok {
 						c("credsecret")[rest[1]] = map[string]any{"secret": sec}
 						m["secret_rotated_at"] = "2026-02-01T00:00:00Z"
@@ -247,7 +248,7 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 		case rest[0] == "license-policy" && len(rest) == 1:
 			switch r.Method {
 			case http.MethodPut:
-				c("license")[scope] = map[string]any{"mode": body["mode"], "expressions": body["expressions"], "updated_at": "2026-01-01T00:00:00Z", "updated_by": "user_1"}
+				c("license")[scope] = map[string]any{"mode": body["mode"], "expressions": body["expressions"], "unknown_action": body["unknown_action"], "updated_at": "2026-01-01T00:00:00Z", "updated_by": "user_1"}
 				reply(200, c("license")[scope])
 			case http.MethodGet:
 				if m, ok := c("license")[scope]; ok {
@@ -337,7 +338,20 @@ func (f *fakeKurra) registryRoutes(w http.ResponseWriter, r *http.Request, tenan
 				m[k] = v
 			}
 		}
-		m["display_name"] = body["slug"]
+		if h, _ := body["hostname"].(string); h != "" {
+			// kurra derives the slug from the hostname when none is given, and
+			// keeps the platform host serving next to the custom one.
+			if body["slug"] == nil || body["slug"] == "" {
+				m["slug"] = strings.ReplaceAll(h, ".", "-")
+			}
+			m["addressing"] = "hostname"
+			m["hostname"] = h
+			m["hostnames"] = []any{
+				map[string]any{"hostname": h, "kind": "custom", "primary": true, "created_at": "2026-01-01T00:00:00Z"},
+				map[string]any{"hostname": m["slug"].(string) + ".registry.example.com", "kind": "platform", "primary": false, "created_at": "2026-01-01T00:00:00Z"},
+			}
+		}
+		m["display_name"] = m["slug"]
 		if v, ok := body["display_name"]; ok {
 			m["display_name"] = v
 		}
@@ -380,6 +394,33 @@ func (f *fakeKurra) registryRoutes(w http.ResponseWriter, r *http.Request, tenan
 			case http.MethodGet:
 				reply(200, m)
 			case http.MethodPatch:
+				if h, ok := body["hostname"].(string); ok {
+					// A primary-hostname change is the only field of its request
+					// and must be confirmed.
+					if len(body) != 2 || body["confirm_hostname_change"] != h {
+						reply(422, map[string]any{"error": map[string]any{"code": "validation_error", "message": "hostname must be the only field and be confirmed"}})
+						return true
+					}
+					hosts, _ := m["hostnames"].([]any)
+					found := false
+					for _, e := range hosts {
+						e := e.(map[string]any)
+						e["primary"] = e["hostname"] == h
+						found = found || e["primary"] == true
+					}
+					if !found {
+						hosts = append(hosts, map[string]any{"hostname": h, "kind": "custom", "primary": true, "created_at": "2026-01-01T00:00:00Z"})
+					}
+					// primary first
+					sort.SliceStable(hosts, func(i, j int) bool {
+						return hosts[i].(map[string]any)["primary"] == true && hosts[j].(map[string]any)["primary"] != true
+					})
+					m["hostnames"] = hosts
+					m["hostname"] = h
+					m["updated_at"] = "2026-02-01T00:00:00Z"
+					reply(200, m)
+					return true
+				}
 				for _, k := range []string{"display_name", "upstream_url", "upstream_credential_id", "strict_mode", "retention_days", "settings"} {
 					if v, ok := body[k]; ok {
 						if k == "upstream_credential_id" && v == "" {

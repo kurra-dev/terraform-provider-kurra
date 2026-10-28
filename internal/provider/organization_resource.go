@@ -28,10 +28,9 @@ type organizationResource struct {
 }
 
 type organizationResourceModel struct {
-	ID         types.String `tfsdk:"id"`
-	Name       types.String `tfsdk:"name"`
-	MaxTenants types.Int64  `tfsdk:"max_tenants"`
-	CreatedAt  types.String `tfsdk:"created_at"`
+	ID        types.String `tfsdk:"id"`
+	Name      types.String `tfsdk:"name"`
+	CreatedAt types.String `tfsdk:"created_at"`
 }
 
 func (r *organizationResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -54,10 +53,6 @@ func (r *organizationResource) Schema(_ context.Context, _ resource.SchemaReques
 			"name": schema.StringAttribute{
 				Required:            true,
 				MarkdownDescription: "The organization's display name.",
-			},
-			"max_tenants": schema.Int64Attribute{
-				Computed:            true,
-				MarkdownDescription: "The organization's tenant quota.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:            true,
@@ -135,9 +130,8 @@ func (r *organizationResource) ImportState(ctx context.Context, req resource.Imp
 
 func organizationModelFromClient(o *kurraclient.Organization) organizationResourceModel {
 	return organizationResourceModel{
-		ID:         types.StringValue(o.ID),
-		Name:       types.StringValue(o.Name),
-		MaxTenants: types.Int64Value(int64(o.MaxTenants)),
-		CreatedAt:  types.StringValue(o.CreatedAt),
+		ID:        types.StringValue(o.ID),
+		Name:      types.StringValue(o.Name),
+		CreatedAt: types.StringValue(o.CreatedAt),
 	}
 }

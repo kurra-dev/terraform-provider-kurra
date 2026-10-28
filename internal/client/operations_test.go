@@ -126,7 +126,7 @@ func operations() []op {
 		{"DeleteRole", "DELETE", t + "/roles/" + id, 204, ``, func(c *Client, ctx context.Context) error { return c.DeleteRole(ctx, ten, id) }},
 
 		{"SetLicensePolicy", "PUT", t + "/license-policy", 200, ``, func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.SetLicensePolicy(ctx, ten, "deny", []string{"GPL-3.0-only"}))
+			return ignoreResult(c.SetLicensePolicy(ctx, ten, "deny", "block", []string{"GPL-3.0-only"}))
 		}},
 		{"GetLicensePolicy", "GET", t + "/license-policy", 200, ``, func(c *Client, ctx context.Context) error { return ignoreResult(c.GetLicensePolicy(ctx, ten)) }},
 		{"DeleteLicensePolicy", "DELETE", t + "/license-policy", 204, ``, func(c *Client, ctx context.Context) error { return c.DeleteLicensePolicy(ctx, ten) }},

@@ -19,8 +19,10 @@ type UpstreamCredential struct {
 	Description string
 	Scheme      string
 	Username    string
-	CreatedAt   string
-	UpdatedAt   string
+	// AllowedUpstreams are the upstream URL prefixes the credential may be sent to.
+	AllowedUpstreams []string
+	CreatedAt        string
+	UpdatedAt        string
 }
 
 // CreateUpstreamCredentialInput carries Secret, which UpstreamCredential
@@ -31,15 +33,18 @@ type CreateUpstreamCredentialInput struct {
 	Scheme      string
 	Username    string
 	Secret      string
+	// AllowedUpstreams is required by kurra: 1 to 25 upstream URL prefixes.
+	AllowedUpstreams []string
 }
 
 // UpdateUpstreamCredentialInput is a PATCH: nil leaves a field unchanged.
 type UpdateUpstreamCredentialInput struct {
-	Name        *string
-	Description *string
-	Scheme      *string
-	Username    *string
-	Secret      *string
+	Name             *string
+	Description      *string
+	Scheme           *string
+	Username         *string
+	Secret           *string
+	AllowedUpstreams *[]string
 }
 
 func (c *Client) CreateUpstreamCredential(ctx context.Context, tenantID string, in CreateUpstreamCredentialInput) (*UpstreamCredential, error) {
@@ -49,6 +54,8 @@ func (c *Client) CreateUpstreamCredential(ctx context.Context, tenantID string, 
 		Scheme:      in.Scheme,
 		Username:    optString(in.Username),
 		Secret:      in.Secret,
+
+		AllowedUpstreams: in.AllowedUpstreams,
 	})
 	if err != nil {
 		return nil, err
@@ -77,6 +84,8 @@ func (c *Client) UpdateUpstreamCredential(ctx context.Context, tenantID, credent
 		Scheme:      in.Scheme,
 		Username:    in.Username,
 		Secret:      in.Secret,
+
+		AllowedUpstreams: in.AllowedUpstreams,
 	})
 	if err != nil {
 		return nil, err
@@ -108,7 +117,9 @@ func upstreamCredentialFromGen(cr *gen.UpstreamCredential) *UpstreamCredential {
 		Description: deref(cr.Description),
 		Scheme:      cr.Scheme,
 		Username:    deref(cr.Username),
-		CreatedAt:   cr.CreatedAt,
-		UpdatedAt:   cr.UpdatedAt,
+
+		AllowedUpstreams: cr.AllowedUpstreams,
+		CreatedAt:        cr.CreatedAt,
+		UpdatedAt:        cr.UpdatedAt,
 	}
 }

@@ -26,6 +26,7 @@ func TestCreateUpstreamCredential_SecretNeverComesBack(t *testing.T) {
 
 	got, err := c.CreateUpstreamCredential(t.Context(), "tenant_1", CreateUpstreamCredentialInput{
 		Name: "hub", Scheme: "basic", Username: "ci", Secret: "super-secret",
+		AllowedUpstreams: []string{"https://registry-1.docker.io/"},
 	})
 	if err != nil {
 		t.Fatalf("CreateUpstreamCredential: %v", err)
@@ -38,6 +39,9 @@ func TestCreateUpstreamCredential_SecretNeverComesBack(t *testing.T) {
 	}
 	if _, present := gotBody["description"]; present {
 		t.Errorf("unset description was sent: %+v", gotBody)
+	}
+	if got, _ := gotBody["allowed_upstreams"].([]any); len(got) != 1 {
+		t.Errorf("request body did not carry allowed_upstreams: %+v", gotBody)
 	}
 }
 

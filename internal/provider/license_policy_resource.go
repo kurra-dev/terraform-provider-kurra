@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -35,8 +36,10 @@ type licensePolicyResourceModel struct {
 	TenantID    types.String `tfsdk:"tenant_id"`
 	Mode        types.String `tfsdk:"mode"`
 	Expressions types.Set    `tfsdk:"expressions"`
-	UpdatedBy   types.String `tfsdk:"updated_by"`
-	UpdatedAt   types.String `tfsdk:"updated_at"`
+	// UnknownAction is what happens to a package whose license cannot be read.
+	UnknownAction types.String `tfsdk:"unknown_action"`
+	UpdatedBy     types.String `tfsdk:"updated_by"`
+	UpdatedAt     types.String `tfsdk:"updated_at"`
 }
 
 func (r *licensePolicyResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -64,7 +67,15 @@ func (r *licensePolicyResource) Schema(_ context.Context, _ resource.SchemaReque
 			"expressions": schema.SetAttribute{
 				Required:            true,
 				ElementType:         types.StringType,
-				MarkdownDescription: "SPDX license expressions, e.g. `\"MIT\"`, `\"GPL-3.0-only\"`.",
+				MarkdownDescription: "SPDX license expressions, e.g. `\"MIT\"`, `\"GPL-3.0-only\"`. One license per item (no `AND`/`OR`); matching ignores letter case.",
+			},
+			"unknown_action": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				Default:  stringdefault.StaticString("block"),
+				MarkdownDescription: "What happens to a package whose license cannot be read or is not a license kurra " +
+					"understands: `block` (the default) or `allow`.",
+				Validators: []validator.String{stringvalidator.OneOf("block", "allow")},
 			},
 			"updated_by": schema.StringAttribute{
 				Computed:            true,
@@ -104,7 +115,7 @@ func (r *licensePolicyResource) upsert(ctx context.Context, plan tfsdk.Plan, sta
 		return
 	}
 
-	p, err := r.client.SetLicensePolicy(ctx, planModel.TenantID.ValueString(), planModel.Mode.ValueString(), expressions)
+	p, err := r.client.SetLicensePolicy(ctx, planModel.TenantID.ValueString(), planModel.Mode.ValueString(), planModel.UnknownAction.ValueString(), expressions)
 	if err != nil {
 		diags.AddError(errSummary, err.Error())
 		return
@@ -163,10 +174,11 @@ func (r *licensePolicyResource) ImportState(ctx context.Context, req resource.Im
 func licensePolicyModelFromClient(ctx context.Context, p *kurraclient.LicensePolicy) (licensePolicyResourceModel, diag.Diagnostics) {
 	expressions, diags := types.SetValueFrom(ctx, types.StringType, p.Expressions)
 	model := licensePolicyResourceModel{
-		TenantID:    types.StringValue(p.TenantID),
-		Mode:        types.StringValue(p.Mode),
-		Expressions: expressions,
-		UpdatedAt:   types.StringValue(p.UpdatedAt),
+		TenantID:      types.StringValue(p.TenantID),
+		Mode:          types.StringValue(p.Mode),
+		Expressions:   expressions,
+		UnknownAction: types.StringValue(p.UnknownAction),
+		UpdatedAt:     types.StringValue(p.UpdatedAt),
 	}
 	if p.UpdatedBy != "" {
 		model.UpdatedBy = types.StringValue(p.UpdatedBy)

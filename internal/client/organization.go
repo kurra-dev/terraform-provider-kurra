@@ -12,10 +12,9 @@ import (
 // timestamp convention) rather than parsed to time.Time, matching the
 // generated client's own field type.
 type Organization struct {
-	ID         string
-	Name       string
-	MaxTenants int
-	CreatedAt  string
+	ID        string
+	Name      string
+	CreatedAt string
 }
 
 // GetOrganization fetches org_id's own record. There is deliberately no
@@ -52,9 +51,8 @@ func (c *Client) UpdateOrganization(ctx context.Context, orgID, name string) (*O
 
 func organizationFromGen(o *gen.Organization) *Organization {
 	return &Organization{
-		ID:         o.Id,
-		Name:       o.Name,
-		MaxTenants: o.MaxTenants,
-		CreatedAt:  o.CreatedAt,
+		ID:        o.Id,
+		Name:      o.Name,
+		CreatedAt: o.CreatedAt,
 	}
 }

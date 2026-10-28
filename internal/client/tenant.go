@@ -13,7 +13,6 @@ type Tenant struct {
 	OrganizationID string
 	Name           string
 	Slug           string
-	MaxUpstreams   int
 	CreatedAt      string
 }
 
@@ -45,7 +44,7 @@ func (c *Client) CreateTenant(ctx context.Context, orgID, name, slug, grantCreat
 	ct := resp.JSON201
 	return &Tenant{
 		ID: ct.Id, OrganizationID: ct.OrganizationId, Name: ct.Name, Slug: ct.Slug,
-		MaxUpstreams: ct.MaxUpstreams, CreatedAt: ct.CreatedAt,
+		CreatedAt: ct.CreatedAt,
 	}, nil
 }
 
@@ -124,13 +123,13 @@ func (c *Client) DeleteTenant(ctx context.Context, orgID, tenantID string) error
 func orgTenantFromGen(t *gen.OrgTenant) *Tenant {
 	return &Tenant{
 		ID: t.Id, OrganizationID: t.OrganizationId, Name: t.Name, Slug: t.Slug,
-		MaxUpstreams: t.MaxUpstreams, CreatedAt: t.CreatedAt,
+		CreatedAt: t.CreatedAt,
 	}
 }
 
 func tenantFromGen(t *gen.Tenant) *Tenant {
 	return &Tenant{
 		ID: t.Id, OrganizationID: t.OrganizationId, Name: t.Name, Slug: t.Slug,
-		MaxUpstreams: t.MaxUpstreams, CreatedAt: t.CreatedAt,
+		CreatedAt: t.CreatedAt,
 	}
 }

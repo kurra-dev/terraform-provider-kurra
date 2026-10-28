@@ -83,14 +83,15 @@ resource "kurra_registry" "charts" {
 
 - `ecosystem` (String) One of `npm`, `pypi`, `maven`, `nuget`, `go`, `cargo`, `rubygems`, `composer`, `terraform`, `apt`, `rpm`, `apk`, `docker`, `helm`.
 - `kind` (String) `mirror` or `hosted`.
-- `slug` (String) The registry's URL-safe name; it appears in its path or hostname. Immutable and never reused, even after the registry is removed.
 - `tenant_id` (String)
 
 ### Optional
 
 - `display_name` (String) Human-readable name; defaults to the slug.
+- `hostname` (String) The primary public host of a hostname-addressed registry (docker, terraform, OCI helm); empty otherwise. Set at creation, it becomes the primary host and the platform host `<slug>.<registry base domain>` keeps serving. A name under the registry base domain must be one label; any other name must be one the deployment can verify (a CNAME to the platform host) and counts against the registry's custom hostname limit (see `max_registry_hostnames` in `data.kurra_entitlements`). Changing it later makes the new host the primary (adding it first if needed); the previous primary keeps serving, since clients and lockfiles record the address.
 - `retention_days` (Number) How long the registry stays restorable after it is removed, 1 to 3650. kurra defaults to 30.
 - `settings` (String) A JSON object (use `jsonencode(...)`) of kind- and ecosystem-specific settings, e.g. `{ attestations = "require-valid" }` for a hosted PyPI registry, `{ blob_fetch_mode = "direct" }` for a Docker mirror, or `{ oci = true }` for a Helm registry; every registry also accepts `delivery_mode` (`proxy` or `redirect`, which needs a tenant bucket that `can_presign`). Replaces the whole settings object on update. See kurra's API reference for the full list; kurra validates it server-side.
+- `slug` (String) The registry's URL-safe name; it appears in its path or hostname. Immutable and never reused, even after the registry is removed. Required unless `hostname` is given, which derives it (the hostname with its dots turned to hyphens).
 - `strict_mode` (Boolean) `hosted` registries only; null for a mirror. When true (kurra's default), only names covered by a reservation of this registry can be published.
 - `upstream_credential_id` (String) A `kurra_upstream_credential` id the mirror authenticates upstream with. Unsetting it detaches the credential.
 - `upstream_url` (String) Required for a `mirror`, not allowed for a `hosted` registry. Checked against kurra's private-network rules (see `kurra_network_allowlist_entry`).
@@ -100,7 +101,7 @@ resource "kurra_registry" "charts" {
 - `addressing` (String) `path` or `hostname`: how clients reach the registry (decided by `ecosystem` and `settings`).
 - `created_at` (String)
 - `credential_recommended` (Boolean) True for a Docker Hub mirror with no upstream credential: it still works, but on the anonymous pull limit shared by every anonymous caller of the same egress address.
-- `hostname` (String) The full public host for hostname-addressed registries (docker, terraform, OCI helm); empty otherwise.
+- `hostnames` (List of String) Every host the registry is served on, the primary first.
 - `id` (String) The ID of this resource.
 - `state` (String) `active`, `removed` or `purged`. A registry that is no longer `active` is dropped from Terraform state on refresh.
 - `updated_at` (String)

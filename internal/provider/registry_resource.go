@@ -38,6 +38,7 @@ var registryFieldPaths = map[string]path.Path{
 	"ecosystem":              path.Root("ecosystem"),
 	"kind":                   path.Root("kind"),
 	"slug":                   path.Root("slug"),
+	"hostname":               path.Root("hostname"),
 	"display_name":           path.Root("display_name"),
 	"upstream_url":           path.Root("upstream_url"),
 	"upstream_credential_id": path.Root("upstream_credential_id"),
@@ -68,6 +69,7 @@ type registryResourceModel struct {
 	Settings              types.String `tfsdk:"settings"`
 	Addressing            types.String `tfsdk:"addressing"`
 	Hostname              types.String `tfsdk:"hostname"`
+	Hostnames             types.List   `tfsdk:"hostnames"`
 	State                 types.String `tfsdk:"state"`
 	Warnings              types.List   `tfsdk:"warnings"`
 	CredentialRecommended types.Bool   `tfsdk:"credential_recommended"`
@@ -115,10 +117,17 @@ func (r *registryResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"slug": schema.StringAttribute{
-				Required: true,
+				Optional: true,
+				Computed: true,
 				MarkdownDescription: "The registry's URL-safe name; it appears in its path or " +
-					"hostname. Immutable and never reused, even after the registry is removed.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+					"hostname. Immutable and never reused, even after the registry is removed. " +
+					"Required unless `hostname` is given, which derives it (the hostname with its " +
+					"dots turned to hyphens).",
+				Validators: []validator.String{stringvalidator.AtLeastOneOf(path.MatchRoot("hostname"))},
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+					stringplanmodifier.RequiresReplace(),
+				},
 			},
 			"display_name": schema.StringAttribute{
 				Optional:            true,
@@ -164,9 +173,22 @@ func (r *registryResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"hostname": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				MarkdownDescription: "The primary public host of a hostname-addressed registry (docker, terraform, " +
+					"OCI helm); empty otherwise. Set at creation, it becomes the primary host and the platform " +
+					"host `<slug>.<registry base domain>` keeps serving. A name under the registry base domain " +
+					"must be one label; any other name must be one the deployment can verify (a CNAME to the " +
+					"platform host) and counts against the registry's custom hostname limit (see " +
+					"`max_registry_hostnames` in `data.kurra_entitlements`). Changing it later makes the new " +
+					"host the primary (adding it first if needed); the previous primary keeps serving, since " +
+					"clients and lockfiles record the address.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"hostnames": schema.ListAttribute{
 				Computed:            true,
-				MarkdownDescription: "The full public host for hostname-addressed registries (docker, terraform, OCI helm); empty otherwise.",
-				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+				ElementType:         types.StringType,
+				MarkdownDescription: "Every host the registry is served on, the primary first.",
 			},
 			"state": schema.StringAttribute{
 				Computed:            true,
@@ -208,6 +230,7 @@ func (r *registryResource) Create(ctx context.Context, req resource.CreateReques
 		Ecosystem:            plan.Ecosystem.ValueString(),
 		Kind:                 plan.Kind.ValueString(),
 		Slug:                 plan.Slug.ValueString(),
+		Hostname:             plan.Hostname.ValueString(),
 		DisplayName:          plan.DisplayName.ValueString(),
 		UpstreamURL:          plan.UpstreamURL.ValueString(),
 		UpstreamCredentialID: plan.UpstreamCredentialID.ValueString(),
@@ -311,6 +334,15 @@ func (r *registryResource) Update(ctx context.Context, req resource.UpdateReques
 		addAPIError(&resp.Diagnostics, "Error updating kurra_registry", err, registryFieldPaths)
 		return
 	}
+	// A primary-hostname change must be the only field of its request, so it
+	// is a second call after the rest of the update.
+	if h := plan.Hostname; !h.IsNull() && !h.IsUnknown() && h.ValueString() != "" && h.ValueString() != reg.Hostname {
+		reg, err = r.client.SetRegistryPrimaryHostname(ctx, plan.TenantID.ValueString(), plan.ID.ValueString(), h.ValueString())
+		if err != nil {
+			addAPIError(&resp.Diagnostics, "Error changing the primary hostname of kurra_registry", err, registryFieldPaths)
+			return
+		}
+	}
 
 	model, diags := registryModelFromClient(ctx, reg, plan.Settings)
 	resp.Diagnostics.Append(diags...)
@@ -351,7 +383,10 @@ func (r *registryResource) ImportState(ctx context.Context, req resource.ImportS
 // formatting or key-order differences never show up as drift.
 func registryModelFromClient(ctx context.Context, r *kurraclient.Registry, priorSettings types.String) (registryResourceModel, diag.Diagnostics) {
 	warnings, diags := types.ListValueFrom(ctx, types.StringType, r.Warnings)
+	hostnames, hostDiags := types.ListValueFrom(ctx, types.StringType, r.Hostnames)
+	diags.Append(hostDiags...)
 	model := registryResourceModel{
+		Hostnames:             hostnames,
 		ID:                    types.StringValue(r.ID),
 		TenantID:              types.StringValue(r.TenantID),
 		Ecosystem:             types.StringValue(r.Ecosystem),

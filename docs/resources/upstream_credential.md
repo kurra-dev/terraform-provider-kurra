@@ -20,6 +20,9 @@ resource "kurra_upstream_credential" "npm" {
   scheme    = "bearer"
   secret    = var.npm_token # write-only: never read back or stored in state
 
+  # The upstream URL prefixes this credential may be sent to (1 to 25).
+  allowed_upstreams = ["https://registry.npmjs.org/"]
+
   # Terraform can't see changes to a write-only attribute. Bump this
   # whenever you change `secret` to push the new value to kurra.
   secret_version = "1"
@@ -38,6 +41,8 @@ resource "kurra_upstream_credential" "docker_hub" {
   scheme      = "basic"
   username    = "svc-kurra"
   secret      = var.docker_hub_password
+
+  allowed_upstreams = ["https://registry-1.docker.io/"]
 }
 
 variable "docker_hub_password" {
@@ -57,6 +62,7 @@ variable "docker_hub_password" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
+- `allowed_upstreams` (Set of String) The upstream URL prefixes the credential may be sent to (1 to 25; `http` or `https`, no user info, query or fragment), e.g. `https://registry.npmjs.org/`. kurra refuses to attach the credential to a mirror whose upstream is outside this list.
 - `name` (String)
 - `scheme` (String) `bearer`, `basic`, or `raw`.
 - `secret` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The bearer token, basic-auth password, or raw auth header value, depending on `scheme`. Never stored in state or returned by kurra on any read.

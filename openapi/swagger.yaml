@@ -61,10 +61,12 @@ definitions:
   AddSigningKeyRequest:
     properties:
       key_type:
-        description: KeyType is "openpgp" (the default) or "rsa".
+        description: KeyType is "openpgp" (the default), "rsa", "cosign" or "notation".
         enum:
         - openpgp
         - rsa
+        - cosign
+        - notation
         type: string
       label:
         description: |-
@@ -76,7 +78,9 @@ definitions:
         description: |-
           PublicKey is an OpenPGP public keyring, ASCII-armored or the binary
           form base64-encoded; for key_type rsa, one RSA public key as PEM
-          (PKIX or PKCS#1). Private key material is refused.
+          (PKIX or PKCS#1); for key_type cosign, one ECDSA P-256 or RSA public
+          key as PEM (PKIX), the cosign.pub of a key pair; for key_type notation,
+          one or more X.509 certificates as PEM. Private key material is refused.
         type: string
     required:
     - public_key
@@ -90,8 +94,21 @@ definitions:
     type: object
   AdvisoryDetail:
     properties:
+      epss:
+        allOf:
+        - $ref: '#/definitions/ExploitPrediction'
+        description: |-
+          EPSS is the exploit-likelihood reading of the advisory's CVE; omitted
+          when it has no CVE or none is scored.
       id:
         type: string
+      kev:
+        description: |-
+          KEV lists the advisory's CVEs that are on CISA's Known Exploited
+          Vulnerabilities list; omitted when none is.
+        items:
+          $ref: '#/definitions/KnownExploited'
+        type: array
       severity:
         type: string
       title:
@@ -471,6 +488,10 @@ definitions:
     type: object
   ArtifactGovernanceBatchEntry:
     properties:
+      accepted_advisory_ids:
+        items:
+          type: string
+        type: array
       action:
         description: '"set" or "clear"'
         type: string
@@ -479,9 +500,24 @@ definitions:
         type: string
       ecosystem:
         type: string
+      expires_at:
+        type: string
       name:
         type: string
       reason:
+        type: string
+      scope:
+        description: |-
+          Scope, AcceptedAdvisoryIDs and ExpiresAt are those of the single POST
+          and apply to a set of an allow only.
+        enum:
+        - all
+        - advisory
+        - license
+        - min_age
+        - reputation
+        - signature
+        - attestation
         type: string
       version:
         type: string
@@ -554,6 +590,13 @@ definitions:
         type: string
       expires_at:
         type: string
+      floor_gates:
+        description: |-
+          FloorGates are the gates this exception covers that the organization
+          requires; absent when there are none.
+        items:
+          type: string
+        type: array
       name:
         type: string
       reason:
@@ -583,6 +626,14 @@ definitions:
         description: |-
           SetByName is the setter's display name (their email); absent when
           automated, when the user no longer exists, and on a POST response.
+        type: string
+      status:
+        description: |-
+          Status is "ineffective" when the organization's floors bar this exception
+          from waiving a gate it covers (it waives nothing there), otherwise "active".
+        enum:
+        - active
+        - ineffective
         type: string
       version:
         type: string
@@ -761,9 +812,9 @@ definitions:
         items:
           type: string
         type: array
-      max_tenants:
+      max_mirrors:
         type: integer
-      max_upstreams:
+      max_tenants:
         type: integer
       plan_id:
         type: string
@@ -771,8 +822,8 @@ definitions:
         type: string
     required:
     - features
+    - max_mirrors
     - max_tenants
-    - max_upstreams
     - plan_id
     - price_id
     type: object
@@ -782,9 +833,9 @@ definitions:
         items:
           type: string
         type: array
-      max_tenants:
+      max_mirrors:
         type: integer
-      max_upstreams:
+      max_tenants:
         type: integer
       plan_id:
         type: string
@@ -792,8 +843,8 @@ definitions:
         type: string
     required:
     - features
+    - max_mirrors
     - max_tenants
-    - max_upstreams
     - plan_id
     type: object
   Bucket:
@@ -932,34 +983,21 @@ definitions:
         allOf:
         - $ref: '#/definitions/BucketPublicEndpointStatus'
         description: |-
-          Status is ok, signature_mismatch, access_denied, tls_error, dns_error,
-          timeout, unreachable, error, not_checked (the endpoint check failed
-          first) or cannot_presign.
+          Status is signed, error (signing failed), not_checked (the endpoint
+          check failed first) or cannot_presign.
     required:
     - message
     - status
     type: object
   BucketPublicEndpointStatus:
     enum:
-    - ok
-    - signature_mismatch
-    - access_denied
-    - tls_error
-    - dns_error
-    - timeout
-    - unreachable
+    - signed
     - error
     - not_checked
     - cannot_presign
     type: string
     x-enum-varnames:
-    - PublicOK
-    - PublicSignatureMismatch
-    - PublicAccessDenied
-    - PublicTLSError
-    - PublicDNSError
-    - PublicTimeout
-    - PublicUnreachable
+    - PublicSigned
     - PublicError
     - PublicNotChecked
     - PublicCannotPresign
@@ -1132,6 +1170,16 @@ definitions:
     type: object
   ControlCoverageEntry:
     properties:
+      cause:
+        description: |-
+          Cause says why kurra does not use the control: "ecosystem" (the ecosystem
+          has no such mechanism) or "kurra" (it has one and kurra does not use it,
+          a gap). Set when level is not_covered, and when level is partial and one
+          cause explains the part that is not covered.
+        enum:
+        - ecosystem
+        - kurra
+        type: string
       control:
         enum:
         - reputation
@@ -1154,6 +1202,19 @@ definitions:
         type: string
       name:
         type: string
+      needs:
+        description: |-
+          Needs lists what a control that runs depends on besides the ecosystem
+          offering it: "keys" (public keys the tenant registers on the registry),
+          "public_upstream" (only when the upstream is the ecosystem's public
+          registry) and "enterprise" (the check is part of the enterprise build).
+        items:
+          enum:
+          - keys
+          - public_upstream
+          - enterprise
+          type: string
+        type: array
     required:
     - control
     - level
@@ -1222,6 +1283,16 @@ definitions:
         type: string
       ecosystem:
         type: string
+      hostname:
+        description: |-
+          Hostname is the host a docker, terraform or OCI helm registry is
+          reached on, such as docker.example.com. It becomes the registry's
+          primary hostname; the platform hostname is created too and keeps
+          serving. A name under the registry base domain must be one label.
+          Any other name must be one the deployment can verify (a CNAME to the
+          platform hostname) and counts against the registry's custom hostname
+          limit.
+        type: string
       kind:
         description: '"mirror" | "hosted"'
         type: string
@@ -1240,10 +1311,12 @@ definitions:
           match one, else the bundle is recorded as failed; the signer is the
           workflow its certificate names, else its source repository, else its
           subject. Changing the list is audited. A Docker mirror accepts "blob_fetch_mode":
-          "cache_first" (the default: a layer is downloaded, scanned and checked
-          against policy before it is served) or "direct" (the layer is streamed
-          to the client while it is stored, so the first pull of a layer is not
-          scanned or held by policy first; changing it is audited). A Helm
+          "cache_first" (the default: a layer is downloaded and checked against
+          policy before it is served) or "direct" (the layer is streamed to the
+          client while it is stored, so on the first pull of a layer the digest,
+          signature and attestation checks run at the end of the stream, not
+          before the first byte; a layer that fails one is not stored; changing
+          it is audited). A Helm
           registry accepts "oci": true, which gives it a hostname for helm push
           and helm pull oci:// (without it the registry is a path-addressed
           classic chart repository at /helm/{slug}/ only; either way a hosted
@@ -1258,6 +1331,17 @@ definitions:
           lists, and "chart_hosts", a list of other hosts the upstream's index may
           point chart downloads at; both changes are audited.
 
+          Any other key is a 422 naming it, on every ecosystem and kind. A Terraform
+          mirror accepts "module_passthrough": "allow" (the default) or "block". An apt
+          or RPM mirror accepts "osv_release", the OSV release its packages are matched
+          against, such as "Debian:12". A hosted RPM registry accepts "signing": "none"
+          (the default) or "tenant"; a hosted apt registry also "architectures",
+          "origin", "label" and "valid_until_days". An apk mirror accepts "branches",
+          "repositories" and "architectures"; a hosted apk registry "repositories",
+          "architectures" and "signing". Cargo, NuGet, Go, Composer and RubyGems
+          registries, and mirrors of npm, PyPI and Maven, accept no setting but
+          delivery_mode.
+
           Every registry accepts "delivery_mode": "proxy" (artifact bytes stream
           through kurra) or "redirect" (a GET for a large artifact file — a blob,
           wheel, tarball, jar, crate, zip, package — answers 307 to a short-lived
@@ -1270,6 +1354,11 @@ definitions:
           Changes are audited.
         type: object
       slug:
+        description: |-
+          Slug names the registry for good; for a hostname-addressed registry it
+          also makes its platform hostname, <slug>.<registry base domain>. It is
+          required unless hostname is given, which derives it: the hostname with
+          its dots turned to hyphens.
         type: string
       strict_mode:
         description: |-
@@ -1429,6 +1518,13 @@ definitions:
     type: object
   CreateUpstreamCredentialRequest:
     properties:
+      allowed_upstreams:
+        description: |-
+          AllowedUpstreams are the upstream URL prefixes the credential may be
+          sent to (1 to 25, http or https, no user info, query or fragment).
+        items:
+          type: string
+        type: array
       description:
         type: string
       name:
@@ -1441,6 +1537,7 @@ definitions:
       username:
         type: string
     required:
+    - allowed_upstreams
     - name
     - scheme
     - secret
@@ -1503,21 +1600,20 @@ definitions:
         type: string
       id:
         type: string
-      max_upstreams:
-        type: integer
       name:
         type: string
       organization_id:
         type: string
       settings:
         additionalProperties: {}
+        description: Settings is present in a response only when the caller may read
+          settings.
         type: object
       slug:
         type: string
     required:
     - created_at
     - id
-    - max_upstreams
     - name
     - organization_id
     - slug
@@ -1641,6 +1737,16 @@ definitions:
           under (<slug>.<registry_base_domain>). Empty when none is configured,
           in which case a hostname-addressed registry cannot be created.
         type: string
+      registry_hostname_verify:
+        description: |-
+          RegistryHostnameVerify says how a custom registry hostname outside the
+          registry base domain is proven to belong to whoever claims it: "cname"
+          wants a CNAME record to the registry's platform hostname, checked when
+          the hostname is claimed; "off" accepts any valid name.
+        enum:
+        - cname
+        - "off"
+        type: string
       registry_scheme:
         description: |-
           RegistryScheme is the scheme clients use to reach a hostname-addressed
@@ -1652,6 +1758,7 @@ definitions:
     required:
     - base_url
     - registry_base_domain
+    - registry_hostname_verify
     - registry_scheme
     type: object
   DockerImageAdminResult:
@@ -1740,29 +1847,39 @@ definitions:
         - enterprise
         - saas
         type: string
-      hosted_registry:
-        type: boolean
+      max_hosted_registries:
+        description: |-
+          MaxHostedRegistries is the active hosted registries each tenant may
+          hold: the license's limit when it sets one, else the deployment's
+          ceiling. 0 means unlimited.
+        type: integer
       max_members:
         description: |-
-          MaxMembers is the organization's effective seat limit: a license
-          limit when one is offered, else the organization's own setting. Unlike
-          the two limits above, 0 means unlimited. MemberCount is the seats in
+          MaxMembers is the organization's seat limit. MemberCount is the seats in
           use (distinct members across the organization's tenants plus live
           invites). Both are absent on a server without member limits.
         type: integer
-      max_tenants:
+      max_mirrors:
+        description: |-
+          MaxMirrors is the active mirrors each tenant may hold, the default ones
+          included.
         type: integer
-      max_upstreams:
+      max_registry_hostnames:
+        description: |-
+          MaxRegistryHostnames is the custom hostnames each hostname-addressed
+          registry may hold, counting the primary and replaced ones that still
+          serve: the license's limit when it sets one, else the deployment's
+          ceiling. 0 means unlimited.
+        type: integer
+      max_tenants:
+        description: |-
+          MaxTenants is the live tenants the organization may hold: the license's
+          limit when it sets one, else the deployment's ceiling across all
+          organizations.
         type: integer
       member_count:
         type: integer
       minimum_age:
-        type: boolean
-      osv_proactive_sync:
-        type: boolean
-      private_network_allowlist:
-        type: boolean
-      private_registry:
         type: boolean
       registry_signatures:
         type: boolean
@@ -1784,13 +1901,11 @@ definitions:
     - custom_roles
     - distributed_runtime
     - edition
-    - hosted_registry
+    - max_hosted_registries
+    - max_mirrors
+    - max_registry_hostnames
     - max_tenants
-    - max_upstreams
     - minimum_age
-    - osv_proactive_sync
-    - private_network_allowlist
-    - private_registry
     - registry_signatures
     - sbom
     - slsa_provenance
@@ -1817,6 +1932,35 @@ definitions:
     - first_registry_id
     - name
     - tenant_id
+    type: object
+  ExploitPrediction:
+    properties:
+      cve:
+        description: |-
+          CVE is the CVE the reading is for; the highest-probability one when the
+          advisory has several.
+        type: string
+      percentile:
+        type: number
+      probability:
+        type: number
+      score_date:
+        description: ScoreDate is the feed date of the reading (YYYY-MM-DD).
+        type: string
+      tier:
+        enum:
+        - very_high
+        - high
+        - moderate
+        - low
+        - very_low
+        type: string
+    required:
+    - cve
+    - percentile
+    - probability
+    - score_date
+    - tier
     type: object
   FieldError:
     properties:
@@ -2098,6 +2242,51 @@ definitions:
     - role
     - tenant_id
     type: object
+  KnownExploited:
+    properties:
+      cve:
+        description: CVE is the catalogued CVE id.
+        type: string
+      date_added:
+        description: DateAdded is when CISA listed the CVE (YYYY-MM-DD).
+        type: string
+      due_date:
+        description: |-
+          DueDate is CISA's remediation due date for US federal civilian agencies
+          (YYYY-MM-DD); omitted when the catalogue gives none. It is not a deadline
+          for anyone else.
+        type: string
+      known_ransomware_use:
+        description: |-
+          KnownRansomwareUse is true when CISA marks the CVE as used in ransomware
+          campaigns.
+        type: boolean
+      product:
+        type: string
+      reference_urls:
+        description: |-
+          ReferenceURLs are links from the catalogue's notes: some are CISA's own,
+          the rest belong to other sites. Never null.
+        items:
+          type: string
+        type: array
+      required_action:
+        description: RequiredAction is CISA's text, verbatim.
+        type: string
+      vendor_project:
+        type: string
+      vulnerability_name:
+        type: string
+    required:
+    - cve
+    - date_added
+    - known_ransomware_use
+    - product
+    - reference_urls
+    - required_action
+    - vendor_project
+    - vulnerability_name
+    type: object
   LicensePolicy:
     properties:
       expressions:
@@ -2105,6 +2294,14 @@ definitions:
           type: string
         type: array
       mode:
+        type: string
+      unknown_action:
+        description: |-
+          UnknownAction is what happens to a package whose license cannot be read
+          or is not a license kurra understands, either block (the default) or allow.
+        enum:
+        - block
+        - allow
         type: string
       updated_at:
         type: string
@@ -2114,6 +2311,7 @@ definitions:
     required:
     - expressions
     - mode
+    - unknown_action
     - updated_at
     type: object
   MavenVersionResponse:
@@ -2217,15 +2415,12 @@ definitions:
     properties:
       id:
         type: string
-      max_upstreams:
-        type: integer
       name:
         type: string
       slug:
         type: string
     required:
     - id
-    - max_upstreams
     - name
     - slug
     type: object
@@ -2662,6 +2857,8 @@ definitions:
     properties:
       digest:
         type: string
+      image_size_bytes:
+        type: integer
       media_type:
         type: string
       platform:
@@ -2777,8 +2974,6 @@ definitions:
         type: string
       id:
         type: string
-      max_upstreams:
-        type: integer
       member_count:
         description: MemberCount is the number of distinct people with an account
           in the tenant.
@@ -2797,6 +2992,8 @@ definitions:
         type: integer
       settings:
         additionalProperties: {}
+        description: Settings is present in a response only when the caller may read
+          settings.
         type: object
       slug:
         type: string
@@ -2807,7 +3004,6 @@ definitions:
     required:
     - created_at
     - id
-    - max_upstreams
     - member_count
     - name
     - organization_id
@@ -2832,24 +3028,17 @@ definitions:
         type: string
       id:
         type: string
-      max_members:
-        description: |-
-          MaxMembers is the organization's seat limit: the most distinct
-          people it may have as members (plus live invites). 0 means
-          unlimited; a license limit overrides it.
-        type: integer
-      max_tenants:
-        type: integer
       name:
         type: string
       settings:
         additionalProperties: {}
+        description: |-
+          Settings is present in a response only when the caller may read
+          organization settings.
         type: object
     required:
     - created_at
     - id
-    - max_members
-    - max_tenants
     - name
     type: object
   OrganizationChoice:
@@ -3229,9 +3418,17 @@ definitions:
         type: string
       hostname:
         description: |-
-          Hostname is the full public host for hostname-addressed registries,
-          empty otherwise. Create derives it from the slug and base domain.
+          Hostname is the primary public host for hostname-addressed registries,
+          empty otherwise: <slug>.<base domain> unless a custom host was made the
+          primary (see HostnameStore).
         type: string
+      hostnames:
+        description: |-
+          Hostnames is every host of a hostname-addressed registry, the primary
+          first. The API fills it; the store's own reads leave it empty.
+        items:
+          $ref: '#/definitions/github_com_kurra-dev_kurra_internal_registries.RegistryHostname'
+        type: array
       id:
         type: string
       kind:
@@ -3459,6 +3656,16 @@ definitions:
       blocked:
         description: Blocked is true when the policy stops the download.
         type: boolean
+      first_seen_at:
+        description: |-
+          FirstSeenAt is when this registry first saw the version; set when
+          Floored.
+        type: string
+      floored:
+        description: |-
+          Floored is true when the age counts from FirstSeenAt because the
+          upstream's publish time is one a publisher can choose.
+        type: boolean
       policy_days:
         description: PolicyDays is the effective minimum age; omitted without a policy.
         type: number
@@ -3528,6 +3735,12 @@ definitions:
         type: string
       tenant_id:
         type: string
+      tenant_only:
+        description: |-
+          TenantOnly is set on a reservation that binds only its own tenant's
+          mirrors: one made without organization authority. Otherwise every
+          mirror of the organization refuses the names it covers.
+        type: boolean
     required:
     - created_at
     - created_by
@@ -3537,6 +3750,7 @@ definitions:
     - pattern
     - registry_id
     - tenant_id
+    - tenant_only
     type: object
   ReservationResult:
     properties:
@@ -3559,6 +3773,12 @@ definitions:
         type: string
       tenant_id:
         type: string
+      tenant_only:
+        description: |-
+          TenantOnly is set on a reservation that binds only its own tenant's
+          mirrors: one made without organization authority. Otherwise every
+          mirror of the organization refuses the names it covers.
+        type: boolean
       warnings:
         items:
           $ref: '#/definitions/GuardrailWarning'
@@ -3572,6 +3792,7 @@ definitions:
     - pattern
     - registry_id
     - tenant_id
+    - tenant_only
     type: object
   RestoreTenantRequest:
     properties:
@@ -3669,10 +3890,28 @@ definitions:
         type: string
       ecosystem:
         type: string
+      kev_count:
+        type: integer
+      kev_ransomware:
+        type: boolean
       name:
         type: string
       version:
         type: string
+      worst_epss:
+        allOf:
+        - $ref: '#/definitions/ExploitPrediction'
+        description: |-
+          WorstEPSS is the highest-probability EPSS reading among all of the
+          row's advisories, not only the listed ones; omitted when none is scored.
+      worst_kev:
+        allOf:
+        - $ref: '#/definitions/KnownExploited'
+        description: |-
+          WorstKEV is the most significant KEV entry among all of the row's
+          advisories, KEVCount how many of them have one and KEVRansomware whether
+          any entry is linked to ransomware; all omitted when the catalogue was
+          unavailable or no advisory resolved to a CVE.
       worst_severity:
         type: string
     required:
@@ -3713,6 +3952,12 @@ definitions:
         items:
           type: string
         type: array
+      epss:
+        allOf:
+        - $ref: '#/definitions/ExploitPrediction'
+        description: |-
+          EPSS is the exploit-likelihood reading of the advisory's CVE; omitted
+          when it has no CVE or none is scored.
       id:
         type: string
       modified:
@@ -3741,8 +3986,22 @@ definitions:
     type: object
   SecurityAdvisoryMeta:
     properties:
+      epss_as_of:
+        description: |-
+          EPSSAsOf is the date of the EPSS scores in use and EPSSSyncedAt when
+          they were last confirmed current; both omitted until a score has loaded.
+        type: string
+      epss_synced_at:
+        type: string
       has_more:
         type: boolean
+      kev_as_of:
+        description: |-
+          KEVAsOf and KEVSyncedAt describe the CISA catalogue in use; both omitted
+          when it is unavailable.
+        type: string
+      kev_synced_at:
+        type: string
       multi_filter:
         description: |-
           MultiFilter is always true: this server honours repeated or
@@ -3751,6 +4010,11 @@ definitions:
           older server, which reads only one value of each.
         type: boolean
       next_cursor:
+        type: string
+      osv_checked_at:
+        description: |-
+          OSVCheckedAt is the newest OSV sync activity among the ecosystems of the
+          rows returned; omitted when none is known.
         type: string
       total:
         description: |-
@@ -3898,14 +4162,24 @@ definitions:
   SetLicensePolicyRequest:
     properties:
       expressions:
+        description: Expressions lists one license per item (no AND/OR); matching
+          ignores letter case.
         items:
           type: string
         type: array
       mode:
         type: string
+      unknown_action:
+        description: UnknownAction is what to do with a package whose license cannot
+          be read, either block (the default) or allow.
+        enum:
+        - block
+        - allow
+        type: string
     required:
     - expressions
     - mode
+    - unknown_action
     type: object
   SetShadowOverrideRequest:
     properties:
@@ -4113,12 +4387,22 @@ definitions:
         type: array
       used_default:
         type: boolean
+      would_skip:
+        description: |-
+          WouldSkip lists grants whose author no longer holds the permissions of
+          the role (reason grantor_lacks_permissions) while the deployment only
+          checks and does not enforce. They are still in grants; once enforced
+          they move to skipped.
+        items:
+          $ref: '#/definitions/SsoPreviewSkipped'
+        type: array
     required:
     - access
     - grants
     - matched_rule_ids
     - skipped
     - used_default
+    - would_skip
     type: object
   SsoMappingRule:
     properties:
@@ -4191,9 +4475,17 @@ definitions:
         enum:
         - tenant_unavailable
         - role_unavailable
+        - grantor_lacks_permissions
         type: string
       role:
         type: string
+      rule_ids:
+        description: |-
+          RuleIDs are the rules that produced the grant; empty for the default
+          mapping.
+        items:
+          type: string
+        type: array
       tenant_id:
         type: string
     required:
@@ -4237,21 +4529,20 @@ definitions:
         type: string
       id:
         type: string
-      max_upstreams:
-        type: integer
       name:
         type: string
       organization_id:
         type: string
       settings:
         additionalProperties: {}
+        description: Settings is present in a response only when the caller may read
+          settings.
         type: object
       slug:
         type: string
     required:
     - created_at
     - id
-    - max_upstreams
     - name
     - organization_id
     - slug
@@ -4288,20 +4579,25 @@ definitions:
         type: boolean
       distributed_runtime:
         type: boolean
-      hosted_registry:
-        type: boolean
-      max_upstreams:
+      max_hosted_registries:
         description: |-
-          MaxUpstreams is the plan's mirror limit per tenant, 0 meaning no
-          override (the tenant's own limit applies).
+          MaxHostedRegistries is the active hosted registries each tenant may
+          hold: the license's limit when it sets one, else the deployment's
+          ceiling. 0 means unlimited.
+        type: integer
+      max_mirrors:
+        description: |-
+          MaxMirrors is the active mirrors each tenant may hold, the default ones
+          included: the license's limit when it sets one, else the deployment's
+          ceiling. 0 means unlimited.
+        type: integer
+      max_registry_hostnames:
+        description: |-
+          MaxRegistryHostnames is the custom hostnames each hostname-addressed
+          registry may hold: the license's limit when it sets one, else the
+          deployment's ceiling. 0 means unlimited.
         type: integer
       minimum_age:
-        type: boolean
-      osv_proactive_sync:
-        type: boolean
-      private_network_allowlist:
-        type: boolean
-      private_registry:
         type: boolean
       registry_signatures:
         type: boolean
@@ -4322,12 +4618,10 @@ definitions:
     - audit_export
     - custom_roles
     - distributed_runtime
-    - hosted_registry
-    - max_upstreams
+    - max_hosted_registries
+    - max_mirrors
+    - max_registry_hostnames
     - minimum_age
-    - osv_proactive_sync
-    - private_network_allowlist
-    - private_registry
     - registry_signatures
     - sbom
     - slsa_provenance
@@ -4634,7 +4928,17 @@ definitions:
     type: object
   UpdateRegistryRequest:
     properties:
+      confirm_hostname_change:
+        type: string
       display_name:
+        type: string
+      hostname:
+        description: |-
+          Hostname makes another host the primary hostname of a docker, terraform
+          or OCI helm registry, adding it first when the registry does not hold
+          it. The previous primary keeps serving. It must be the only field of the
+          request, and confirm_hostname_change must repeat it: clients and
+          lockfiles record the address.
         type: string
       retention_days:
         description: RetentionDays changes the restore window (1 to 3650).
@@ -4642,12 +4946,14 @@ definitions:
       settings:
         additionalProperties: {}
         description: Settings replaces the settings object; see createRegistryRequest.
+          A key its ecosystem does not accept for the registry's kind is a 422, even
+          one the registry already holds.
         type: object
       strict_mode:
         description: |-
           StrictMode turns strict mode on or off for a hosted registry. On is
           the default: only names a reservation of the registry covers can be
-          published. Needs a license that includes hosted registries.
+          published.
         type: boolean
       upstream_credential_id:
         description: |-
@@ -4711,6 +5017,10 @@ definitions:
     type: object
   UpdateUpstreamCredentialRequest:
     properties:
+      allowed_upstreams:
+        items:
+          type: string
+        type: array
       description:
         type: string
       name:
@@ -4768,6 +5078,14 @@ definitions:
     type: object
   UpstreamCredential:
     properties:
+      allowed_upstreams:
+        description: |-
+          AllowedUpstreams are the upstream URL prefixes the credential may be
+          sent to: a registry's upstream_url must equal one or lie below it.
+          Never nil in a response.
+        items:
+          type: string
+        type: array
       created_at:
         type: string
       description:
@@ -4808,6 +5126,7 @@ definitions:
         description: basic only; not secret
         type: string
     required:
+    - allowed_upstreams
     - created_at
     - id
     - name
@@ -4922,6 +5241,24 @@ definitions:
           $ref: '#/definitions/AdvisoryDetail'
         type: array
       checked_at:
+        type: string
+      epss_as_of:
+        description: |-
+          EPSSAsOf is the date of the EPSS scores in use and EPSSSyncedAt when
+          they were last confirmed current; OSVCheckedAt is the newest OSV sync
+          activity for the ecosystem. All three are present only when status is
+          "checked", and each is omitted when not known.
+        type: string
+      epss_synced_at:
+        type: string
+      kev_as_of:
+        description: |-
+          KEVAsOf is the UTC date of the CISA catalogue in use and KEVSyncedAt when
+          it was last confirmed current; omitted when the catalogue is unavailable.
+        type: string
+      kev_synced_at:
+        type: string
+      osv_checked_at:
         type: string
       reason:
         type: string
@@ -5149,6 +5486,14 @@ definitions:
     x-enum-varnames:
     - AddressingPath
     - AddressingHostname
+  github_com_kurra-dev_kurra_internal_registries.HostnameKind:
+    enum:
+    - platform
+    - custom
+    type: string
+    x-enum-varnames:
+    - HostnamePlatform
+    - HostnameCustom
   github_com_kurra-dev_kurra_internal_registries.Kind:
     enum:
     - mirror
@@ -5157,6 +5502,33 @@ definitions:
     x-enum-varnames:
     - KindMirror
     - KindHosted
+  github_com_kurra-dev_kurra_internal_registries.RegistryHostname:
+    properties:
+      created_at:
+        type: string
+      hostname:
+        type: string
+      kind:
+        $ref: '#/definitions/github_com_kurra-dev_kurra_internal_registries.HostnameKind'
+      primary:
+        type: boolean
+      verified_at:
+        description: |-
+          VerifiedAt is when the host's DNS was last confirmed to point at the
+          registry; nil for a host that needs no verification.
+        type: string
+      verify_failing_since:
+        description: |-
+          VerifyFailingSince is when a recheck first found the host's DNS no
+          longer pointing at the registry; nil while it passes. A host that keeps
+          failing is released after the grace period.
+        type: string
+    required:
+    - created_at
+    - hostname
+    - kind
+    - primary
+    type: object
   github_com_kurra-dev_kurra_internal_registries.State:
     enum:
     - active
@@ -5232,7 +5604,6 @@ definitions:
         - min_age
         - signature
         - attestation
-        - scan
         type: string
       id:
         type: string
@@ -5518,10 +5889,10 @@ info:
 
     # Authentication
 
-    Every route except `GET /healthz`, the OAuth sign-in endpoints and the
-    Terraform service-discovery document requires a credential. kurra accepts the
-    same token three different ways, because each ecosystem's real client sends it
-    differently.
+    Every route except `GET /healthz` and `GET /readyz`, the OAuth sign-in
+    endpoints and the Terraform service-discovery document requires a credential.
+    kurra accepts the same token three different ways, because each ecosystem's
+    real client sends it differently.
 
     ## Bearer token
 
@@ -5726,7 +6097,8 @@ paths:
       description: |-
         Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
         registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
-        are created under (empty when the deployment has none), and the scheme clients use to reach those.
+        are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
+        custom hostname outside that domain is verified (`cname` or `off`).
       produces:
       - application/json
       responses:
@@ -5767,7 +6139,7 @@ paths:
   /api/v1/me/activity:
     get:
       description: |-
-        Available to any authenticated principal, any role: never anyone
+        Browser session only, any role (403 for a bearer token): never anyone
         else's activity, regardless of whether the caller separately holds the
         `audit:read` permission. Aggregates across every tenant of the caller's
         own organization where they have an account. Newest first. Events carry no
@@ -5812,6 +6184,10 @@ paths:
           description: 'bad_request: invalid cursor, or a malformed from/to'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
+        "403":
+          description: 'forbidden: a bearer token'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
         "500":
           description: internal_error
           schema:
@@ -5826,8 +6202,8 @@ paths:
       description: |-
         Live (unconsumed, unexpired) invites addressed to the GitHub login linked to
         the caller's account, across organizations, minus tenants the caller already
-        belongs to. Empty when the account has no GitHub identity. Available to any
-        authenticated principal, any role.
+        belongs to. Empty when the account has no GitHub identity. Browser session
+        only, any role.
       produces:
       - application/json
       responses:
@@ -5841,7 +6217,7 @@ paths:
                 type: array
             type: object
         "403":
-          description: 'forbidden: unattributed token'
+          description: 'forbidden: a bearer token'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -5951,7 +6327,7 @@ paths:
   /api/v1/me/sessions:
     delete:
       description: |-
-        Available to any authenticated principal, any role. Never ends the
+        Browser session only, any role (403 for a bearer token). Never ends the
         session making this very request.
       produces:
       - application/json
@@ -5959,8 +6335,7 @@ paths:
         "204":
           description: no body
         "403":
-          description: 'forbidden: the caller is not a user (a service principal or
-            unattributed token)'
+          description: 'forbidden: a bearer token'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -5973,7 +6348,7 @@ paths:
       tags:
       - me
     get:
-      description: Available to any authenticated principal, any role.
+      description: Browser session only, any role (403 for a bearer token).
       produces:
       - application/json
       responses:
@@ -5987,8 +6362,7 @@ paths:
                 type: array
             type: object
         "403":
-          description: 'forbidden: the caller is not a user (a service principal or
-            unattributed token)'
+          description: 'forbidden: a bearer token'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -6003,7 +6377,7 @@ paths:
   /api/v1/me/sessions/{session_id}:
     delete:
       description: |-
-        Available to any authenticated principal, any role. 403s for the
+        Browser session only, any role (403 for a bearer token). 403s for the
         caller's own current session. Use the ordinary sign-out flow for that.
       parameters:
       - description: Session ID
@@ -6017,8 +6391,8 @@ paths:
         "204":
           description: no body
         "403":
-          description: 'forbidden: can''t log out your own current session here, or
-            the caller is not a user'
+          description: 'forbidden: a bearer token, or can''t log out your own current
+            session here'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -6037,7 +6411,8 @@ paths:
   /api/v1/me/tokens:
     get:
       description: |-
-        Available to any authenticated principal, any role: never any other
+        A browser session of any role, or a bearer token holding
+        `tokens:self` (403 otherwise): never any other
         user's tokens, whatever the caller's role. Aggregates across
         every tenant of the caller's own organization where they have an
         account, not just their current tenant.
@@ -6053,6 +6428,10 @@ paths:
                   $ref: '#/definitions/MyToken'
                 type: array
             type: object
+        "403":
+          description: 'forbidden: a bearer token without tokens:self'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
         "500":
           description: internal_error
           schema:
@@ -6081,6 +6460,7 @@ paths:
         90 days, or the effective token_max_lifetime_days when that is shorter;
         expires_in_days sets it, up to that maximum when one is set (422 above it);
         never_expires gives a token that does not expire, only while no maximum is set.
+        `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
       parameters:
       - description: Token name, permissions, optional registries and lifetime
         in: body
@@ -6105,8 +6485,9 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: missing name or permissions, unknown registry,
-            tenant-wide permission with registry_ids, or an invalid lifetime'
+          description: 'validation_error: missing or reserved name, missing permissions,
+            unknown registry, tenant-wide permission with registry_ids, or an invalid
+            lifetime'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -6121,7 +6502,9 @@ paths:
   /api/v1/me/tokens/{token_id}:
     delete:
       description: |-
-        Available to any authenticated principal, any role: 404s for a
+        A browser session of any role, or a bearer token holding
+        `tokens:self`; any bearer token may revoke the token it is
+        using (403 otherwise). 404s for a
         `token_id` that isn't one of the caller's own, in any tenant of their
         own organization.
       parameters:
@@ -6135,6 +6518,11 @@ paths:
       responses:
         "204":
           description: no body
+        "403":
+          description: 'forbidden: a bearer token without tokens:self revoking another
+            token'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
         "404":
           description: not_found
           schema:
@@ -6152,10 +6540,9 @@ paths:
     get:
       description: |-
         Returns every organization the caller belongs to, via any of their tenant
-        memberships. Available to any authenticated caller, no specific permission
-        required. An API token that isn't tied to a specific user account (for
-        example, the initial bootstrap admin token) has no memberships to
-        enumerate, so this returns just its own organization instead of an empty list.
+        memberships. For the signed-in person only: a browser session, no specific
+        permission required, and a bearer token is refused.
+        Organization `settings` are never included: read them with `org_settings:read`.
       parameters:
       - description: Opaque pagination cursor from a prior response's meta.next_cursor
         in: query
@@ -6183,6 +6570,10 @@ paths:
           description: 'bad_request: invalid cursor'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
+        "403":
+          description: 'forbidden: a bearer token'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
         "500":
           description: internal_error
           schema:
@@ -6194,8 +6585,9 @@ paths:
       - organizations
   /api/v1/organizations/{org_id}:
     get:
-      description: Requires the `organizations:read` permission on `org_id`, held
-        by the owner, auditor and viewer organization roles.
+      description: |-
+        Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+        `settings` is included only for a caller holding `org_settings:read`.
       parameters:
       - description: Organization ID
         in: path
@@ -6230,6 +6622,7 @@ paths:
       description: |-
         Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
         The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+        `settings` is included only for a caller holding `org_settings:read`.
       parameters:
       - description: Organization ID
         in: path
@@ -6674,8 +7067,9 @@ paths:
     get:
       description: |-
         Requires the `entitlements:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
-        `max_members` is the effective member (seat) limit, 0 meaning unlimited, and `member_count` the seats in use
-        (members plus live invites).
+        `max_tenants`, `max_mirrors`, `max_hosted_registries`, `max_registry_hostnames` and `max_members` are the effective
+        limits: the license's value when it sets one, else the open-source ceiling, 0 meaning unlimited. `member_count` is
+        the seats in use (members plus live invites).
       parameters:
       - description: Organization ID
         in: path
@@ -7230,8 +7624,7 @@ paths:
       description: |-
         Requires the `network_allowlist:read` permission on `org_id`, held by the owner and auditor organization roles.
         Entries are oldest first (ties by id). An organization holds at most `meta.limit` entries, so the list is
-        returned whole: `meta.total` is the number of entries. Readable whether or not the plan is licensed, so
-        entries added earlier stay visible; they are only enforced while licensed.
+        returned whole: `meta.total` is the number of entries.
       parameters:
       - description: Organization ID
         in: path
@@ -7258,11 +7651,9 @@ paths:
       summary: List an organization's private-network allowlist
       tags:
       - network-allowlist
-      - enterprise
     post:
       description: |-
-        Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-        organization to be licensed for the private network allowlist (403 otherwise).
+        Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
         `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
         (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
         private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -7292,8 +7683,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: organization mismatch, insufficient permission
-            or unlicensed; quota_exceeded: the organization is at its entry limit'
+          description: 'forbidden: organization mismatch or insufficient permission;
+            quota_exceeded: the organization is at its entry limit'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "409":
@@ -7315,12 +7706,10 @@ paths:
       summary: Add a private-network allowlist entry
       tags:
       - network-allowlist
-      - enterprise
   /api/v1/organizations/{org_id}/network-allowlist/{entry_id}:
     delete:
-      description: |-
-        Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-        organization to be licensed for the private network allowlist (403 otherwise).
+      description: Requires the `network_allowlist:write` permission on `org_id`,
+        held by the owner organization role.
       parameters:
       - description: Organization ID
         in: path
@@ -7338,8 +7727,7 @@ paths:
         "204":
           description: no body
         "403":
-          description: 'forbidden: organization mismatch, insufficient permission
-            or unlicensed'
+          description: 'forbidden: organization mismatch or insufficient permission'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -7355,7 +7743,6 @@ paths:
       summary: Remove a private-network allowlist entry
       tags:
       - network-allowlist
-      - enterprise
   /api/v1/organizations/{org_id}/periodic-jobs:
     get:
       description: |-
@@ -7469,7 +7856,6 @@ paths:
         - min_age
         - signature
         - attestation
-        - scan
         in: query
         name: gate
         type: string
@@ -7634,7 +8020,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: an invalid setting value'
+          description: 'validation_error: `settings` is missing, or a setting value
+            is invalid'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -7805,7 +8192,7 @@ paths:
       consumes:
       - application/json
       description: |-
-        Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+        Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
         Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
       parameters:
       - description: Organization ID
@@ -7853,11 +8240,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: Requires the `sso_connections:read` permission on `org_id` and
-        the `sso` entitlement. Evaluates a sample set of attributes against the connection's
-        rules and default mapping without changing anything, returning the (tenant,
-        role) pairs a person holding those attributes would get. The seat limit is
-        not applied.
+      description: |-
+        Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+        A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
       parameters:
       - description: Organization ID
         in: path
@@ -8091,6 +8476,7 @@ paths:
     get:
       description: |-
         Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+        Each tenant's `settings` is included only for a caller holding `org_settings:read`.
         Each tenant carries `member_count` (distinct people with an account in it), `registry_count` (registries that are not removed) and `token_count` (tokens that are neither revoked nor expired), computed in one grouped query. `meta.total` is the number of tenants the request lists across all pages. Older servers omit the counts and `meta.total`.
       parameters:
       - description: Organization ID
@@ -8146,6 +8532,7 @@ paths:
       description: |-
         Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
         Creating an organization itself isn't self-serve.
+        The tenant's `settings` are included only for a caller holding `org_settings:read`.
         `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
         `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
       parameters:
@@ -8186,6 +8573,11 @@ paths:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
           description: internal_error
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "503":
+          description: 'internal_error: other creations in the organization held it
+            too long; retry after the Retry-After delay'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
       security:
@@ -8239,8 +8631,9 @@ paths:
       tags:
       - tenants
     put:
-      description: Requires the `org_tenants:write` permission on `org_id`, held by
-        the owner organization role.
+      description: |-
+        Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+        `settings` is included only for a caller holding `org_settings:read`.
       parameters:
       - description: Organization ID
         in: path
@@ -8407,6 +8800,7 @@ paths:
         Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
         Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
         Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+        The tenant's `settings` are included only for a caller holding `org_settings:read`.
         Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
       parameters:
       - description: Organization ID
@@ -8450,6 +8844,11 @@ paths:
           description: internal_error
           schema:
             $ref: '#/definitions/ApiErrorResponse'
+        "503":
+          description: 'internal_error: other tenant changes in the organization held
+            it too long; retry after the Retry-After delay'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
       security:
       - BearerAuth: []
       summary: Restore a deleted tenant
@@ -8461,6 +8860,8 @@ paths:
         Returns every tenant of `org_id` (any organization, not only the caller's
         current one) where the caller's own email has an account: the set they
         can switch their session into via POST /api/v1/tenants/{tenant_id}/sessions.
+        For the signed-in person only: a bearer token is refused.
+        Tenant `settings` are never included: read them with `settings:read`.
       parameters:
       - description: Organization ID
         in: path
@@ -8493,6 +8894,10 @@ paths:
           description: 'bad_request: invalid cursor'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
+        "403":
+          description: 'forbidden: a bearer token'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
         "500":
           description: internal_error
           schema:
@@ -8516,8 +8921,11 @@ paths:
         live role and stops working when the principal is disabled or deleted. The lifetime is
         the organization's workload-identity token TTL. Refused (403, audited) when the
         principal is disabled or deleted, its role no longer grants a permission of the policy,
-        or a selected-registries policy has no registry left. Requires
-        entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+        or a selected-registries policy has no registry left. A token that fails verification,
+        or matches no trust policy, is refused without an audit entry. Requires
+        entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+        organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+        endpoint is rate limited per client address and per organization.
       parameters:
       - description: Organization ID
         in: path
@@ -8546,8 +8954,16 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: unlicensed, no trust policy matched, or the matched
-            policy''s service principal cannot hold the token'
+          description: 'forbidden: unlicensed or unknown organization, no trust policy
+            matched, or the matched policy''s service principal cannot hold the token'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "413":
+          description: 'bad_request: body larger than 32 KiB'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "429":
+          description: rate_limited
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -8926,7 +9342,9 @@ paths:
       - permissions
   /api/v1/tenants/{tenant_id}:
     get:
-      description: Requires the `tenants:read` permission on `tenant_id`.
+      description: |-
+        Requires the `tenants:read` permission on `tenant_id`.
+        `settings` is included only for a caller holding `settings:read`.
       parameters:
       - description: Tenant ID
         in: path
@@ -8954,7 +9372,9 @@ paths:
       tags:
       - tenants
     put:
-      description: Requires the `admin` role.
+      description: |-
+        Requires the `admin` role.
+        `settings` is included only for a caller holding `settings:read`.
       parameters:
       - description: Tenant ID
         in: path
@@ -9371,7 +9791,12 @@ paths:
       description: Requires the `security_manager` role (or the `admin` role) on `tenant_id`.
         decision is "block" (refuse every pull) or "allow" (an exception that lets
         the artifact through despite an automated block, optionally scoped and expiring);
-        re-setting an existing override replaces it.
+        re-setting an existing override replaces it. An allow needs a reason. When
+        the organization requires a check (minimum release age, registry signature,
+        build attestation or advisory blocking) and its `floor_exceptions` setting
+        is not `allow`, an allow that covers that check is refused with a 422 and,
+        if one is stored anyway, waives nothing there (`status` is `ineffective`);
+        scope it to a check the organization does not require.
       parameters:
       - description: Tenant ID
         in: path
@@ -9396,7 +9821,9 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: missing ecosystem/name, or an invalid decision'
+          description: 'validation_error: missing ecosystem/name, an invalid decision,
+            scope or expiry, an allow without a reason, or an exception the organization''s
+            floors bar'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -9415,11 +9842,13 @@ paths:
       - application/json
       description: Requires the `security_manager` role (or the `admin` role) on `tenant_id`,
         like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate
-        is action "set" with a decision. Every entry is validated first; if any is
-        invalid nothing is applied and a 422 lists each fault under details (field
-        "entries[i].field"). Otherwise all entries are applied in one transaction
-        (all or nothing; clearing a row that is not there is not an error). One audit
-        event is recorded per entry. Between 1 and 200 entries.
+        is action "set" with a decision; a set takes the same fields and is held to
+        the same rules as the single POST (scope, accepted_advisory_ids, expires_at,
+        a reason for an allow, the organization's floors). Every entry is validated
+        first; if any is invalid nothing is applied and a 422 lists each fault under
+        details (field "entries[i].field"). Otherwise all entries are applied in one
+        transaction (all or nothing; clearing a row that is not there is not an error).
+        One audit event is recorded per entry. Between 1 and 200 entries.
       parameters:
       - description: Tenant ID
         in: path
@@ -9886,8 +10315,8 @@ paths:
         anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
         returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
         requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-        endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-        allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+        endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+        `network_allowlist:write` permission, held by the owner organization role.
 
         public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
         address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -9945,10 +10374,9 @@ paths:
         Requires the `bucket:test` permission on `tenant_id`. Checks the saved config, never client-supplied values.
         The endpoint check (ok, reason) reaches the bucket through its endpoint (assuming the role first for
         assume_role), reads it, and checks the bucket's ownership marker, writing it on the first success. The
-        public-endpoint check presigns a GET of that marker for the public endpoint and fetches it from kurra,
-        reporting the S3 error (signature_mismatch, access_denied) or network failure (tls_error, dns_error, timeout,
-        unreachable). unreachable is normal when the public address is only reachable from client networks: run the
-        returned curl command from one. Failures are reported in the body, not as an HTTP error status.
+        public-endpoint check presigns a GET of that marker for the public endpoint (status signed) but never fetches
+        it: the network between clients and storage is not kurra's to judge. Run the returned curl command from a
+        client network to check it. Failures are reported in the body, not as an HTTP error status.
       parameters:
       - description: Tenant ID
         in: path
@@ -10010,7 +10438,7 @@ paths:
       description: |-
         Requires the `tenants:read` permission on `tenant_id`, held by every system role, so a tenant
         member without an organization role can still see what the plan locks. Returns the plan's
-        feature flags (the same as GET /organizations/{org_id}/entitlements) and `max_upstreams` only.
+        feature flags (the same as GET /organizations/{org_id}/entitlements), `max_mirrors` and `max_hosted_registries` only.
         Seats (`max_members`, `member_count`) and `max_tenants` are organization concerns, returned
         only by the organization route to holders of an organization role.
       parameters:
@@ -10198,8 +10626,10 @@ paths:
         Behaviour changes: the role may not include permissions the caller does not hold
         (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
         403 `quota_exceeded` once members plus live invites reach the organization's member
-        limit (`max_members`, unlimited when unset); consuming the invite then needs no
-        further check. The response carries `invited_by_email` and `expired`.
+        limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+        further check. The response carries `invited_by_email` and `expired`. A pending
+        invite is withdrawn when its inviter is removed from the tenant or moved to a role
+        that no longer covers the invite's role.
       parameters:
       - description: Tenant ID
         in: path
@@ -10338,11 +10768,18 @@ paths:
       - license-policy
       - enterprise
     put:
-      description: Requires license_policy:write (the `security_manager` role or the
-        `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set
-        of licenses a package's declared license may satisfy) or "deny" (expressions
-        is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at
-        are always server-set, ignoring any client-supplied values.
+      description: 'Requires license_policy:write (the `security_manager` role or
+        the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only
+        set of licenses a package may be used under) or "deny" (expressions is a blocklist).
+        expressions lists one license per item, optionally with an exception (`GPL-2.0-only
+        WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items
+        are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package''s
+        declared license is read as an SPDX expression: AND needs every license to
+        be acceptable, OR only one. unknown_action is what happens to a package whose
+        license cannot be read: "block" (the default) or "allow". With "allow" a deny-list
+        can be evaded by declaring a license kurra cannot read. Re-setting an existing
+        policy replaces it wholesale. updated_by/updated_at are always server-set,
+        ignoring any client-supplied values.'
       parameters:
       - description: Tenant ID
         in: path
@@ -10367,8 +10804,9 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: mode isn''t allow/deny, expressions is empty,
-            or an entry isn''t a valid SPDX license expression'
+          description: 'validation_error: mode isn''t allow/deny, unknown_action isn''t
+            block/allow, expressions is empty or too long, or an entry isn''t a single
+            valid SPDX license'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -10680,11 +11118,18 @@ paths:
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
         `upstream_url` (checked against the private-network rules) and may reference an
-        `upstream_credential_id`; a hosted registry has neither and needs a license that
-        includes hosted registries. The slug is immutable and never reused, even after
-        the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+        `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+        active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+        either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
         stays restorable after removal. `strict_mode` (hosted only, default true) is
         whether only names a reservation of the registry covers can be published.
+        A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+        base domain>` always, and `hostname` as well when given, which becomes the primary one.
+        A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+        custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+        verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+        record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+        deployment can turn verification off.
       parameters:
       - description: Tenant ID
         in: path
@@ -10710,20 +11155,31 @@ paths:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
           description: 'forbidden: tenant mismatch or insufficient permission; quota_exceeded:
-            the license does not include hosted registries'
+            the tenant''s mirror or hosted registry limit is reached'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "409":
-          description: 'conflict: slug already used'
+          description: 'conflict: slug or hostname already used'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: bad slug, ecosystem, kind or upstream, or
-            an unknown credential'
+          description: 'validation_error: bad slug, hostname, ecosystem, kind or upstream,
+            a hostname whose DNS does not show it belongs to the registry, or an unknown
+            credential'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "429":
+          description: 'rate_limited: hostnames were verified a moment ago; carries
+            Retry-After'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
           description: internal_error
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "503":
+          description: 'internal_error: other mirror changes in the tenant held it
+            too long; retry after the Retry-After delay'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
       security:
@@ -10736,8 +11192,7 @@ paths:
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. Soft delete: the registry
         stops serving at once but the row is kept, so its slug is never reused.
-        Removing an already removed registry is a no-op. Allowed for hosted registries
-        whatever the license state.
+        Removing an already removed registry is a no-op.
       parameters:
       - description: Tenant ID
         in: path
@@ -10814,8 +11269,14 @@ paths:
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. Only the fields present
         change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-        A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-        a license that includes hosted registries.
+        A removed registry is a 404. `strict_mode` is for hosted registries only.
+        `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+        registry, adding it first when the registry does not hold it. Clients and lockfiles record
+        the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+        hostname. The previous primary keeps serving; release it with
+        `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+        only field of its request. A 409 means another registry holds the name; adding one past the
+        registry's custom hostname limit is a 403 `quota_exceeded`.
       parameters:
       - description: Tenant ID
         in: path
@@ -10845,8 +11306,7 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: tenant mismatch or insufficient permission; quota_exceeded:
-            strict_mode needs a license that includes hosted registries'
+          description: 'forbidden: tenant mismatch or insufficient permission'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -10854,8 +11314,14 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: immutable field sent, no fields given, or
-            an invalid value'
+          description: 'validation_error: immutable field sent, no fields given, an
+            invalid value, a hostname change without confirm_hostname_change, or a
+            hostname whose DNS does not show it belongs to the registry'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "429":
+          description: 'rate_limited: hostnames were verified a moment ago; carries
+            Retry-After'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -11002,8 +11468,7 @@ paths:
       - multipart/form-data
       - application/vnd.apk
       description: |-
-        Requires the `admin` role on `tenant_id`, and a license that includes hosted
-        registries for the organization. Either a multipart form with the file in the
+        Requires the `admin` role on `tenant_id`. Either a multipart form with the file in the
         "apk" part, or the raw .apk as the request body with an optional `filename` query
         parameter. `branch` (required, for example `v3.20` or `edge`) and `repositories`
         (comma separated, default `main`) are form fields or query parameters; every other
@@ -11062,8 +11527,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: not licensed, or strict mode is on and no reservation
-            covers the name'
+          description: 'forbidden: strict mode is on and no reservation covers the
+            name'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -11101,7 +11566,7 @@ paths:
         tombstone stays, so the same name and version can never be uploaded again, and a
         purged package cannot be restored. The package must be removed first (a published
         package is a 409). Purging a purged package repeats the delete, so a purge that
-        failed part-way can be retried. Allowed whatever the license state, and on a removed
+        failed part-way can be retried. Allowed on a removed
         registry.
       parameters:
       - description: Tenant ID
@@ -11168,8 +11633,7 @@ paths:
         has an index without them, and their `.apk` files answer 404 at once. A removed
         package never reaches a mirror, and the same name and version is tombstoned for good,
         so it cannot be uploaded again. The files are kept until purged, so the package can
-        be restored within the registry's `retention_days`. Allowed whatever the license
-        state. A client that fetched the index before the removal gets a 404 for the file
+        be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
         until it runs `apk update`. A registry with tenant signing keeps serving its last
         signed `APKINDEX`, which still lists the package, until the tenant signs the new
         snapshot.
@@ -11231,12 +11695,14 @@ paths:
       consumes:
       - application/json
       description: |-
-        Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-        registries. Lists the already published package (name, version and `arch`, which
+        Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
         is `noarch` or the architecture it is built for) in each named repository of
         `branch`: a promotion. A noarch package goes into the repository of every accepted
         architecture unless `architectures` narrows it. A package already listed in one of
-        them is a 409. kurra regenerates the index of each repository.
+        them is a 409. The package passes the checks of an upload first: a name no
+        reservation covers in strict mode is a 403, governance can refuse it, and its
+        signature must still verify against the registry's current keys (a 422). kurra
+        regenerates the index of each repository.
       parameters:
       - description: Tenant ID
         in: path
@@ -11267,7 +11733,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: not licensed'
+          description: 'forbidden: strict mode is on and no reservation covers the
+            name, or governance refused it'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -11275,11 +11742,13 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "409":
-          description: 'conflict: already listed, or the registry is a mirror'
+          description: 'conflict: already listed, the name is listed by a mirror of
+            the tenant, or the registry is a mirror'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: invalid package or repository'
+          description: 'validation_error: invalid package or repository, or the signature
+            does not verify'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
       security:
@@ -11296,7 +11765,7 @@ paths:
         and `arch`) in each named repository of `branch`, so the next index lacks it and its
         file answers 404 there. The package and its file stay, and it stays listed in the
         other repositories; use the remove call to take it out of the registry. A package
-        not listed in one of the repositories is a 404. Allowed whatever the license state.
+        not listed in one of the repositories is a 404.
       parameters:
       - description: Tenant ID
         in: path
@@ -11352,7 +11821,7 @@ paths:
         packages back within the registry's `retention_days` of their removal: the `.apk`
         files are served again, the repositories that listed them list them again in a new
         snapshot, and the removal tombstone is cleared. A package past its retention, or
-        purged, is a 409. Allowed whatever the license state. With tenant signing the
+        purged, is a 409. With tenant signing the
         repositories list it again only once the tenant signs the new snapshot.
       parameters:
       - description: Tenant ID
@@ -11559,8 +12028,7 @@ paths:
       consumes:
       - application/octet-stream
       description: |-
-        Requires the `admin` role on `tenant_id`, and a license that includes hosted
-        registries for the organization. The body is the raw signature of the pending index
+        Requires the `admin` role on `tenant_id`. The body is the raw signature of the pending index
         content segment (the bytes the pending-index call returns); `key_name` is the name
         clients know the key by, such as `corp@example.rsa.pub`, and `hash` is `sha256`
         (default) or `sha1`. kurra verifies the signature against the RSA public keys
@@ -11620,10 +12088,6 @@ paths:
           description: 'bad_request: missing signature or key_name'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
-        "403":
-          description: 'forbidden: not licensed'
-          schema:
-            $ref: '#/definitions/ApiErrorResponse'
         "404":
           description: 'not_found: unknown registry or repository, or nothing is waiting
             for a signature'
@@ -11652,8 +12116,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `admin` role on `tenant_id`, and a license that includes hosted
-        registries for the organization. Multipart form: "deb" (the .deb file itself:
+        Requires the `admin` role on `tenant_id`. Multipart form: "deb" (the .deb file itself:
         every field is read from its own control file), "suite" (required, for example
         `stable` or `bookworm`) and "component" (default `main`). A file that is not a
         binary .deb is a 422: source packages, `.udeb` and `.ddeb` files are not hosted.
@@ -11712,8 +12175,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: not licensed, or strict mode is on and no reservation
-            covers the name'
+          description: 'forbidden: strict mode is on and no reservation covers the
+            name'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -11751,7 +12214,7 @@ paths:
         tombstone stays, so the same name, version and architecture can never be uploaded
         again, and a purged package cannot be restored. The package must be removed first
         (a published package is a 409). Purging a purged package repeats the delete, so a
-        purge that failed part-way can be retried. Allowed whatever the license state, and
+        purge that failed part-way can be retried. Allowed
         on a removed registry.
       parameters:
       - description: Tenant ID
@@ -11820,7 +12283,7 @@ paths:
         good, so it cannot be uploaded again. The file is kept until it is purged, so the
         package can be restored within the registry's `retention_days`. A package that a
         newer version superseded is not removed by that, and removing the newest version
-        does not list the older ones again. Allowed whatever the license state. A client
+        does not list the older ones again. A client
         that fetched the index before the removal gets a 404 for the file until it runs
         `apt update`. A registry with tenant signing keeps serving its last signed
         `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -11888,8 +12351,7 @@ paths:
         `Date` is later than the one before, and its removal tombstone is cleared. If a
         suite lists a newer version of the package by then, the restored version is
         served but not listed there, and an older listed version is superseded by it. A
-        package past its retention, or purged, is a 409. Allowed whatever the license
-        state. With tenant signing the suite lists it again only once the tenant signs
+        package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
         the new snapshot.
       parameters:
       - description: Tenant ID
@@ -12037,8 +12499,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `admin` role on `tenant_id`, and a license that includes hosted
-        registries for the organization. Multipart form: "release_gpg" (the armored
+        Requires the `admin` role on `tenant_id`. Multipart form: "release_gpg" (the armored
         detached signature of the pending Release file, which apt reads as
         Release.gpg) and/or "in_release" (the cleartext signed InRelease, which must
         contain exactly the pending Release file). kurra verifies every document it is
@@ -12086,10 +12547,6 @@ paths:
             type: object
         "400":
           description: 'bad_request: no signature given'
-          schema:
-            $ref: '#/definitions/ApiErrorResponse'
-        "403":
-          description: 'forbidden: not licensed'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -12175,7 +12632,7 @@ paths:
         Requires the `cargo:delete` permission on `tenant_id`. Soft-removes every published
         version of the crate as removing each one would. The crate keeps its name in the
         registry, so new versions can be published at once; the removed versions can never be
-        published again. Not gated on the hosted-registry license.
+        published again.
       parameters:
       - description: Tenant ID
         in: path
@@ -12231,7 +12688,6 @@ paths:
         `retention_days`. Cargo's own protocol has no removal (`cargo yank` only flags a
         version and keeps it downloadable), so this is the only way to remove one. Builds
         that already have the crate in their cargo cache keep working.
-        Not gated on the hosted-registry license.
       parameters:
       - description: Tenant ID
         in: path
@@ -12289,8 +12745,7 @@ paths:
         version still references the same content. A permanent purged tombstone stays, so the
         version can never be published again, and its index line stays marked yanked. The
         version must be removed first (a published version is a 409). Purging a purged version
-        repeats the delete, so a purge that failed part-way can be retried. Allowed whatever
-        the license state.
+        repeats the delete, so a purge that failed part-way can be retried.
       parameters:
       - description: Tenant ID
         in: path
@@ -12347,7 +12802,7 @@ paths:
         Requires the `registries:admin` permission on `tenant_id`. Brings a removed version back
         within the registry's `retention_days` of its removal: it downloads again, its removal
         tombstone is cleared and its index line shows the author's own yank flag again. A
-        version past its retention, or purged, is a 409. Allowed whatever the license state.
+        version past its retention, or purged, is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -12403,7 +12858,7 @@ paths:
       description: |-
         Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
         version of the crate as purging each one would. Every version must be removed first: a
-        crate with a published version is a 409. Allowed whatever the license state.
+        crate with a published version is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -12454,9 +12909,8 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `composer:publish` permission on `tenant_id`, and a license
-        that includes hosted registries for the organization. Every attempt, refused
-        ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
+        Requires the `composer:publish` permission on `tenant_id`. Every attempt,
+        refused ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
         "v1.2.3-beta1" or "dev-main"), "zip" (the package source, a zip with
         composer.json at its root or exactly one directory deep, the layout a GitHub
         archive download or `composer archive` produces). The composer.json must name
@@ -12507,8 +12961,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: missing the composer:publish permission, not licensed,
-            or strict mode is on and no reservation covers the vendor'
+          description: 'forbidden: missing the composer:publish permission, or strict
+            mode is on and no reservation covers the vendor'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -12535,7 +12989,7 @@ paths:
       description: |-
         Requires the `composer:publish` permission on `tenant_id`. Clears
         Composer's abandoned flag and its replacement; clearing a flag that is not set
-        changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+        changes nothing. Every attempt is audited.
       parameters:
       - description: Tenant ID
         in: path
@@ -12592,7 +13046,7 @@ paths:
         installs it. https://getcomposer.org/doc/04-schema.md#abandoned
         It is not a removal: the versions stay listed and downloadable, nothing is
         tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-        changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+        changes nothing. Every attempt is audited.
       parameters:
       - description: Tenant ID
         in: path
@@ -12660,7 +13114,7 @@ paths:
         the package and version can never be uploaded again, and a purged version cannot be
         restored. The content must be removed first (a published version is a 409).
         Purging purged content repeats the delete, so a purge that failed part-way can be
-        retried. Allowed whatever the license state, and on a removed registry.
+        retried. Allowed on a removed registry.
       parameters:
       - description: Tenant ID
         in: path
@@ -12731,7 +13185,7 @@ paths:
         zip is kept until it is purged, so the version can be restored within the
         registry's `retention_days`. Removing every version leaves the package with the
         registry: its p2 document is an empty list, not a 404, so Composer does not look
-        for the name in another repository. Allowed whatever the license state. A client
+        for the name in another repository. A client
         that already has the zip in its own Composer cache keeps installing it.
       parameters:
       - description: Tenant ID
@@ -12796,8 +13250,7 @@ paths:
         again and a release's removal tombstone is cleared. Restoring a dev version brings
         back its newest removed upload, and the uploads removed with it are superseded
         again, with a new retention window. A version past its retention, or purged, is a
-        409, and so is a dev version that was uploaded again after its removal. Allowed
-        whatever the license state.
+        409, and so is a dev version that was uploaded again after its removal.
       parameters:
       - description: Tenant ID
         in: path
@@ -12864,7 +13317,7 @@ paths:
         the registry's garbage collection once their grace period has passed. A permanent
         purged tombstone stays, so the digest can never be pushed again, and a purged image
         cannot be restored. The image must be removed first (a live one is a 409). Allowed
-        whatever the license state, and on a removed registry.
+        on a removed registry.
       parameters:
       - description: Tenant ID
         in: path
@@ -12934,7 +13387,7 @@ paths:
         can no longer be read. The digest is tombstoned for good, so the same manifest cannot
         be pushed to the repository again until it is restored; a tag can be pushed to a
         different image. The content is kept until it is purged, so the image can be restored
-        within the registry's `retention_days`. Allowed whatever the license state. Clients
+        within the registry's `retention_days`. Clients
         that already pulled the image keep their copy.
       parameters:
       - description: Tenant ID
@@ -13002,7 +13455,7 @@ paths:
         back within the registry's `retention_days` of its removal: it is served again with
         the tags its removal took, and its digest tombstone is cleared so the image can be
         pushed again. An image past its retention, a purged one, or one whose layers were
-        deleted since is a 409. Allowed whatever the license state.
+        deleted since is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -13066,9 +13519,8 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `go:publish` permission on `tenant_id`, and a license that
-        includes hosted registries for the organization. Every attempt, refused ones
-        included, is audited. Multipart form: "module" (the module path,
+        Requires the `go:publish` permission on `tenant_id`. Every attempt, refused
+        ones included, is audited. Multipart form: "module" (the module path,
         unescaped, e.g. "example.com/acme/foo"), "version" (canonical, e.g. "v1.0.0" or
         "v2.0.0+incompatible"), "zip" (the module source zip, following the standard Go
         module zip layout: files rooted under "<module>@<version>/"), and optionally
@@ -13133,8 +13585,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: missing the go:publish permission, not licensed,
-            or strict mode is on and no reservation covers the path'
+          description: 'forbidden: missing the go:publish permission, or strict mode
+            is on and no reservation covers the path'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -13168,7 +13620,7 @@ paths:
         path and version can never be uploaded again, and a purged version cannot be
         restored. The content must be removed first (a published version is a 409).
         Purging purged content repeats the delete, so a purge that failed part-way can
-        be retried. Allowed whatever the license state, and on a removed registry.
+        be retried. Allowed on a removed registry.
       parameters:
       - description: Tenant ID
         in: path
@@ -13237,8 +13689,7 @@ paths:
         clients), so this is the only way to take a version away. The zip is kept until it is
         purged, so the version can be restored within the registry's `retention_days`.
         Removing a module leaves its path with the registry, so new versions can be uploaded
-        at once. Entries in the public checksum database are not affected. Allowed
-        whatever the license state.
+        at once. Entries in the public checksum database are not affected.
       parameters:
       - description: Tenant ID
         in: path
@@ -13300,7 +13751,7 @@ paths:
         Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
         back within the registry's `retention_days` of its removal: it is listed and served
         again and its removal tombstone is cleared. A version past its retention, or purged,
-        is a 409. Allowed whatever the license state.
+        is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -13408,8 +13859,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `helm:publish` permission on `tenant_id` and a license that includes hosted
-        registries. A multipart form with the chart archive in `chart` and an optional
+        Requires the `helm:publish` permission on `tenant_id`. A multipart form with the chart archive in `chart` and an optional
         provenance file in `prov`. The chart name must be a valid OCI repository name
         (lowercase, else 422); a chart name lives in one repository of the registry, fixed by
         its first push, and a new name goes in the repository of its own name. In strict mode a
@@ -13452,8 +13902,7 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: tenant mismatch, permission or strict mode; quota_exceeded:
-            the license does not include hosted registries'
+          description: 'forbidden: tenant mismatch, permission or strict mode'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -13497,7 +13946,7 @@ paths:
         chart layer is deleted by the registry's garbage collection once nothing refers to it
         and its grace period has passed. A permanent purged tombstone stays, so the version can
         never be published again, and a purged version cannot be restored. The version must be
-        removed first (a live one is a 409). Allowed whatever the license state, and on a
+        removed first (a live one is a 409). Allowed on a
         removed registry.
       parameters:
       - description: Tenant ID
@@ -13567,8 +14016,7 @@ paths:
         `helm pull oci://`, with every manifest the version was pushed as. The version is
         tombstoned for good, so it cannot be published again (not under another repository
         either) until it is restored. The content is kept until it is purged, so the version
-        can be restored within the registry's `retention_days`. Allowed whatever the license
-        state. Clients that already pulled the chart keep their copy, and Helm caches
+        can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
         downloaded charts, so a removal does not reach a client's cache.
       parameters:
       - description: Tenant ID
@@ -13636,7 +14084,7 @@ paths:
         version back within the registry's `retention_days` of its removal: it is served again
         by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
         the same chart can be pushed again. A version past its retention, a purged one, or one
-        whose content was deleted since is a 409. Allowed whatever the license state.
+        whose content was deleted since is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -13708,8 +14156,7 @@ paths:
         other file uses. `mvn deploy`'s own protocol has no delete operation, so this is
         the only way to remove a deployed version. Clients that already downloaded the
         version keep their copy, and a client that cached the 404 keeps it until its
-        update interval passes or it runs with `-U`. Not gated on the hosted-registry
-        license, so a lapsed organization can still remove its versions. Every
+        update interval passes or it runs with `-U`. Every
         attempt is audited, a refused one included.
       parameters:
       - description: Tenant ID
@@ -13766,8 +14213,7 @@ paths:
     post:
       description: |-
         The last path segment is the version followed by the action, for example
-        `1.0.0:promote`. None of the actions is gated on the hosted-registry license,
-        and every attempt is audited, a refused one included.
+        `1.0.0:promote`. Every attempt is audited, a refused one included.
 
         `:promote` requires the `registries:admin` permission on `tenant_id`. Makes a
         staged version available to readers, whatever principal deployed it, for
@@ -14050,7 +14496,7 @@ paths:
       description: |-
         Requires the `nuget:publish` permission on `tenant_id`. Clears the version's
         deprecation; clearing one that is not set changes nothing. Every attempt is
-        audited. Not gated on the hosted-registry license.
+        audited.
       parameters:
       - description: Tenant ID
         in: path
@@ -14106,8 +14552,7 @@ paths:
         show it. The id and version are matched as NuGet matches them. It is not a
         removal: the version stays listed and downloadable, nothing is tombstoned and
         the flag is reversible (DELETE). Setting the deprecation the version already
-        has changes nothing. Every attempt is audited. Not gated on the
-        hosted-registry license.
+        has changes nothing. Every attempt is audited.
         https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
       parameters:
       - description: Tenant ID
@@ -14176,7 +14621,7 @@ paths:
         and version can never be pushed again, and a purged version cannot be restored. The
         content must be removed first (a published version is a 409). Purging purged
         content repeats the delete, so a purge that failed part-way can be retried. Allowed
-        whatever the license state, and on a removed registry.
+        on a removed registry.
       parameters:
       - description: Tenant ID
         in: path
@@ -14244,8 +14689,8 @@ paths:
         removal: the id and version are tombstoned for good under their canonical form, so
         the same version cannot be pushed again in any spelling. The .nupkg is kept until it
         is purged, so the version can be restored within the registry's `retention_days`.
-        Removing every version keeps the package with the registry. Allowed whatever the
-        license state. A client that already holds the package in its global packages
+        Removing every version keeps the package with the registry. A client that
+        already holds the package in its global packages
         folder keeps using it, and one that cached the version list may see the version for
         up to the client's own HTTP cache lifetime.
       parameters:
@@ -14309,7 +14754,7 @@ paths:
         Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
         back within the registry's `retention_days` of its removal: it is listed and served
         again and its removal tombstone is cleared. A version past its retention, or purged,
-        is a 409. Allowed whatever the license state.
+        is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -14370,9 +14815,8 @@ paths:
         Requires the `registries:hard_delete` permission on `tenant_id`. Irreversible: deletes
         every object under the registry's storage prefix and marks it purged. The registry
         must be removed first (an active one is a 409). Purging an already purged registry
-        repeats the content delete, so a purge that failed part-way can be retried. Allowed
-        whatever the license state. Fails with 501 when the tenant's storage backend cannot
-        delete by prefix.
+        repeats the content delete, so a purge that failed part-way can be retried. Fails
+        with 501 when the tenant's storage backend cannot delete by prefix.
       parameters:
       - description: Tenant ID
         in: path
@@ -14423,7 +14867,6 @@ paths:
         release of the project as removing each one would: the files leave the index at once,
         the file routes answer 404 and each version is tombstoned. The index still answers
         200 with no files, so the name stays with the registry. Content is kept until purged.
-        Not gated on the hosted-registry license.
       parameters:
       - description: Tenant ID
         in: path
@@ -14473,7 +14916,6 @@ paths:
         The content is kept in storage. twine upload's own protocol has no delete operation,
         so this is the only way to remove an uploaded release. To keep a release downloadable
         but steer resolvers away from it, yank it instead.
-        Not gated on the hosted-registry license, so a lapsed organization can still remove its releases.
       parameters:
       - description: Tenant ID
         in: path
@@ -14530,7 +14972,7 @@ paths:
         identical bytes). A permanent purged tombstone stays, so the version can never be
         uploaded again, and the filenames stay recorded. The release must be removed first
         (an active release is a 409). Purging a purged release repeats the delete, so a purge
-        that failed part-way can be retried. Allowed whatever the license state.
+        that failed part-way can be retried.
       parameters:
       - description: Tenant ID
         in: path
@@ -14588,7 +15030,7 @@ paths:
         (any spelling of the version) back within the registry's `retention_days` of its
         removal, with the files its removal took: they are listed and served again and the
         removal tombstone is cleared. Files removed on their own stay removed. A release past
-        its retention, or purged, is a 409. Allowed whatever the license state.
+        its retention, or purged, is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -14644,7 +15086,6 @@ paths:
       description: |-
         Requires the `pypi:delete` permission on `tenant_id`. Clears PEP 592's yank flag
         and its reason; unyanking a release that is not yanked changes nothing.
-        Not gated on the hosted-registry license.
       parameters:
       - description: Tenant ID
         in: path
@@ -14705,7 +15146,7 @@ paths:
         and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
         It is not a removal: nothing is tombstoned or purged and the flag is reversible.
         Yanking a yanked release with a new reason changes the reason; with the same
-        reason it changes nothing. Not gated on the hosted-registry license.
+        reason it changes nothing.
       parameters:
       - description: Tenant ID
         in: path
@@ -14775,7 +15216,7 @@ paths:
         it leaves the index at once and its file, `.metadata` and provenance routes answer 404.
         The release and its other files stay. The filename is recorded for good: PyPI never
         reuses a filename, so uploading it again is refused, even with identical content.
-        Content is kept until purged. Not gated on the hosted-registry license.
+        Content is kept until purged.
       parameters:
       - description: Tenant ID
         in: path
@@ -14828,7 +15269,7 @@ paths:
         the removed file purged and deletes its content, except objects another file still
         references. The filename stays recorded and can never be uploaded again. The file
         must be removed first (a ready file is a 409). Purging a purged file repeats the
-        delete. Allowed whatever the license state.
+        delete.
       parameters:
       - description: Tenant ID
         in: path
@@ -14885,7 +15326,7 @@ paths:
         removed on its own back within the registry's `retention_days` of its removal. A file
         removed with its release is restored by restoring the release (409 here). A file past
         its retention, or purged, is a 409, as is one whose release has another source
-        distribution now. Allowed whatever the license state.
+        distribution now.
       parameters:
       - description: Tenant ID
         in: path
@@ -14941,8 +15382,7 @@ paths:
       description: |-
         Requires the `registries:hard_delete` permission on `tenant_id`. Purges every
         removed release of the project as purging each one would. Every release must be
-        removed first: a project with an active release is a 409. Allowed whatever the
-        license state.
+        removed first: a project with an active release is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -15043,14 +15483,18 @@ paths:
       consumes:
       - application/json
       description: |-
-        Requires the `registries:admin` permission on `tenant_id` and a license that includes
-        hosted registries. Reservations are unique across the organization: a pattern that
-        overlaps another reservation of the same ecosystem, in any registry of any tenant of
-        the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+        Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+        organization-wide: every mirror of every tenant of the organization refuses what it
+        covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+        ignored by the other tenants. A pattern that overlaps another reservation of the same
+        ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+        example `@acme` and `@acme/foo`, or `com.acme` and
         `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
         conflicting reservation only when it belongs to this tenant. Only hosted registries
-        have reservations. A pattern that covers a package another hosted registry of the
-        organization already holds is a 409 as well. A reservation of one exact name is
+        have reservations. A pattern that covers a package another hosted registry of this
+        tenant already holds is a 409 as well. For an organization-wide reservation the check
+        also covers the other tenants of the organization, and that 409 does not say which
+        tenant, registry or package. A reservation of one exact name is
         checked against the public names the tenant's mirrors serve: when a mirror's upstream has
         the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
         (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -15084,8 +15528,7 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: tenant mismatch or insufficient permission; quota_exceeded:
-            the license does not include hosted registries'
+          description: 'forbidden: tenant mismatch or insufficient permission'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -15115,9 +15558,9 @@ paths:
   /api/v1/tenants/{tenant_id}/registries/{registry_id}/reservations/{reservation_id}:
     delete:
       description: |-
-        Requires the `registries:admin` permission on `tenant_id`. Works whatever the
-        license state and the registry's state, so a removed registry's names can be
-        released. Removing a reservation does not delete anything already published; the
+        Requires the `registries:admin` permission on `tenant_id`, and `org_settings:write`
+        for an organization-wide reservation. Works whatever the
+        registry's state, so a removed registry's names can be released. Removing a reservation does not delete anything already published; the
         ever-hosted record keeps blocking mirrors for names that were published.
       parameters:
       - description: Tenant ID
@@ -15141,7 +15584,8 @@ paths:
         "204":
           description: No Content
         "403":
-          description: 'forbidden: tenant mismatch or insufficient permission'
+          description: 'forbidden: tenant mismatch, insufficient permission, or an
+            organization-wide reservation without org_settings:write'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -15162,7 +15606,10 @@ paths:
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. Only a removed registry
         within its retention period can be restored; an active one is a 409, and so is one
-        whose retention has ended or that was purged. Allowed whatever the license state.
+        whose retention has ended or that was purged.
+        Restoring counts against the tenant's mirror limit or, for a hosted registry, its hosted
+        registry limit (403 quota_exceeded); the state and retention checks come first, so a
+        registry past its retention is a 409 even when the tenant is full.
       parameters:
       - description: Tenant ID
         in: path
@@ -15182,7 +15629,8 @@ paths:
           schema:
             $ref: '#/definitions/Registry'
         "403":
-          description: 'forbidden: tenant mismatch or insufficient permission'
+          description: 'forbidden: tenant mismatch or insufficient permission; quota_exceeded:
+            the tenant''s mirror or hosted registry limit is reached'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -15197,6 +15645,11 @@ paths:
           description: internal_error
           schema:
             $ref: '#/definitions/ApiErrorResponse'
+        "503":
+          description: 'internal_error: other mirror changes in the tenant held it
+            too long; retry after the Retry-After delay'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
       security:
       - BearerAuth: []
       summary: Restore a removed registry
@@ -15207,8 +15660,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `admin` role on `tenant_id`, and a license that includes hosted
-        registries for the organization. Multipart form: "rpm" (the .rpm file itself:
+        Requires the `admin` role on `tenant_id`. Multipart form: "rpm" (the .rpm file itself:
         every field is read from its own header, nothing else is taken from the
         request). A file that is not a valid rpm, or whose signature does not verify
         against a key registered on the registry, is a 422; an unsigned package is
@@ -15254,8 +15706,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: not licensed, or strict mode is on and no reservation
-            covers the name'
+          description: 'forbidden: strict mode is on and no reservation covers the
+            name'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -15292,7 +15744,7 @@ paths:
         stays, so the same name, version, release and architecture can never be uploaded
         again, and a purged package cannot be restored. The package must be removed first (a
         published package is a 409). Purging a purged package repeats the delete, so a purge
-        that failed part-way can be retried. Allowed whatever the license state, and on a
+        that failed part-way can be retried. Allowed on a
         removed registry.
       parameters:
       - description: Tenant ID
@@ -15359,8 +15811,7 @@ paths:
         leaves the package out, a removed package never reaches a mirror, and the same
         name, version, release and architecture is tombstoned for good, whatever its epoch,
         so it cannot be uploaded again. The file is kept until it is purged, so the package
-        can be restored within the registry's `retention_days`. Allowed whatever the license
-        state. A registry with tenant signing keeps serving its last signed repodata, which
+        can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
         still lists the package, until the tenant signs the new snapshot (see
         `rpm/pending-repomd`); installing the package fails in between because its file is
         gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -15426,8 +15877,7 @@ paths:
         Requires the `registries:admin` permission on `tenant_id`. Brings a removed
         package back within the registry's `retention_days` of its removal: the `.rpm` is
         served again, the next repodata snapshot lists it and its removal tombstone is
-        cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-        license state. With tenant signing the repodata lists it again only once the
+        cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
         tenant signs the new snapshot.
       parameters:
       - description: Tenant ID
@@ -15527,8 +15977,7 @@ paths:
       consumes:
       - application/octet-stream
       description: |-
-        Requires the `admin` role on `tenant_id`, and a license that includes hosted
-        registries for the organization. The body is the detached OpenPGP signature
+        Requires the `admin` role on `tenant_id`. The body is the detached OpenPGP signature
         (armored or binary) of the pending repomd.xml. kurra verifies it against the
         public keys registered on the registry, never signs, and on success serves the
         repomd.xml with this signature, byte for byte, as repodata/repomd.xml.asc.
@@ -15558,10 +16007,6 @@ paths:
           description: '{ok, revision, state, signed_by}'
           schema:
             type: object
-        "403":
-          description: 'forbidden: not licensed'
-          schema:
-            $ref: '#/definitions/ApiErrorResponse'
         "404":
           description: 'not_found: unknown registry, or nothing is waiting for a signature'
           schema:
@@ -15590,7 +16035,7 @@ paths:
         Requires the `rubygems:delete` permission on `tenant_id`. Soft-removes every
         published version of the gem, on every platform, as removing each one would. The gem
         keeps its name in the registry, so new versions can be pushed at once; the removed
-        versions can never be pushed again. Not gated on the hosted-registry license.
+        versions can never be pushed again.
       parameters:
       - description: Tenant ID
         in: path
@@ -15645,7 +16090,7 @@ paths:
         pushed again. The content is kept until it is purged, so the version can be restored
         within the registry's `retention_days`, which `gem yank` cannot do. A
         platform-specific gem is removed with the `platform` query parameter and leaves the
-        other platforms of the version alone. Not gated on the hosted-registry license.
+        other platforms of the version alone.
       parameters:
       - description: Tenant ID
         in: path
@@ -15707,8 +16152,7 @@ paths:
         version still references the same content. A permanent purged tombstone stays, so the
         version can never be pushed again, and the version stays marked "-" in `versions`.
         The version must be removed first (a published version is a 409). Purging a purged
-        version repeats the delete, so a purge that failed part-way can be retried. Allowed
-        whatever the license state.
+        version repeats the delete, so a purge that failed part-way can be retried.
       parameters:
       - description: Tenant ID
         in: path
@@ -15770,7 +16214,7 @@ paths:
         back within the registry's `retention_days` of its removal, whether `gem yank` or an
         administrator removed it: it downloads again, appears in the info document and
         loses its "-" in `versions`, and its removal tombstone is cleared. A version past its
-        retention, or purged, is a 409. Allowed whatever the license state.
+        retention, or purged, is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -15830,8 +16274,7 @@ paths:
       description: |-
         Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
         version of the gem, on every platform, as purging each one would. Every version must
-        be removed first: a gem with a published version is a 409. Allowed whatever the
-        license state.
+        be removed first: a gem with a published version is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -15881,7 +16324,7 @@ paths:
     get:
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. Revoked keys are included
-        with `revoked_at` set. Works whatever the license state.
+        with `revoked_at` set.
       parameters:
       - description: Tenant ID
         in: path
@@ -15931,9 +16374,8 @@ paths:
       - application/json
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-        verify what is uploaded to it, and a license that includes hosted registries is required; on
-        an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-        required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+        verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+        verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
         form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
         signatures against these keys and never holds private keys: a keyring containing private key
         material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -15941,6 +16383,17 @@ paths:
         registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
         With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
         bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+        With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+        as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+        images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+        With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+        none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+        from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+        or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+        P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+        On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+        and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+        `warnings` entry saying so.
       parameters:
       - description: Tenant ID
         in: path
@@ -15969,14 +16422,17 @@ paths:
                 items:
                   $ref: '#/definitions/RegistrySigningKey'
                 type: array
+              warnings:
+                items:
+                  type: string
+                type: array
             type: object
         "400":
           description: 'bad_request: malformed body'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: tenant mismatch or insufficient permission; quota_exceeded:
-            the license does not include hosted registries'
+          description: 'forbidden: tenant mismatch or insufficient permission'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -16006,8 +16462,8 @@ paths:
     post:
       description: |-
         Requires the `registries:admin` permission on `tenant_id`. The key stays listed with
-        `revoked_at` set and is no longer used to verify signatures. Works whatever the license
-        state and the registry's state. Revoking twice is a 409.
+        `revoked_at` set and is no longer used to verify signatures. Works whatever the
+        registry's state. Revoking twice is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -16057,8 +16513,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `terraform:publish` permission on `tenant_id`, and a license
-        that includes hosted registries for the organization. Every attempt, refused
+        Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
         ones included, is audited. Multipart form: "namespace", "name", "system"
         (the module's target provider, such as "aws"), "version" (a semantic version, with
         or without a leading "v"; build metadata such as 1.0.0+build is kept for display
@@ -16118,8 +16573,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: missing the terraform:publish permission, not licensed,
-            or strict mode is on and no reservation covers the namespace'
+          description: 'forbidden: missing the terraform:publish permission, or strict
+            mode is on and no reservation covers the namespace'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -16151,8 +16606,8 @@ paths:
         references the same content. A permanent purged tombstone stays, so the version can
         never be uploaded again, and a purged version cannot be restored. The content must
         be removed first (a published version is a 409). Purging purged content repeats the
-        delete, so a purge that failed part-way can be retried. Allowed whatever the license
-        state, and on a removed registry.
+        delete, so a purge that failed part-way can be retried. Allowed
+        on a removed registry.
       parameters:
       - description: Tenant ID
         in: path
@@ -16220,7 +16675,7 @@ paths:
         version cannot be uploaded again, with or without build metadata. The archive is
         kept until it is purged, so the version can be restored within the registry's
         `retention_days`. Removing every version keeps the module with the registry.
-        Allowed whatever the license state. A configuration that already installed the
+        A configuration that already installed the
         module keeps its `.terraform` copy and a lock file pins no module, so the next
         `terraform init` fails for a pinned version.
       parameters:
@@ -16284,7 +16739,7 @@ paths:
         Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
         back within the registry's `retention_days` of its removal: it is listed and served
         again and its removal tombstone is cleared. A version past its retention, or purged,
-        is a 409. Allowed whatever the license state.
+        is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -16344,8 +16799,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `terraform:publish` permission on `tenant_id`, and a license
-        that includes hosted registries for the organization. Every attempt, refused
+        Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
         ones included, is audited. Multipart form: "namespace", "type" (for example
         "random" for terraform-provider-random), "version" (a semantic version, with or
         without a leading "v"), "protocols" (optional, comma separated plugin protocol
@@ -16418,8 +16872,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: missing the terraform:publish permission, not licensed,
-            or strict mode is on and no reservation covers the namespace'
+          description: 'forbidden: missing the terraform:publish permission, or strict
+            mode is on and no reservation covers the namespace'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -16452,7 +16906,7 @@ paths:
         stays, so the version can never be uploaded again, and a purged version cannot be
         restored. The content must be removed first (a published version is a 409).
         Purging purged content repeats the delete, so a purge that failed part-way can be
-        retried. Allowed whatever the license state, and on a removed registry.
+        retried. Allowed on a removed registry.
       parameters:
       - description: Tenant ID
         in: path
@@ -16519,8 +16973,7 @@ paths:
         including links already issued; a removed version never reaches a mirror. The
         provider and canonical version are tombstoned for good, so the same version cannot
         be uploaded again. The content is kept until it is purged, so the version can be
-        restored within the registry's `retention_days`. Allowed whatever the license
-        state. A lock file that pins the version fails its next `terraform init` unless the
+        restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
         provider is already in the plugin cache.
       parameters:
       - description: Tenant ID
@@ -16583,7 +17036,7 @@ paths:
         Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
         back within the registry's `retention_days` of its removal: it is listed and served
         again with every platform and its removal tombstone is cleared. A version past its
-        retention, or purged, is a 409. Allowed whatever the license state.
+        retention, or purged, is a 409.
       parameters:
       - description: Tenant ID
         in: path
@@ -16717,10 +17170,65 @@ paths:
       summary: List a registry's tombstones
       tags:
       - registries
+  /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}:
+    delete:
+      description: |-
+        Requires the `registries:admin` permission on `tenant_id`. Stops a custom hostname of
+        one of the tenant's registries serving, and frees its place against the registry's
+        hostname limit. Clients still using it will fail to connect, pull, push or log in, so
+        `confirm` must repeat the hostname or the request is a 422. The registry's primary
+        hostname and its platform hostname (`<slug>.<registry base domain>`) cannot be released
+        (409): make another hostname the primary first. A released hostname outside the registry
+        base domain can be claimed by anyone who passes verification; one under it stays
+        reserved to the tenant.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenant_id
+        required: true
+        type: string
+      - description: The hostname to release
+        in: path
+        name: hostname
+        required: true
+        type: string
+      - description: The hostname again, to confirm
+        in: query
+        name: confirm
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "403":
+          description: 'forbidden: tenant mismatch or insufficient permission'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "404":
+          description: 'not_found: the tenant holds no such custom hostname'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "409":
+          description: 'conflict: the primary or platform hostname'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "422":
+          description: 'validation_error: confirm missing or not the hostname'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "500":
+          description: internal_error
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Release a registry hostname
+      tags:
+      - registries
   /api/v1/tenants/{tenant_id}/roles:
     get:
       description: |-
-        Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission.
+        Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission. Available at every license tier; creating custom roles is an enterprise feature.
         Each role carries `member_count` and `token_count` (this tenant's users and tokens holding it).
       parameters:
       - description: Tenant ID
@@ -16748,8 +17256,7 @@ paths:
       - BearerAuth: []
       summary: List a tenant's roles
       tags:
-      - custom-roles
-      - enterprise
+      - roles
     post:
       description: |-
         Requires the `roles:write` permission and a license that includes custom roles
@@ -16884,8 +17391,7 @@ paths:
       - BearerAuth: []
       summary: Get a tenant's role
       tags:
-      - custom-roles
-      - enterprise
+      - roles
     put:
       description: |-
         Full replace, not a merge: permissions omitted from the body are removed.
@@ -16922,7 +17428,8 @@ paths:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
           description: 'forbidden: custom roles not licensed; permission_escalation:
-            adds permissions the caller does not hold (keys in details)'
+            adds permissions the caller does not hold, or renames a role holding one
+            (keys in details)'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "404":
@@ -17241,7 +17748,6 @@ paths:
         - min_age
         - signature
         - attestation
-        - scan
         in: query
         name: gate
         type: string
@@ -17938,7 +18444,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: an invalid setting value'
+          description: 'validation_error: `settings` is missing, or a setting value
+            is invalid'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -17953,8 +18460,7 @@ paths:
   /api/v1/tenants/{tenant_id}/shadow-overrides:
     delete:
       description: |-
-        Requires the `registries:admin` permission on `tenant_id`. Allowed whatever the license
-        state. The name is probed again at its next publish or reservation; names already
+        Requires the `registries:admin` permission on `tenant_id`. The name is probed again at its next publish or reservation; names already
         published stay published.
       parameters:
       - description: Tenant ID
@@ -18043,8 +18549,7 @@ paths:
       consumes:
       - application/json
       description: |-
-        Requires the `registries:admin` permission on `tenant_id` and a license that includes
-        hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+        Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
         with a 409 when one of the tenant's mirrors already serves a public package of that
         name, because every mirror of the tenant would refuse it from then on. Recording an
         override for the exact name accepts that: later publishes and reservations of the name
@@ -18074,8 +18579,7 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "403":
-          description: 'forbidden: tenant mismatch or insufficient permission; quota_exceeded:
-            the license does not include hosted registries'
+          description: 'forbidden: tenant mismatch or insufficient permission'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
@@ -18170,7 +18674,9 @@ paths:
       - application/json
       description: |-
         Requires the `credentials:write` permission on `tenant_id`. The secret is
-        write-only: never echoed back, here or by any other endpoint.
+        write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+        required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+        credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
       parameters:
       - description: Tenant ID
         in: path
@@ -18203,7 +18709,8 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: bad name/scheme, or missing username/secret'
+          description: 'validation_error: bad name/scheme, missing username/secret,
+            or missing or invalid allowed_upstreams'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -18305,7 +18812,10 @@ paths:
         Requires the `credentials:write` permission on `tenant_id`. Only the fields present
         change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
         edit does not). Registries referencing the credential pick up the new secret on their
-        next upstream fetch.
+        next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+        may be sent to: removing entries needs nothing more, but adding or replacing one requires
+        `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+        in any state would be left outside the new list.
       parameters:
       - description: Tenant ID
         in: path
@@ -18343,11 +18853,13 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "409":
-          description: 'conflict: name already in use'
+          description: 'conflict: name already in use, or registries still use an
+            upstream outside the new allowed_upstreams'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: no fields given, or an invalid value'
+          description: 'validation_error: no fields given, an invalid value, or allowed_upstreams
+            widened without secret'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "500":
@@ -18409,8 +18921,9 @@ paths:
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "422":
-          description: 'validation_error: registry_id missing, or not a mirror with
-            an http(s) upstream_url'
+          description: 'validation_error: registry_id missing, not a mirror with an
+            http(s) upstream_url, or an upstream_url outside the credential''s allowed_upstreams
+            (nothing is sent)'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
         "429":
@@ -18549,7 +19062,7 @@ paths:
         include permissions the caller does not hold (403 `permission_escalation`; holders
         of the system admin role may grant any role). A person who is not yet a member of
         any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-        organization's member limit (`max_members`, unlimited when unset) is reached.
+        organization's member limit (`max_members`, unlimited without a license limit) is reached.
       parameters:
       - description: Tenant ID
         in: path
@@ -18607,7 +19120,8 @@ paths:
         role has permissions the caller lacks cannot be removed (403 `permission_escalation`,
         system admin exempt). The removal now also revokes, in the same transaction, the
         member's browser sessions and API tokens in this tenant (never another tenant's);
-        the audit event records how many of each.
+        the audit event records how many of each. Pending invites the user issued in this
+        tenant are withdrawn as well.
       parameters:
       - description: Tenant ID
         in: path
@@ -18659,6 +19173,8 @@ paths:
         effect immediately: sessions resolve the role from the membership on every request,
         and the member's API tokens in this tenant that carry permissions the new role does
         not grant are revoked in the same transaction (the count is in the audit event).
+        A pending invite the member issued is withdrawn when it is moved to a role that no
+        longer covers the invite's role.
       parameters:
       - description: Tenant ID
         in: path
@@ -19152,8 +19668,7 @@ paths:
   /cargo/{slug}/api/v1/crates/{crate}/{version}/unyank:
     put:
       description: |-
-        Clears a version's yanked flag. Needs the cargo:delete permission and is not
-        gated by the license. A version an administrator removed answers 404.
+        Clears a version's yanked flag. Needs the cargo:delete permission. A version an administrator removed answers 404.
         https://doc.rust-lang.org/cargo/reference/registry-web-api.html#unyank
       parameters:
       - description: Registry slug
@@ -19198,7 +19713,7 @@ paths:
       description: |-
         Marks a version yanked: it stays downloadable and listed in the index with
         yanked set, so existing lockfiles keep building and new resolution skips it.
-        Reversible with unyank, never removed or purged, and not gated by the license.
+        Reversible with unyank, never removed or purged.
         Needs the cargo:delete permission. Yanking a yanked version answers ok. A version
         an administrator removed answers 404.
         https://doc.rust-lang.org/cargo/reference/registry-web-api.html#yank
@@ -19305,8 +19820,7 @@ paths:
         '_', a letter first, at most 64 characters, not reserved) and the version a
         semantic version. '-' and '_' are the same character and case is folded when
         comparing names, so Foo_Bar and foo-bar are one crate. Publishing a version again,
-        in any spelling that differs only by build metadata, answers 409. The hosted-registry
-        license is required; a mirror answers 405. With strict mode on (the default) the
+        in any spelling that differs only by build metadata, answers 409. A mirror answers 405. With strict mode on (the default) the
         crate name must be covered by one of the registry's reservations, or the publish is a
         403. The first publish of a name the tenant's hosted registries have not recorded is
         checked against the tenant's Cargo mirrors: when one serves the crate the publish is a
@@ -19330,8 +19844,8 @@ paths:
           schema:
             type: object
         "403":
-          description: '{errors: [{detail}]}: not licensed, missing the cargo:publish
-            permission, or strict mode is on and no reservation covers the name'
+          description: '{errors: [{detail}]}: missing the cargo:publish permission,
+            or strict mode is on and no reservation covers the name'
           schema:
             type: object
         "404":
@@ -19515,7 +20029,8 @@ paths:
         of the organisation, or ever published to one by the tenant, is a 403 on a
         mirror (not a 404, which would let a GOPROXY list fall through to the next
         entry), also when a copy is cached; golang.org/toolchain is never denied. A
-        mirror proxies the checksum databases sum.golang.org and
+        mirror proxies the .info of a version query (a branch, a commit id) live and
+        never stores it. A mirror proxies the checksum databases sum.golang.org and
         sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
         tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
         Basic (netrc, any user name) credentials.
@@ -19574,7 +20089,8 @@ paths:
         of the organisation, or ever published to one by the tenant, is a 403 on a
         mirror (not a 404, which would let a GOPROXY list fall through to the next
         entry), also when a copy is cached; golang.org/toolchain is never denied. A
-        mirror proxies the checksum databases sum.golang.org and
+        mirror proxies the .info of a version query (a branch, a commit id) live and
+        never stores it. A mirror proxies the checksum databases sum.golang.org and
         sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
         tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
         Basic (netrc, any user name) credentials.
@@ -19634,7 +20150,7 @@ paths:
       consumes:
       - multipart/form-data
       description: |-
-        Requires the `helm:publish` permission and a license that includes hosted registries.
+        Requires the `helm:publish` permission.
         A multipart form with the chart archive in `chart` and an optional `.prov` file in
         `prov`. The chart name must be a valid OCI repository name (lowercase), else 422; a
         chart name lives in one repository of the registry, fixed by its first push. A
@@ -19666,7 +20182,7 @@ paths:
               type: boolean
             type: object
         "403":
-          description: missing permission, no license, or strict mode
+          description: missing permission or strict mode
           schema:
             additionalProperties:
               type: string
@@ -19699,8 +20215,7 @@ paths:
       description: |-
         Requires the `helm:delete` permission. Removes the chart version as an administrator's
         removal does (see the admin API): it answers 404 at once, can be restored within the
-        registry's retention, and cannot be published again until restored. Allowed whatever
-        the license state.
+        registry's retention, and cannot be published again until restored.
       parameters:
       - description: Registry slug
         in: path
@@ -19990,8 +20505,7 @@ paths:
         decides whether release or snapshot versions are accepted, and its signature
         policy whether a version needs verified signatures before it becomes available.
         A request without a valid token gets 401 with a Basic challenge. The token
-        needs the maven:publish permission (403 otherwise) and the hosted-registry
-        license is required; a mirror answers 405. Every attempt is audited: each file
+        needs the maven:publish permission (403 otherwise); a mirror answers 405. Every attempt is audited: each file
         stored (and one found already stored), the version becoming available, and each
         refusal with the coordinates it named and the reason given. With strict mode on
         (the default) the groupId must be covered by one of the registry's reservations,
@@ -20023,8 +20537,8 @@ paths:
           schema:
             type: string
         "403":
-          description: missing the maven:publish permission, not licensed, or strict
-            mode is on and no reservation covers the groupId
+          description: missing the maven:publish permission, or strict mode is on
+            and no reservation covers the groupId
           schema:
             type: string
         "404":
@@ -20102,8 +20616,7 @@ paths:
           schema:
             type: object
         "403":
-          description: missing permission (JSON error naming it), or (dist-tag rm)
-            the license does not include hosted registries
+          description: missing permission (JSON error naming it)
           schema:
             type: object
         "404":
@@ -20260,9 +20773,8 @@ paths:
           schema:
             type: object
         "403":
-          description: missing npm:publish (or npm:delete) permission, the license
-            does not include hosted registries, or strict mode is on and no reservation
-            of the registry covers the name (JSON error)
+          description: missing npm:publish (or npm:delete) permission, or strict mode
+            is on and no reservation of the registry covers the name (JSON error)
           schema:
             type: object
         "405":
@@ -20497,8 +21009,8 @@ paths:
         true duplicate answers 409, because `--skip-duplicate` treats every 409 as
         success: a version that was removed earlier answers 403, a push of the same
         version in flight answers 503 with Retry-After. A symbol package (.snupkg) is
-        refused with 501 and nothing is stored. Needs the nuget:publish permission
-        and the hosted-registry license; a mirror answers 405. The token is sent as
+        refused with 501 and nothing is stored. Needs the nuget:publish permission;
+        a mirror answers 405. The token is sent as
         X-NuGet-ApiKey, as the Basic password after a challenge, or as a Bearer
         token. Every attempt is audited. With strict mode on (the default) the id
         must be covered by one of the registry's reservations, or the push is a 403.
@@ -20525,9 +21037,9 @@ paths:
           schema:
             type: string
         "403":
-          description: missing the nuget:publish permission, not licensed, the version
-            was removed earlier, strict mode is on and no reservation covers the id,
-            or the id is already served by a mirror of the tenant and has no override
+          description: missing the nuget:publish permission, the version was removed
+            earlier, strict mode is on and no reservation covers the id, or the id
+            is already served by a mirror of the tenant and has no override
           schema:
             type: string
         "404":
@@ -20571,8 +21083,8 @@ paths:
         and autocomplete. The id and version are matched as NuGet matches them, so
         the client's spelling does not matter. Unlisting a version that is unlisted
         answers 204 and changes nothing. It is not a removal: it is reversible with a
-        relist and nothing is deleted or purged. Needs the nuget:delete permission and
-        is not gated by the license; a mirror answers 405. Every attempt is audited.
+        relist and nothing is deleted or purged. Needs the nuget:delete permission; a
+        mirror answers 405. Every attempt is audited.
         https://learn.microsoft.com/nuget/api/package-publish-resource#delete-a-package
       parameters:
       - description: Registry slug
@@ -20615,8 +21127,7 @@ paths:
     post:
       description: |-
         Lists a version again. Succeeds when the version is already listed. Needs the
-        nuget:delete permission and is not gated by the license; a mirror answers
-        405. Every attempt is audited.
+        nuget:delete permission; a mirror answers 405. Every attempt is audited.
         https://learn.microsoft.com/nuget/api/package-publish-resource#relist-a-package
       parameters:
       - description: Registry slug
@@ -20832,8 +21343,8 @@ paths:
         screen can show who's signing in before any form submission.
       parameters:
       - description: Signed onboarding token from the redirect
-        in: query
-        name: token
+        in: header
+        name: X-Kurra-Token
         required: true
         type: string
       produces:
@@ -20845,6 +21356,8 @@ paths:
             properties:
               avatar_url:
                 type: string
+              can_create_organization:
+                type: boolean
               has_existing_membership:
                 type: boolean
               login:
@@ -20942,6 +21455,10 @@ paths:
           description: 'validation_error: invalid/expired/already-used token'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
+        "500":
+          description: 'internal_error: the single-use store is unavailable'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
       summary: Accept a pending invite
       tags:
       - oauth
@@ -20954,8 +21471,8 @@ paths:
         the original callback and this read.
       parameters:
       - description: Signed select-organization token from the redirect
-        in: query
-        name: token
+        in: header
+        name: X-Kurra-Token
         required: true
         type: string
       produces:
@@ -21056,6 +21573,10 @@ paths:
             type: object
         "422":
           description: 'validation_error: invalid/expired/already-used token'
+          schema:
+            $ref: '#/definitions/ApiErrorResponse'
+        "500":
+          description: 'internal_error: the single-use store is unavailable'
           schema:
             $ref: '#/definitions/ApiErrorResponse'
       summary: Switch to create-a-new-organization
@@ -21225,10 +21746,13 @@ paths:
       description: |-
         On a mirror registry, a cache-through fetch of an immutable package file (or its
         `.metadata` core metadata) from the host named in the rewritten index url:
-        path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-        host or a host its own index for the project names is served. The file name must
-        belong to the project in the path (404 otherwise), and a name reserved by a hosted
-        registry is a 403 also for cached files. On a hosted registry, serves a ready file
+        path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+        writes it. A file not yet cached is fetched only when the project's own index lists
+        that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+        when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+        project in the path and state a version the name can be read from (404 otherwise),
+        and a name reserved by a hosted registry, or any other project the file name can
+        mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
         uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
         a removed or unknown file is a 404 and never reaches an upstream. Hosted files
         carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -21294,10 +21818,13 @@ paths:
       description: |-
         On a mirror registry, a cache-through fetch of an immutable package file (or its
         `.metadata` core metadata) from the host named in the rewritten index url:
-        path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-        host or a host its own index for the project names is served. The file name must
-        belong to the project in the path (404 otherwise), and a name reserved by a hosted
-        registry is a 403 also for cached files. On a hosted registry, serves a ready file
+        path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+        writes it. A file not yet cached is fetched only when the project's own index lists
+        that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+        when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+        project in the path and state a version the name can be read from (404 otherwise),
+        and a name reserved by a hosted registry, or any other project the file name can
+        mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
         uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
         a removed or unknown file is a 404 and never reaches an upstream. Hosted files
         carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -21415,7 +21942,7 @@ paths:
         blake2_256_digest is required and must match. Uploading the same file again
         answers 200; a different file with the same name answers 400, a claim held by
         another upload of the same file 503 with Retry-After, and a removed filename 400.
-        The hosted-registry license is required; a mirror answers 405. With strict mode
+        A mirror answers 405. With strict mode
         on (the default) the project name must be covered by one of the registry's
         reservations, or the upload is a 403. The first upload of a name no mirror of the
         tenant has been told about is checked against the tenant's PyPI mirrors: when one
@@ -21448,8 +21975,8 @@ paths:
           schema:
             type: string
         "403":
-          description: hosted registry not licensed, strict mode is on and no reservation
-            covers the name, or the release was removed
+          description: strict mode is on and no reservation covers the name, or the
+            release was removed
           schema:
             type: string
         "404":
@@ -21641,6 +22168,24 @@ paths:
       summary: PyPI simple index
       tags:
       - pypi
+  /readyz:
+    get:
+      description: 200 while the instance accepts traffic; 503 while it is shutting
+        down or its database does not answer.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: '{status: ok}'
+          schema:
+            type: object
+        "503":
+          description: '{status: unavailable}'
+          schema:
+            type: object
+      summary: Readiness check
+      tags:
+      - health
   /rpm/{slug}/{path}:
     get:
       description: |-
@@ -21822,8 +22367,8 @@ paths:
         rubygems.org accepts (ASCII letters, digits, '-', '_' and '.', at least one
         letter, at most 255 characters) and the version a gem version; names compare
         case-insensitively. Pushing a version again, in any spelling that has the same
-        canonical version for the platform (1.0 and 1.0.0), answers 409. The
-        hosted-registry license is required; a mirror answers 405. With strict mode on
+        canonical version for the platform (1.0 and 1.0.0), answers 409. A
+        mirror answers 405. With strict mode on
         (the default) the gem name must be covered by one of the registry's reservations,
         or the push is a 403. The first push of a name the tenant's hosted registries have
         not recorded is checked against the tenant's RubyGems mirrors: when one serves the
@@ -21846,8 +22391,8 @@ paths:
           schema:
             type: string
         "403":
-          description: not licensed, missing the rubygems:publish permission, or strict
-            mode is on and no reservation covers the name
+          description: missing the rubygems:publish permission, or strict mode is
+            on and no reservation covers the name
           schema:
             type: string
         "404":
@@ -21940,7 +22485,7 @@ paths:
         Removes a version, as yank does on rubygems.org: it leaves the info document,
         is marked with a "-" in versions and its .gem answers 404 at once. There is no
         unyank, and the version can never be pushed again. Needs the rubygems:delete
-        permission and is not gated by the license. Parameters come from the query or a
+        permission. Parameters come from the query or a
         form body; a second yank of the version answers 422.
         https://guides.rubygems.org/rubygems-org-api/
       parameters:
@@ -22623,8 +23168,7 @@ paths:
         Served on a hosted Docker or Helm registry hostname, never on kurra's own primary host.
         Removes the repository's link to the blob; other repositories keep theirs. Refused
         with 409 `DENIED` while a manifest of the repository still names the blob, so delete
-        the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm) but not the
-        hosted-registry license.
+        the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm).
       parameters:
       - description: Repository name (may contain slashes)
         in: path
@@ -22770,8 +23314,7 @@ paths:
         registry a tag removes only the tag; on a Helm registry a tag removes the chart version
         (Helm has no other way to remove), with every manifest it was pushed as, and the version
         cannot be published again until an administrator restores it. Needs `oci:delete` (Docker)
-        or `helm:delete` (Helm) but not the hosted-registry license. A mirror answers 405
-        `UNSUPPORTED`.
+        or `helm:delete` (Helm). A mirror answers 405 `UNSUPPORTED`.
       parameters:
       - description: Repository name (may contain slashes)
         in: path
@@ -22828,9 +23371,8 @@ paths:
     put:
       description: |-
         Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-        host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-        and the hosted-registry license; every blob and child manifest the manifest names
-        must already be in the repository. A hosted Helm registry accepts only Helm charts:
+        host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+        every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
         the chart name must be the last component of the repository, the tag must be the
         chart version (`+` written as `_`), a published version is immutable (the same chart
         again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -22952,8 +23494,8 @@ tags:
 - description: 'The rest of the GitHub OAuth journey: onboarding a brand-new user,
     and choosing (or creating) the organization a sign-in resolves to.'
   name: oauth
-- description: Unauthenticated liveness probe. The only endpoint safe to point a load
-    balancer or uptime check at.
+- description: Unauthenticated liveness and readiness probes. The only endpoints safe
+    to point a load balancer or uptime check at.
   name: health
 - description: 'The signed-in caller''s own account: identity, personal API tokens,
     active sessions, recent activity, and starting a new organization.'
@@ -23098,6 +23640,7 @@ x-tagGroups:
   - security
   - audit
   - permissions
+  - network-allowlist
 - name: Kurra Enterprise API
   tags:
   - sso
@@ -23108,7 +23651,6 @@ x-tagGroups:
   - license-policy
   - advisory-verdicts
   - sbom
-  - network-allowlist
   - access-control
   - billing
   - publish

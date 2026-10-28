@@ -65,7 +65,6 @@ resource "kurra_organization" "this" {
 				Config: cfg("renamed"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("kurra_organization.this", "name", "renamed"),
-					resource.TestCheckResourceAttr("kurra_organization.this", "max_tenants", "5"),
 				),
 			},
 		},
@@ -105,7 +104,7 @@ resource "kurra_tenant" "t" {
 	resource.ParallelTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
-			{Config: cfg("Staging"), Check: resource.TestCheckResourceAttr("kurra_tenant.t", "max_upstreams", "10")},
+			{Config: cfg("Staging"), Check: resource.TestCheckResourceAttr("kurra_tenant.t", "name", "Staging")},
 			{Config: cfg("Staging 2"), Check: resource.TestCheckResourceAttr("kurra_tenant.t", "name", "Staging 2")},
 			{Config: cfg("Staging 2"), PlanOnly: true},
 			{
@@ -272,6 +271,55 @@ resource "kurra_registry" "pypi" {
 				ImportState:       true,
 				ImportStateIdFunc: importIDFrom("kurra_registry.npm", "tenant_id", "id"),
 				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+// A hostname-addressed registry can be created from a hostname alone (kurra
+// derives the slug), and changing the hostname later makes the new host the
+// primary in place, without recreating the registry.
+func TestAccRegistry_hostname(t *testing.T) {
+	_, url := newFakeKurra(t)
+	cfg := func(hostname string) string {
+		return fakeProviderConfig(url) + fmt.Sprintf(`
+resource "kurra_registry" "docker" {
+  tenant_id = "tenant_1"
+  ecosystem = "docker"
+  kind      = "hosted"
+  hostname  = %q
+}
+`, hostname)
+	}
+	var id string
+	resource.ParallelTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg("docker.example.com"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("kurra_registry.docker", "slug", "docker-example-com"),
+					resource.TestCheckResourceAttr("kurra_registry.docker", "addressing", "hostname"),
+					resource.TestCheckResourceAttr("kurra_registry.docker", "hostname", "docker.example.com"),
+					resource.TestCheckResourceAttr("kurra_registry.docker", "hostnames.#", "2"),
+					resource.TestCheckResourceAttr("kurra_registry.docker", "hostnames.0", "docker.example.com"),
+					resource.TestCheckResourceAttrWith("kurra_registry.docker", "id", func(v string) error { id = v; return nil }),
+				),
+			},
+			{Config: cfg("docker.example.com"), PlanOnly: true},
+			{
+				Config: cfg("images.example.org"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("kurra_registry.docker", "hostname", "images.example.org"),
+					resource.TestCheckResourceAttr("kurra_registry.docker", "hostnames.#", "3"),
+					resource.TestCheckResourceAttr("kurra_registry.docker", "hostnames.0", "images.example.org"),
+					resource.TestCheckResourceAttrWith("kurra_registry.docker", "id", func(v string) error {
+						if v != id {
+							return fmt.Errorf("changing the hostname recreated the registry: %s -> %s", id, v)
+						}
+						return nil
+					}),
+				),
 			},
 		},
 	})
@@ -494,6 +542,8 @@ resource "kurra_upstream_credential" "c" {
   scheme         = "bearer"
   secret         = %q
   secret_version = %q
+
+  allowed_upstreams = ["https://registry.npmjs.org/"]
 }
 `, secret, version)
 	}
