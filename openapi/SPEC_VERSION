@@ -1,4 +1,4 @@
-kurra-dev/kurra@0313ae69 (main; enterprise submodule b606a63)
+kurra-dev/kurra@b4bc665c (main; enterprise submodule 69b92a4)
 docs/openapi/swagger.yaml, copied from that commit
 
 Produced by kurra's own `make openapi-gen EDITION=enterprise` invocation

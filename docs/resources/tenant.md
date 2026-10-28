@@ -50,4 +50,3 @@ resource "kurra_tenant" "prod" {
 
 - `created_at` (String) RFC 3339 creation timestamp.
 - `id` (String) The ID of this resource.
-- `max_upstreams` (Number) The tenant's upstream quota.

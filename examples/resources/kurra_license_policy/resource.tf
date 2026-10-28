@@ -15,6 +15,10 @@ resource "kurra_license_policy" "prod" {
   tenant_id   = kurra_tenant.prod.id
   mode        = "allow"
   expressions = ["MIT", "Apache-2.0", "BSD-3-Clause"]
+
+  # What to do with a package whose license cannot be read: "block" (the
+  # default) or "allow".
+  unknown_action = "block"
 }
 
 # Import with: terraform import kurra_license_policy.staging <tenant_id>

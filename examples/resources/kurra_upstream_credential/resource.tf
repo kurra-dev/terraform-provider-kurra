@@ -5,6 +5,9 @@ resource "kurra_upstream_credential" "npm" {
   scheme    = "bearer"
   secret    = var.npm_token # write-only: never read back or stored in state
 
+  # The upstream URL prefixes this credential may be sent to (1 to 25).
+  allowed_upstreams = ["https://registry.npmjs.org/"]
+
   # Terraform can't see changes to a write-only attribute. Bump this
   # whenever you change `secret` to push the new value to kurra.
   secret_version = "1"
@@ -23,6 +26,8 @@ resource "kurra_upstream_credential" "docker_hub" {
   scheme      = "basic"
   username    = "svc-kurra"
   secret      = var.docker_hub_password
+
+  allowed_upstreams = ["https://registry-1.docker.io/"]
 }
 
 variable "docker_hub_password" {

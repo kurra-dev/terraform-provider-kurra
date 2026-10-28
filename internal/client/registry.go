@@ -21,7 +21,8 @@ type Registry struct {
 	Slug                  string
 	DisplayName           string
 	Addressing            string
-	Hostname              string
+	Hostname              string   // the primary host; empty for path-addressed registries
+	Hostnames             []string // every host, the primary first
 	State                 string
 	UpstreamURL           string
 	UpstreamCredentialID  string
@@ -39,7 +40,8 @@ type Registry struct {
 type CreateRegistryInput struct {
 	Ecosystem            string
 	Kind                 string
-	Slug                 string
+	Slug                 string // may be empty when Hostname is given: kurra derives it
+	Hostname             string // docker, terraform and OCI helm only; becomes the primary host
 	DisplayName          string
 	UpstreamURL          string
 	UpstreamCredentialID string
@@ -66,6 +68,7 @@ func (c *Client) CreateRegistry(ctx context.Context, tenantID string, in CreateR
 		Ecosystem:            in.Ecosystem,
 		Kind:                 in.Kind,
 		Slug:                 in.Slug,
+		Hostname:             optString(in.Hostname),
 		DisplayName:          optString(in.DisplayName),
 		UpstreamUrl:          optString(in.UpstreamURL),
 		UpstreamCredentialId: optString(in.UpstreamCredentialID),
@@ -119,6 +122,24 @@ func (c *Client) UpdateRegistry(ctx context.Context, tenantID, registryID string
 	return registryFromGen(resp.JSON200), nil
 }
 
+// SetRegistryPrimaryHostname makes hostname the primary host of a docker,
+// terraform or OCI helm registry, adding it first when the registry does not
+// hold it; the previous primary keeps serving. kurra requires hostname to be
+// the only field of the request and confirm_hostname_change to repeat it.
+func (c *Client) SetRegistryPrimaryHostname(ctx context.Context, tenantID, registryID, hostname string) (*Registry, error) {
+	resp, err := c.gen.PatchApiV1TenantsTenantIdRegistriesRegistryIdWithResponse(ctx, tenantID, registryID, gen.UpdateRegistryRequest{
+		Hostname:              &hostname,
+		ConfirmHostnameChange: &hostname,
+	})
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() != http.StatusOK || resp.JSON200 == nil {
+		return nil, parseError(resp.StatusCode(), resp.Body)
+	}
+	return registryFromGen(resp.JSON200), nil
+}
+
 // DeleteRegistry removes (soft-deletes) registryID: it stops serving, stays
 // restorable for its retention period, and its slug is never reused.
 func (c *Client) DeleteRegistry(ctx context.Context, tenantID, registryID string) error {
@@ -154,6 +175,11 @@ func registryFromGen(r *gen.Registry) *Registry {
 	}
 	if r.Warnings != nil {
 		out.Warnings = *r.Warnings
+	}
+	if r.Hostnames != nil {
+		for _, h := range *r.Hostnames {
+			out.Hostnames = append(out.Hostnames, h.Hostname)
+		}
 	}
 	return out
 }

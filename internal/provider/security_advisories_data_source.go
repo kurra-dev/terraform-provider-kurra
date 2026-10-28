@@ -46,22 +46,87 @@ type securityAdvisoryModel struct {
 	Decision      types.String                `tfsdk:"decision"`
 	CheckedAt     types.String                `tfsdk:"checked_at"`
 	Advisories    []securityAdvisoryItemModel `tfsdk:"advisories"`
+	WorstEPSS     *exploitPredictionModel     `tfsdk:"worst_epss"`
+	KEVCount      types.Int64                 `tfsdk:"kev_count"`
+	KEVRansomware types.Bool                  `tfsdk:"kev_ransomware"`
+	WorstKEV      *knownExploitedModel        `tfsdk:"worst_kev"`
+}
+
+type exploitPredictionModel struct {
+	CVE         types.String  `tfsdk:"cve"`
+	Probability types.Float64 `tfsdk:"probability"`
+	Percentile  types.Float64 `tfsdk:"percentile"`
+	ScoreDate   types.String  `tfsdk:"score_date"`
+	Tier        types.String  `tfsdk:"tier"`
+}
+
+type knownExploitedModel struct {
+	CVE                types.String   `tfsdk:"cve"`
+	VulnerabilityName  types.String   `tfsdk:"vulnerability_name"`
+	VendorProject      types.String   `tfsdk:"vendor_project"`
+	Product            types.String   `tfsdk:"product"`
+	DateAdded          types.String   `tfsdk:"date_added"`
+	DueDate            types.String   `tfsdk:"due_date"`
+	RequiredAction     types.String   `tfsdk:"required_action"`
+	KnownRansomwareUse types.Bool     `tfsdk:"known_ransomware_use"`
+	ReferenceURLs      []types.String `tfsdk:"reference_urls"`
+}
+
+func exploitPredictionAttributes() map[string]schema.Attribute {
+	return map[string]schema.Attribute{
+		"cve":         schema.StringAttribute{Computed: true},
+		"probability": schema.Float64Attribute{Computed: true},
+		"percentile":  schema.Float64Attribute{Computed: true},
+		"score_date":  schema.StringAttribute{Computed: true, MarkdownDescription: "The feed date of the reading (`YYYY-MM-DD`)."},
+		"tier":        schema.StringAttribute{Computed: true, MarkdownDescription: "`very_high`, `high`, `moderate`, `low` or `very_low`."},
+	}
+}
+
+func exploitPredictionModelFrom(e *kurraclient.ExploitPrediction) *exploitPredictionModel {
+	if e == nil {
+		return nil
+	}
+	return &exploitPredictionModel{
+		CVE:         types.StringValue(e.CVE),
+		Probability: types.Float64Value(e.Probability),
+		Percentile:  types.Float64Value(e.Percentile),
+		ScoreDate:   types.StringValue(e.ScoreDate),
+		Tier:        types.StringValue(e.Tier),
+	}
+}
+
+func knownExploitedModelFrom(k *kurraclient.KnownExploited) *knownExploitedModel {
+	if k == nil {
+		return nil
+	}
+	return &knownExploitedModel{
+		CVE:                types.StringValue(k.CVE),
+		VulnerabilityName:  types.StringValue(k.VulnerabilityName),
+		VendorProject:      types.StringValue(k.VendorProject),
+		Product:            types.StringValue(k.Product),
+		DateAdded:          types.StringValue(k.DateAdded),
+		DueDate:            types.StringValue(k.DueDate),
+		RequiredAction:     types.StringValue(k.RequiredAction),
+		KnownRansomwareUse: types.BoolValue(k.KnownRansomwareUse),
+		ReferenceURLs:      tfStringsFrom(k.ReferenceURLs),
+	}
 }
 
 type securityAdvisoryItemModel struct {
-	ID                 types.String   `tfsdk:"id"`
-	Title              types.String   `tfsdk:"title"`
-	URL                types.String   `tfsdk:"url"`
-	Severity           types.String   `tfsdk:"severity"`
-	Aliases            []types.String `tfsdk:"aliases"`
-	CWEs               []types.String `tfsdk:"cwes"`
-	Published          types.String   `tfsdk:"published"`
-	Modified           types.String   `tfsdk:"modified"`
-	VulnerableVersions types.String   `tfsdk:"vulnerable_versions"`
-	PatchedVersions    types.String   `tfsdk:"patched_versions"`
-	CVSSVector         types.String   `tfsdk:"cvss_vector"`
-	CVSSVersion        types.String   `tfsdk:"cvss_version"`
-	CVSSScore          types.Float64  `tfsdk:"cvss_score"`
+	ID                 types.String            `tfsdk:"id"`
+	Title              types.String            `tfsdk:"title"`
+	URL                types.String            `tfsdk:"url"`
+	Severity           types.String            `tfsdk:"severity"`
+	Aliases            []types.String          `tfsdk:"aliases"`
+	CWEs               []types.String          `tfsdk:"cwes"`
+	Published          types.String            `tfsdk:"published"`
+	Modified           types.String            `tfsdk:"modified"`
+	VulnerableVersions types.String            `tfsdk:"vulnerable_versions"`
+	PatchedVersions    types.String            `tfsdk:"patched_versions"`
+	CVSSVector         types.String            `tfsdk:"cvss_vector"`
+	CVSSVersion        types.String            `tfsdk:"cvss_version"`
+	CVSSScore          types.Float64           `tfsdk:"cvss_score"`
+	EPSS               *exploitPredictionModel `tfsdk:"epss"`
 }
 
 func (d *securityAdvisoriesDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -130,6 +195,45 @@ func (d *securityAdvisoriesDataSource) Schema(_ context.Context, _ datasource.Sc
 									"cvss_vector":         schema.StringAttribute{Computed: true},
 									"cvss_version":        schema.StringAttribute{Computed: true},
 									"cvss_score":          schema.Float64Attribute{Computed: true},
+									"epss": schema.SingleNestedAttribute{
+										Computed:            true,
+										MarkdownDescription: "The EPSS exploit-likelihood reading of the advisory's CVE; null when it has no CVE or none is scored.",
+										Attributes:          exploitPredictionAttributes(),
+									},
+								},
+							},
+						},
+						"worst_epss": schema.SingleNestedAttribute{
+							Computed: true,
+							MarkdownDescription: "The highest-probability EPSS reading among all of the row's advisories, " +
+								"not only the listed ones; null when none is scored.",
+							Attributes: exploitPredictionAttributes(),
+						},
+						"kev_count": schema.Int64Attribute{
+							Computed: true,
+							MarkdownDescription: "How many of the row's advisories are on CISA's Known Exploited " +
+								"Vulnerabilities list; null when the catalogue was unavailable or no advisory resolved to a CVE.",
+						},
+						"kev_ransomware": schema.BoolAttribute{
+							Computed:            true,
+							MarkdownDescription: "Whether any of those entries is linked to ransomware; null under the same conditions as `kev_count`.",
+						},
+						"worst_kev": schema.SingleNestedAttribute{
+							Computed:            true,
+							MarkdownDescription: "The most significant Known Exploited Vulnerabilities entry among the row's advisories; null when none.",
+							Attributes: map[string]schema.Attribute{
+								"cve":                  schema.StringAttribute{Computed: true},
+								"vulnerability_name":   schema.StringAttribute{Computed: true},
+								"vendor_project":       schema.StringAttribute{Computed: true},
+								"product":              schema.StringAttribute{Computed: true},
+								"date_added":           schema.StringAttribute{Computed: true, MarkdownDescription: "When CISA listed the CVE (`YYYY-MM-DD`)."},
+								"due_date":             schema.StringAttribute{Computed: true, MarkdownDescription: "CISA's remediation due date for US federal civilian agencies; not a deadline for anyone else. Empty when the catalogue gives none."},
+								"required_action":      schema.StringAttribute{Computed: true, MarkdownDescription: "CISA's text, verbatim."},
+								"known_ransomware_use": schema.BoolAttribute{Computed: true},
+								"reference_urls": schema.ListAttribute{
+									ElementType:         types.StringType,
+									Computed:            true,
+									MarkdownDescription: "Links from the catalogue's notes: some are CISA's own, the rest belong to other sites.",
 								},
 							},
 						},
@@ -180,6 +284,13 @@ func (d *securityAdvisoriesDataSource) Read(ctx context.Context, req datasource.
 			WorstSeverity: types.StringValue(a.WorstSeverity),
 			Decision:      types.StringValue(a.Decision),
 			CheckedAt:     types.StringValue(a.CheckedAt),
+			WorstEPSS:     exploitPredictionModelFrom(a.WorstEPSS),
+			KEVCount:      types.Int64Null(),
+			KEVRansomware: types.BoolPointerValue(a.KEVRansomware),
+			WorstKEV:      knownExploitedModelFrom(a.WorstKEV),
+		}
+		if a.KEVCount != nil {
+			row.KEVCount = types.Int64Value(int64(*a.KEVCount))
 		}
 		for _, item := range a.Advisories {
 			var score types.Float64
@@ -208,6 +319,7 @@ func (d *securityAdvisoriesDataSource) Read(ctx context.Context, req datasource.
 				CVSSVector:         types.StringValue(item.CVSSVector),
 				CVSSVersion:        types.StringValue(item.CVSSVersion),
 				CVSSScore:          score,
+				EPSS:               exploitPredictionModelFrom(item.EPSS),
 			})
 		}
 		model.Advisories = append(model.Advisories, row)

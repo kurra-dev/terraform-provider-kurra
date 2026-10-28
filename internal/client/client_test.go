@@ -47,7 +47,7 @@ func TestGetOrganization_ParsesSuccessBody(t *testing.T) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 		_ = json.NewEncoder(w).Encode(map[string]any{
-			"id": "org_1", "name": "acme", "max_tenants": 10, "created_at": "2026-01-01T00:00:00Z",
+			"id": "org_1", "name": "acme", "created_at": "2026-01-01T00:00:00Z",
 		})
 	})
 
@@ -55,7 +55,7 @@ func TestGetOrganization_ParsesSuccessBody(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetOrganization: %v", err)
 	}
-	if org.ID != "org_1" || org.Name != "acme" || org.MaxTenants != 10 {
+	if org.ID != "org_1" || org.Name != "acme" {
 		t.Errorf("GetOrganization = %+v, unexpected", org)
 	}
 }

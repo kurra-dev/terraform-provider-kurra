@@ -12,26 +12,24 @@ import (
 // capability catalog this provider's other enterprise resources depend
 // on (e.g. kurra_role needs CustomRoles, kurra_sso_connection needs SSO).
 type Entitlements struct {
-	AdvancedRBAC            bool
-	AdvisoryBlock           bool
-	ArtifactGovernance      bool
-	AuditExport             bool
-	CustomRoles             bool
-	DistributedRuntime      bool
-	Edition                 string // oss, enterprise or saas
-	HostedRegistry          bool
-	MaxTenants              int
-	MaxUpstreams            int
-	MinimumAge              bool
-	OSVProactiveSync        bool
-	PrivateNetworkAllowlist bool
-	PrivateRegistry         bool
-	RegistrySignatures      bool
-	SBOM                    bool
-	SLSAProvenance          bool
-	SSO                     bool
-	TyposquatDetection      bool
-	WorkloadIdentity        bool
+	AdvancedRBAC         bool
+	AdvisoryBlock        bool
+	ArtifactGovernance   bool
+	AuditExport          bool
+	CustomRoles          bool
+	DistributedRuntime   bool
+	Edition              string // oss, enterprise or saas
+	MaxHostedRegistries  int
+	MaxMirrors           int
+	MaxRegistryHostnames int
+	MaxTenants           int
+	MinimumAge           bool
+	RegistrySignatures   bool
+	SBOM                 bool
+	SLSAProvenance       bool
+	SSO                  bool
+	TyposquatDetection   bool
+	WorkloadIdentity     bool
 }
 
 func (c *Client) GetEntitlements(ctx context.Context, orgID string) (*Entitlements, error) {
@@ -47,26 +45,24 @@ func (c *Client) GetEntitlements(ctx context.Context, orgID string) (*Entitlemen
 
 func entitlementsFromGen(e *gen.Entitlements) *Entitlements {
 	out := &Entitlements{
-		AdvancedRBAC:            e.AdvancedRbac,
-		AdvisoryBlock:           e.AdvisoryBlock,
-		ArtifactGovernance:      e.ArtifactGovernance,
-		AuditExport:             e.AuditExport,
-		CustomRoles:             e.CustomRoles,
-		DistributedRuntime:      e.DistributedRuntime,
-		HostedRegistry:          e.HostedRegistry,
-		MaxTenants:              e.MaxTenants,
-		MaxUpstreams:            e.MaxUpstreams,
-		MinimumAge:              e.MinimumAge,
-		OSVProactiveSync:        e.OsvProactiveSync,
-		PrivateNetworkAllowlist: e.PrivateNetworkAllowlist,
-		PrivateRegistry:         e.PrivateRegistry,
-		RegistrySignatures:      e.RegistrySignatures,
-		SBOM:                    e.Sbom,
-		SLSAProvenance:          e.SlsaProvenance,
-		SSO:                     e.Sso,
-		TyposquatDetection:      e.TyposquatDetection,
-		WorkloadIdentity:        e.WorkloadIdentity,
-		Edition:                 string(e.Edition),
+		AdvancedRBAC:         e.AdvancedRbac,
+		AdvisoryBlock:        e.AdvisoryBlock,
+		ArtifactGovernance:   e.ArtifactGovernance,
+		AuditExport:          e.AuditExport,
+		CustomRoles:          e.CustomRoles,
+		DistributedRuntime:   e.DistributedRuntime,
+		MaxHostedRegistries:  e.MaxHostedRegistries,
+		MaxMirrors:           e.MaxMirrors,
+		MaxRegistryHostnames: e.MaxRegistryHostnames,
+		MaxTenants:           e.MaxTenants,
+		MinimumAge:           e.MinimumAge,
+		RegistrySignatures:   e.RegistrySignatures,
+		SBOM:                 e.Sbom,
+		SLSAProvenance:       e.SlsaProvenance,
+		SSO:                  e.Sso,
+		TyposquatDetection:   e.TyposquatDetection,
+		WorkloadIdentity:     e.WorkloadIdentity,
+		Edition:              string(e.Edition),
 	}
 	return out
 }

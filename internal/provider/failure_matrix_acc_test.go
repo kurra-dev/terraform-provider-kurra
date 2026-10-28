@@ -68,6 +68,8 @@ func failureCases() []failureCase {
   name      = "c"
   scheme    = "bearer"
   secret    = "s"
+
+  allowed_upstreams = ["https://registry.npmjs.org/"]
 }`,
 		},
 		{

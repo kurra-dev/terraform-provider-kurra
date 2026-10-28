@@ -3,7 +3,9 @@ package provider
 import (
 	"context"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -22,11 +24,12 @@ var (
 )
 
 var upstreamCredentialFieldPaths = map[string]path.Path{
-	"name":        path.Root("name"),
-	"description": path.Root("description"),
-	"scheme":      path.Root("scheme"),
-	"username":    path.Root("username"),
-	"secret":      path.Root("secret"),
+	"name":              path.Root("name"),
+	"description":       path.Root("description"),
+	"scheme":            path.Root("scheme"),
+	"username":          path.Root("username"),
+	"secret":            path.Root("secret"),
+	"allowed_upstreams": path.Root("allowed_upstreams"),
 }
 
 func NewUpstreamCredentialResource() resource.Resource {
@@ -48,8 +51,10 @@ type upstreamCredentialResourceModel struct {
 	Username      types.String `tfsdk:"username"`
 	Secret        types.String `tfsdk:"secret"`
 	SecretVersion types.String `tfsdk:"secret_version"`
-	CreatedAt     types.String `tfsdk:"created_at"`
-	UpdatedAt     types.String `tfsdk:"updated_at"`
+	// AllowedUpstreams are the upstream URL prefixes the credential may be sent to.
+	AllowedUpstreams types.Set    `tfsdk:"allowed_upstreams"`
+	CreatedAt        types.String `tfsdk:"created_at"`
+	UpdatedAt        types.String `tfsdk:"updated_at"`
 }
 
 func (r *upstreamCredentialResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -103,6 +108,14 @@ func (r *upstreamCredentialResource) Schema(_ context.Context, _ resource.Schema
 					"`secret`, since Terraform can't see changes to a write-only attribute. Any change " +
 					"here makes the next apply send the current `secret` to kurra.",
 			},
+			"allowed_upstreams": schema.SetAttribute{
+				Required:    true,
+				ElementType: types.StringType,
+				MarkdownDescription: "The upstream URL prefixes the credential may be sent to (1 to 25; " +
+					"`http` or `https`, no user info, query or fragment), e.g. `https://registry.npmjs.org/`. " +
+					"kurra refuses to attach the credential to a mirror whose upstream is outside this list.",
+				Validators: []validator.Set{setvalidator.SizeBetween(1, 25)},
+			},
 			"created_at": schema.StringAttribute{
 				Computed:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
@@ -128,19 +141,29 @@ func (r *upstreamCredentialResource) Create(ctx context.Context, req resource.Cr
 		return
 	}
 
+	allowed := stringSetElements(ctx, plan.AllowedUpstreams, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
 	cred, err := r.client.CreateUpstreamCredential(ctx, plan.TenantID.ValueString(), kurraclient.CreateUpstreamCredentialInput{
-		Name:        plan.Name.ValueString(),
-		Description: plan.Description.ValueString(),
-		Scheme:      plan.Scheme.ValueString(),
-		Username:    plan.Username.ValueString(),
-		Secret:      config.Secret.ValueString(),
+		Name:             plan.Name.ValueString(),
+		Description:      plan.Description.ValueString(),
+		Scheme:           plan.Scheme.ValueString(),
+		Username:         plan.Username.ValueString(),
+		Secret:           config.Secret.ValueString(),
+		AllowedUpstreams: allowed,
 	})
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "Error creating kurra_upstream_credential", err, upstreamCredentialFieldPaths)
 		return
 	}
 
-	model := upstreamCredentialModelFromClient(cred)
+	model, diags := upstreamCredentialModelFromClient(ctx, cred)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	model.SecretVersion = plan.SecretVersion
 	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
 }
@@ -162,7 +185,11 @@ func (r *upstreamCredentialResource) Read(ctx context.Context, req resource.Read
 		return
 	}
 
-	model := upstreamCredentialModelFromClient(cred)
+	model, diags := upstreamCredentialModelFromClient(ctx, cred)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	model.SecretVersion = state.SecretVersion
 	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
 }
@@ -181,19 +208,28 @@ func (r *upstreamCredentialResource) Update(ctx context.Context, req resource.Up
 	// and sending the same value again changes nothing.
 	description := plan.Description.ValueString()
 	username := plan.Username.ValueString()
+	allowed := stringSetElements(ctx, plan.AllowedUpstreams, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	cred, err := r.client.UpdateUpstreamCredential(ctx, plan.TenantID.ValueString(), plan.ID.ValueString(), kurraclient.UpdateUpstreamCredentialInput{
-		Name:        plan.Name.ValueStringPointer(),
-		Description: &description,
-		Scheme:      plan.Scheme.ValueStringPointer(),
-		Username:    &username,
-		Secret:      config.Secret.ValueStringPointer(),
+		Name:             plan.Name.ValueStringPointer(),
+		Description:      &description,
+		Scheme:           plan.Scheme.ValueStringPointer(),
+		Username:         &username,
+		Secret:           config.Secret.ValueStringPointer(),
+		AllowedUpstreams: &allowed,
 	})
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "Error updating kurra_upstream_credential", err, upstreamCredentialFieldPaths)
 		return
 	}
 
-	model := upstreamCredentialModelFromClient(cred)
+	model, diags := upstreamCredentialModelFromClient(ctx, cred)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	model.SecretVersion = plan.SecretVersion
 	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
 }
@@ -223,15 +259,17 @@ func (r *upstreamCredentialResource) ImportState(ctx context.Context, req resour
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
 }
 
-func upstreamCredentialModelFromClient(cr *kurraclient.UpstreamCredential) upstreamCredentialResourceModel {
+func upstreamCredentialModelFromClient(ctx context.Context, cr *kurraclient.UpstreamCredential) (upstreamCredentialResourceModel, diag.Diagnostics) {
+	allowed, diags := types.SetValueFrom(ctx, types.StringType, cr.AllowedUpstreams)
 	model := upstreamCredentialResourceModel{
-		ID:        types.StringValue(cr.ID),
-		TenantID:  types.StringValue(cr.TenantID),
-		Name:      types.StringValue(cr.Name),
-		Scheme:    types.StringValue(cr.Scheme),
-		Secret:    types.StringNull(),
-		CreatedAt: types.StringValue(cr.CreatedAt),
-		UpdatedAt: types.StringValue(cr.UpdatedAt),
+		ID:               types.StringValue(cr.ID),
+		TenantID:         types.StringValue(cr.TenantID),
+		Name:             types.StringValue(cr.Name),
+		Scheme:           types.StringValue(cr.Scheme),
+		Secret:           types.StringNull(),
+		AllowedUpstreams: allowed,
+		CreatedAt:        types.StringValue(cr.CreatedAt),
+		UpdatedAt:        types.StringValue(cr.UpdatedAt),
 	}
 	if cr.Description != "" {
 		model.Description = types.StringValue(cr.Description)
@@ -239,5 +277,5 @@ func upstreamCredentialModelFromClient(cr *kurraclient.UpstreamCredential) upstr
 	if cr.Username != "" {
 		model.Username = types.StringValue(cr.Username)
 	}
-	return model
+	return model, diags
 }

@@ -76,6 +76,8 @@ func TestAccValidation_enumsAndRequiredAttributes(t *testing.T) {
   name      = "n"
   scheme    = "digest"
   secret    = "s"
+
+  allowed_upstreams = ["https://registry.npmjs.org/"]
 }`, `value must be one of`},
 		"sso default role without tenant": {`resource "kurra_sso_connection" "x" {
   organization_id = "org_1"
@@ -229,6 +231,8 @@ func TestAccValidation_malformedImportIDs(t *testing.T) {
   name      = "n"
   scheme    = "bearer"
   secret    = "s"
+
+  allowed_upstreams = ["https://registry.npmjs.org/"]
 }`},
 		{"kurra_workload_identity_trust_policy.x", "org_only", `resource "kurra_workload_identity_trust_policy" "x" {
   organization_id      = "o"

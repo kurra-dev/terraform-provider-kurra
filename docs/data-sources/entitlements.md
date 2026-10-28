@@ -44,13 +44,11 @@ resource "kurra_role" "release_manager" {
 - `custom_roles` (Boolean)
 - `distributed_runtime` (Boolean)
 - `edition` (String) The build serving the API: `oss`, `enterprise` (self-hosted with the enterprise code) or `saas` (kurra's hosted service). Tells a feature that is not licensed from one this edition cannot offer.
-- `hosted_registry` (Boolean) Gates creating a hosted registry (kurra as the origin of a tenant's own packages) and publishing to or deleting from one.
-- `max_tenants` (Number)
-- `max_upstreams` (Number)
+- `max_hosted_registries` (Number) The active hosted registries each tenant may hold. 0 means unlimited.
+- `max_mirrors` (Number) The active mirrors each tenant may hold, the default ones included.
+- `max_registry_hostnames` (Number) The custom hostnames each hostname-addressed registry may hold. 0 means unlimited.
+- `max_tenants` (Number) The live tenants the organization may hold.
 - `minimum_age` (Boolean)
-- `osv_proactive_sync` (Boolean)
-- `private_network_allowlist` (Boolean)
-- `private_registry` (Boolean)
 - `registry_signatures` (Boolean)
 - `sbom` (Boolean)
 - `slsa_provenance` (Boolean)

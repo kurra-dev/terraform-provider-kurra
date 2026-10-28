@@ -35,7 +35,6 @@ type tenantResourceModel struct {
 	OrganizationID types.String `tfsdk:"organization_id"`
 	Name           types.String `tfsdk:"name"`
 	Slug           types.String `tfsdk:"slug"`
-	MaxUpstreams   types.Int64  `tfsdk:"max_upstreams"`
 	CreatedAt      types.String `tfsdk:"created_at"`
 	GrantCreator   types.String `tfsdk:"grant_creator"`
 }
@@ -83,10 +82,6 @@ func (r *tenantResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 					"every permission of the role, and the grant counts against the organization's seat limit. " +
 					"Only used at creation: changing it later has no effect, and it is not recoverable on import.",
 				Validators: []validator.String{stringvalidator.OneOf("admin", "security_manager", "publisher", "reader", "auditor")},
-			},
-			"max_upstreams": schema.Int64Attribute{
-				Computed:            true,
-				MarkdownDescription: "The tenant's upstream quota.",
 			},
 			"created_at": schema.StringAttribute{
 				Computed:            true,
@@ -197,7 +192,6 @@ func tenantModelFromClient(t *kurraclient.Tenant) tenantResourceModel {
 		OrganizationID: types.StringValue(t.OrganizationID),
 		Name:           types.StringValue(t.Name),
 		Slug:           types.StringValue(t.Slug),
-		MaxUpstreams:   types.Int64Value(int64(t.MaxUpstreams)),
 		CreatedAt:      types.StringValue(t.CreatedAt),
 	}
 }

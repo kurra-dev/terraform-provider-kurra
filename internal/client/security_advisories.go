@@ -3,9 +3,73 @@ package client
 import (
 	"context"
 	"net/http"
+	"strconv"
 
 	"github.com/kurra-dev/terraform-provider-kurra/internal/client/gen"
 )
+
+// ExploitPrediction is an EPSS exploit-likelihood reading for a CVE.
+type ExploitPrediction struct {
+	CVE         string
+	Probability float64
+	Percentile  float64
+	ScoreDate   string // YYYY-MM-DD
+	Tier        string // very_high, high, moderate, low or very_low
+}
+
+// KnownExploited is an entry of CISA's Known Exploited Vulnerabilities
+// catalogue.
+type KnownExploited struct {
+	CVE                string
+	VulnerabilityName  string
+	VendorProject      string
+	Product            string
+	DateAdded          string // YYYY-MM-DD
+	DueDate            string // CISA's date for US federal agencies; empty when none
+	RequiredAction     string
+	KnownRansomwareUse bool
+	ReferenceURLs      []string
+}
+
+// float64FromFloat32 widens a float32 decoded from JSON without surfacing
+// float32 noise (9.8 stays 9.8, not 9.800000190734863).
+func float64FromFloat32(f float32) float64 {
+	parsed, err := strconv.ParseFloat(strconv.FormatFloat(float64(f), 'g', -1, 32), 64)
+	if err != nil {
+		return float64(f)
+	}
+	return parsed
+}
+
+func exploitPredictionFromGen(e *gen.ExploitPrediction) *ExploitPrediction {
+	if e == nil {
+		return nil
+	}
+	return &ExploitPrediction{
+		CVE:         e.Cve,
+		Probability: float64FromFloat32(e.Probability),
+		Percentile:  float64FromFloat32(e.Percentile),
+		ScoreDate:   e.ScoreDate,
+		Tier:        string(e.Tier),
+	}
+}
+
+func knownExploitedFromGen(k *gen.KnownExploited) *KnownExploited {
+	if k == nil {
+		return nil
+	}
+	return &KnownExploited{
+		CVE:                k.Cve,
+		VulnerabilityName:  k.VulnerabilityName,
+		VendorProject:      k.VendorProject,
+		Product:            k.Product,
+		DateAdded:          k.DateAdded,
+		DueDate:            deref(k.DueDate),
+		RequiredAction:     k.RequiredAction,
+		KnownRansomwareUse: k.KnownRansomwareUse,
+		ReferenceURLs:      k.ReferenceUrls,
+	}
+}
 
 // SecurityAdvisoryItem is one advisory affecting a SecurityAdvisory row's
 // (ecosystem, name, version), up to 10 per row (worst severity first);
@@ -24,6 +88,7 @@ type SecurityAdvisoryItem struct {
 	CVSSVector         string
 	CVSSVersion        string
 	CVSSScore          *float32
+	EPSS               *ExploitPrediction // nil when the advisory has no scored CVE
 }
 
 // SecurityAdvisory is one cached package's OSV-derived advisory summary
@@ -39,6 +104,15 @@ type SecurityAdvisory struct {
 	Decision      string
 	CheckedAt     string
 	Advisories    []SecurityAdvisoryItem
+	// WorstEPSS is the highest-probability EPSS reading among all of the
+	// row's advisories, not only the listed ones; nil when none is scored.
+	WorstEPSS *ExploitPrediction
+	// KEVCount is how many of the row's advisories are on CISA's KEV list and
+	// KEVRansomware whether any is linked to ransomware; nil when the
+	// catalogue was unavailable or no advisory resolved to a CVE.
+	KEVCount      *int
+	KEVRansomware *bool
+	WorstKEV      *KnownExploited
 }
 
 // SecurityAdvisoryFilter is ListSecurityAdvisories' optional query
@@ -92,6 +166,10 @@ func (c *Client) ListSecurityAdvisories(ctx context.Context, tenantID string, fi
 			WorstSeverity: a.WorstSeverity,
 			Decision:      deref(a.Decision),
 			CheckedAt:     a.CheckedAt,
+			WorstEPSS:     exploitPredictionFromGen(a.WorstEpss),
+			KEVCount:      a.KevCount,
+			KEVRansomware: a.KevRansomware,
+			WorstKEV:      knownExploitedFromGen(a.WorstKev),
 		}
 		for _, item := range a.Advisories {
 			sai := SecurityAdvisoryItem{
@@ -103,6 +181,7 @@ func (c *Client) ListSecurityAdvisories(ctx context.Context, tenantID string, fi
 				Modified:           deref(item.Modified),
 				VulnerableVersions: deref(item.VulnerableVersions),
 				PatchedVersions:    deref(item.PatchedVersions),
+				EPSS:               exploitPredictionFromGen(item.Epss),
 			}
 			if item.Aliases != nil {
 				sai.Aliases = *item.Aliases

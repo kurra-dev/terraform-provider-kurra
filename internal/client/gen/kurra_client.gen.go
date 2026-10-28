@@ -20,13 +20,19 @@ import (
 
 // Defines values for AddSigningKeyRequestKeyType.
 const (
-	Openpgp AddSigningKeyRequestKeyType = "openpgp"
-	Rsa     AddSigningKeyRequestKeyType = "rsa"
+	Cosign   AddSigningKeyRequestKeyType = "cosign"
+	Notation AddSigningKeyRequestKeyType = "notation"
+	Openpgp  AddSigningKeyRequestKeyType = "openpgp"
+	Rsa      AddSigningKeyRequestKeyType = "rsa"
 )
 
 // Valid indicates whether the value is a known member of the AddSigningKeyRequestKeyType enum.
 func (e AddSigningKeyRequestKeyType) Valid() bool {
 	switch e {
+	case Cosign:
+		return true
+	case Notation:
+		return true
 	case Openpgp:
 		return true
 	case Rsa:
@@ -78,6 +84,39 @@ func (e AptAdminResultState) Valid() bool {
 	}
 }
 
+// Defines values for ArtifactGovernanceBatchEntryScope.
+const (
+	ArtifactGovernanceBatchEntryScopeAdvisory    ArtifactGovernanceBatchEntryScope = "advisory"
+	ArtifactGovernanceBatchEntryScopeAll         ArtifactGovernanceBatchEntryScope = "all"
+	ArtifactGovernanceBatchEntryScopeAttestation ArtifactGovernanceBatchEntryScope = "attestation"
+	ArtifactGovernanceBatchEntryScopeLicense     ArtifactGovernanceBatchEntryScope = "license"
+	ArtifactGovernanceBatchEntryScopeMinAge      ArtifactGovernanceBatchEntryScope = "min_age"
+	ArtifactGovernanceBatchEntryScopeReputation  ArtifactGovernanceBatchEntryScope = "reputation"
+	ArtifactGovernanceBatchEntryScopeSignature   ArtifactGovernanceBatchEntryScope = "signature"
+)
+
+// Valid indicates whether the value is a known member of the ArtifactGovernanceBatchEntryScope enum.
+func (e ArtifactGovernanceBatchEntryScope) Valid() bool {
+	switch e {
+	case ArtifactGovernanceBatchEntryScopeAdvisory:
+		return true
+	case ArtifactGovernanceBatchEntryScopeAll:
+		return true
+	case ArtifactGovernanceBatchEntryScopeAttestation:
+		return true
+	case ArtifactGovernanceBatchEntryScopeLicense:
+		return true
+	case ArtifactGovernanceBatchEntryScopeMinAge:
+		return true
+	case ArtifactGovernanceBatchEntryScopeReputation:
+		return true
+	case ArtifactGovernanceBatchEntryScopeSignature:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ArtifactGovernanceOverrideScope.
 const (
 	ArtifactGovernanceOverrideScopeAdvisory    ArtifactGovernanceOverrideScope = "advisory"
@@ -105,6 +144,24 @@ func (e ArtifactGovernanceOverrideScope) Valid() bool {
 	case ArtifactGovernanceOverrideScopeReputation:
 		return true
 	case ArtifactGovernanceOverrideScopeSignature:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ArtifactGovernanceOverrideStatus.
+const (
+	ArtifactGovernanceOverrideStatusActive      ArtifactGovernanceOverrideStatus = "active"
+	ArtifactGovernanceOverrideStatusIneffective ArtifactGovernanceOverrideStatus = "ineffective"
+)
+
+// Valid indicates whether the value is a known member of the ArtifactGovernanceOverrideStatus enum.
+func (e ArtifactGovernanceOverrideStatus) Valid() bool {
+	switch e {
+	case ArtifactGovernanceOverrideStatusActive:
+		return true
+	case ArtifactGovernanceOverrideStatusIneffective:
 		return true
 	default:
 		return false
@@ -152,40 +209,22 @@ func (e BucketAuthMode) Valid() bool {
 
 // Defines values for BucketPublicEndpointStatus.
 const (
-	PublicAccessDenied      BucketPublicEndpointStatus = "access_denied"
-	PublicCannotPresign     BucketPublicEndpointStatus = "cannot_presign"
-	PublicDNSError          BucketPublicEndpointStatus = "dns_error"
-	PublicError             BucketPublicEndpointStatus = "error"
-	PublicNotChecked        BucketPublicEndpointStatus = "not_checked"
-	PublicOK                BucketPublicEndpointStatus = "ok"
-	PublicSignatureMismatch BucketPublicEndpointStatus = "signature_mismatch"
-	PublicTLSError          BucketPublicEndpointStatus = "tls_error"
-	PublicTimeout           BucketPublicEndpointStatus = "timeout"
-	PublicUnreachable       BucketPublicEndpointStatus = "unreachable"
+	PublicCannotPresign BucketPublicEndpointStatus = "cannot_presign"
+	PublicError         BucketPublicEndpointStatus = "error"
+	PublicNotChecked    BucketPublicEndpointStatus = "not_checked"
+	PublicSigned        BucketPublicEndpointStatus = "signed"
 )
 
 // Valid indicates whether the value is a known member of the BucketPublicEndpointStatus enum.
 func (e BucketPublicEndpointStatus) Valid() bool {
 	switch e {
-	case PublicAccessDenied:
-		return true
 	case PublicCannotPresign:
-		return true
-	case PublicDNSError:
 		return true
 	case PublicError:
 		return true
 	case PublicNotChecked:
 		return true
-	case PublicOK:
-		return true
-	case PublicSignatureMismatch:
-		return true
-	case PublicTLSError:
-		return true
-	case PublicTimeout:
-		return true
-	case PublicUnreachable:
+	case PublicSigned:
 		return true
 	default:
 		return false
@@ -228,6 +267,24 @@ func (e ComposerAdminResultState) Valid() bool {
 	case ComposerAdminResultStateReady:
 		return true
 	case ComposerAdminResultStateRemoved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ControlCoverageEntryCause.
+const (
+	Ecosystem ControlCoverageEntryCause = "ecosystem"
+	Kurra     ControlCoverageEntryCause = "kurra"
+)
+
+// Valid indicates whether the value is a known member of the ControlCoverageEntryCause enum.
+func (e ControlCoverageEntryCause) Valid() bool {
+	switch e {
+	case Ecosystem:
+		return true
+	case Kurra:
 		return true
 	default:
 		return false
@@ -288,6 +345,45 @@ func (e ControlCoverageEntryLevel) Valid() bool {
 	}
 }
 
+// Defines values for ControlCoverageEntryNeeds.
+const (
+	ControlCoverageEntryNeedsEnterprise     ControlCoverageEntryNeeds = "enterprise"
+	ControlCoverageEntryNeedsKeys           ControlCoverageEntryNeeds = "keys"
+	ControlCoverageEntryNeedsPublicUpstream ControlCoverageEntryNeeds = "public_upstream"
+)
+
+// Valid indicates whether the value is a known member of the ControlCoverageEntryNeeds enum.
+func (e ControlCoverageEntryNeeds) Valid() bool {
+	switch e {
+	case ControlCoverageEntryNeedsEnterprise:
+		return true
+	case ControlCoverageEntryNeedsKeys:
+		return true
+	case ControlCoverageEntryNeedsPublicUpstream:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DiscoveryRegistryHostnameVerify.
+const (
+	DiscoveryRegistryHostnameVerifyCname DiscoveryRegistryHostnameVerify = "cname"
+	DiscoveryRegistryHostnameVerifyOff   DiscoveryRegistryHostnameVerify = "off"
+)
+
+// Valid indicates whether the value is a known member of the DiscoveryRegistryHostnameVerify enum.
+func (e DiscoveryRegistryHostnameVerify) Valid() bool {
+	switch e {
+	case DiscoveryRegistryHostnameVerifyCname:
+		return true
+	case DiscoveryRegistryHostnameVerifyOff:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DiscoveryRegistryScheme.
 const (
 	Http  DiscoveryRegistryScheme = "http"
@@ -329,19 +425,46 @@ func (e DockerImageAdminResultState) Valid() bool {
 
 // Defines values for EntitlementsEdition.
 const (
-	Enterprise EntitlementsEdition = "enterprise"
-	Oss        EntitlementsEdition = "oss"
-	Saas       EntitlementsEdition = "saas"
+	EntitlementsEditionEnterprise EntitlementsEdition = "enterprise"
+	EntitlementsEditionOss        EntitlementsEdition = "oss"
+	EntitlementsEditionSaas       EntitlementsEdition = "saas"
 )
 
 // Valid indicates whether the value is a known member of the EntitlementsEdition enum.
 func (e EntitlementsEdition) Valid() bool {
 	switch e {
-	case Enterprise:
+	case EntitlementsEditionEnterprise:
 		return true
-	case Oss:
+	case EntitlementsEditionOss:
 		return true
-	case Saas:
+	case EntitlementsEditionSaas:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExploitPredictionTier.
+const (
+	High     ExploitPredictionTier = "high"
+	Low      ExploitPredictionTier = "low"
+	Moderate ExploitPredictionTier = "moderate"
+	VeryHigh ExploitPredictionTier = "very_high"
+	VeryLow  ExploitPredictionTier = "very_low"
+)
+
+// Valid indicates whether the value is a known member of the ExploitPredictionTier enum.
+func (e ExploitPredictionTier) Valid() bool {
+	switch e {
+	case High:
+		return true
+	case Low:
+		return true
+	case Moderate:
+		return true
+	case VeryHigh:
+		return true
+	case VeryLow:
 		return true
 	default:
 		return false
@@ -408,6 +531,24 @@ func (e HelmChartProvenanceState) Valid() bool {
 	case HelmChartProvenanceStateUnverifiable:
 		return true
 	case HelmChartProvenanceStateVerified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LicensePolicyUnknownAction.
+const (
+	LicensePolicyUnknownActionAllow LicensePolicyUnknownAction = "allow"
+	LicensePolicyUnknownActionBlock LicensePolicyUnknownAction = "block"
+)
+
+// Valid indicates whether the value is a known member of the LicensePolicyUnknownAction enum.
+func (e LicensePolicyUnknownAction) Valid() bool {
+	switch e {
+	case LicensePolicyUnknownActionAllow:
+		return true
+	case LicensePolicyUnknownActionBlock:
 		return true
 	default:
 		return false
@@ -653,19 +794,19 @@ func (e RegistrySignatureStatusEnforcedAt) Valid() bool {
 
 // Defines values for RegistrySignatureStatusPolicy.
 const (
-	Off     RegistrySignatureStatusPolicy = "off"
-	Require RegistrySignatureStatusPolicy = "require"
-	Warn    RegistrySignatureStatusPolicy = "warn"
+	RegistrySignatureStatusPolicyOff     RegistrySignatureStatusPolicy = "off"
+	RegistrySignatureStatusPolicyRequire RegistrySignatureStatusPolicy = "require"
+	RegistrySignatureStatusPolicyWarn    RegistrySignatureStatusPolicy = "warn"
 )
 
 // Valid indicates whether the value is a known member of the RegistrySignatureStatusPolicy enum.
 func (e RegistrySignatureStatusPolicy) Valid() bool {
 	switch e {
-	case Off:
+	case RegistrySignatureStatusPolicyOff:
 		return true
-	case Require:
+	case RegistrySignatureStatusPolicyRequire:
 		return true
-	case Warn:
+	case RegistrySignatureStatusPolicyWarn:
 		return true
 	default:
 		return false
@@ -804,6 +945,24 @@ func (e SetArtifactGovernanceOverrideRequestScope) Valid() bool {
 	}
 }
 
+// Defines values for SetLicensePolicyRequestUnknownAction.
+const (
+	SetLicensePolicyRequestUnknownActionAllow SetLicensePolicyRequestUnknownAction = "allow"
+	SetLicensePolicyRequestUnknownActionBlock SetLicensePolicyRequestUnknownAction = "block"
+)
+
+// Valid indicates whether the value is a known member of the SetLicensePolicyRequestUnknownAction enum.
+func (e SetLicensePolicyRequestUnknownAction) Valid() bool {
+	switch e {
+	case SetLicensePolicyRequestUnknownActionAllow:
+		return true
+	case SetLicensePolicyRequestUnknownActionBlock:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SsoConnectionProtocol.
 const (
 	Oidc SsoConnectionProtocol = "oidc"
@@ -860,13 +1019,16 @@ func (e SsoPreviewGrantSource) Valid() bool {
 
 // Defines values for SsoPreviewSkippedReason.
 const (
-	RoleUnavailable   SsoPreviewSkippedReason = "role_unavailable"
-	TenantUnavailable SsoPreviewSkippedReason = "tenant_unavailable"
+	GrantorLacksPermissions SsoPreviewSkippedReason = "grantor_lacks_permissions"
+	RoleUnavailable         SsoPreviewSkippedReason = "role_unavailable"
+	TenantUnavailable       SsoPreviewSkippedReason = "tenant_unavailable"
 )
 
 // Valid indicates whether the value is a known member of the SsoPreviewSkippedReason enum.
 func (e SsoPreviewSkippedReason) Valid() bool {
 	switch e {
+	case GrantorLacksPermissions:
+		return true
 	case RoleUnavailable:
 		return true
 	case TenantUnavailable:
@@ -960,6 +1122,24 @@ func (e GithubComKurraDevKurraInternalRegistriesAddressing) Valid() bool {
 	}
 }
 
+// Defines values for GithubComKurraDevKurraInternalRegistriesHostnameKind.
+const (
+	HostnameCustom   GithubComKurraDevKurraInternalRegistriesHostnameKind = "custom"
+	HostnamePlatform GithubComKurraDevKurraInternalRegistriesHostnameKind = "platform"
+)
+
+// Valid indicates whether the value is a known member of the GithubComKurraDevKurraInternalRegistriesHostnameKind enum.
+func (e GithubComKurraDevKurraInternalRegistriesHostnameKind) Valid() bool {
+	switch e {
+	case HostnameCustom:
+		return true
+	case HostnamePlatform:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GithubComKurraDevKurraInternalRegistriesKind.
 const (
 	KindHosted GithubComKurraDevKurraInternalRegistriesKind = "hosted"
@@ -1047,7 +1227,6 @@ const (
 	InternalApiBlockedArtifactResponseGateLicense             InternalApiBlockedArtifactResponseGate = "license"
 	InternalApiBlockedArtifactResponseGateMinAge              InternalApiBlockedArtifactResponseGate = "min_age"
 	InternalApiBlockedArtifactResponseGateReputation          InternalApiBlockedArtifactResponseGate = "reputation"
-	InternalApiBlockedArtifactResponseGateScan                InternalApiBlockedArtifactResponseGate = "scan"
 	InternalApiBlockedArtifactResponseGateSignature           InternalApiBlockedArtifactResponseGate = "signature"
 )
 
@@ -1067,8 +1246,6 @@ func (e InternalApiBlockedArtifactResponseGate) Valid() bool {
 	case InternalApiBlockedArtifactResponseGateMinAge:
 		return true
 	case InternalApiBlockedArtifactResponseGateReputation:
-		return true
-	case InternalApiBlockedArtifactResponseGateScan:
 		return true
 	case InternalApiBlockedArtifactResponseGateSignature:
 		return true
@@ -1236,7 +1413,6 @@ const (
 	GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateLicense             GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGate = "license"
 	GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateMinAge              GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGate = "min_age"
 	GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateReputation          GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGate = "reputation"
-	GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateScan                GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGate = "scan"
 	GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateSignature           GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGate = "signature"
 )
 
@@ -1256,8 +1432,6 @@ func (e GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGate) Valid() bo
 	case GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateMinAge:
 		return true
 	case GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateReputation:
-		return true
-	case GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateScan:
 		return true
 	case GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParamsGateSignature:
 		return true
@@ -1353,7 +1527,6 @@ const (
 	GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateLicense             GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGate = "license"
 	GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateMinAge              GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGate = "min_age"
 	GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateReputation          GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGate = "reputation"
-	GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateScan                GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGate = "scan"
 	GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateSignature           GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGate = "signature"
 )
 
@@ -1373,8 +1546,6 @@ func (e GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGate) Valid() bool 
 	case GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateMinAge:
 		return true
 	case GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateReputation:
-		return true
-	case GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateScan:
 		return true
 	case GetApiV1TenantsTenantIdSecurityBlockedArtifactsParamsGateSignature:
 		return true
@@ -1442,7 +1613,7 @@ type AddReservationRequest struct {
 
 // AddSigningKeyRequest defines model for AddSigningKeyRequest.
 type AddSigningKeyRequest struct {
-	// KeyType KeyType is "openpgp" (the default) or "rsa".
+	// KeyType KeyType is "openpgp" (the default), "rsa", "cosign" or "notation".
 	KeyType *AddSigningKeyRequestKeyType `json:"key_type,omitempty"`
 
 	// Label Label is a free-form name for the key(s), for example "release".
@@ -1452,11 +1623,13 @@ type AddSigningKeyRequest struct {
 
 	// PublicKey PublicKey is an OpenPGP public keyring, ASCII-armored or the binary
 	// form base64-encoded; for key_type rsa, one RSA public key as PEM
-	// (PKIX or PKCS#1). Private key material is refused.
+	// (PKIX or PKCS#1); for key_type cosign, one ECDSA P-256 or RSA public
+	// key as PEM (PKIX), the cosign.pub of a key pair; for key_type notation,
+	// one or more X.509 certificates as PEM. Private key material is refused.
 	PublicKey string `json:"public_key"`
 }
 
-// AddSigningKeyRequestKeyType KeyType is "openpgp" (the default) or "rsa".
+// AddSigningKeyRequestKeyType KeyType is "openpgp" (the default), "rsa", "cosign" or "notation".
 type AddSigningKeyRequestKeyType string
 
 // AddUpstreamAllowlistEntryRequest defines model for AddUpstreamAllowlistEntryRequest.
@@ -1466,10 +1639,17 @@ type AddUpstreamAllowlistEntryRequest struct {
 
 // AdvisoryDetail defines model for AdvisoryDetail.
 type AdvisoryDetail struct {
-	Id       string `json:"id"`
-	Severity string `json:"severity"`
-	Title    string `json:"title"`
-	Url      string `json:"url"`
+	// Epss EPSS is the exploit-likelihood reading of the advisory's CVE; omitted
+	// when it has no CVE or none is scored.
+	Epss *ExploitPrediction `json:"epss,omitempty"`
+	Id   string             `json:"id"`
+
+	// Kev KEV lists the advisory's CVEs that are on CISA's Known Exploited
+	// Vulnerabilities list; omitted when none is.
+	Kev      *[]KnownExploited `json:"kev,omitempty"`
+	Severity string            `json:"severity"`
+	Title    string            `json:"title"`
+	Url      string            `json:"url"`
 }
 
 // AdvisoryVerdict defines model for AdvisoryVerdict.
@@ -1702,16 +1882,27 @@ type ArtifactDownload struct {
 
 // ArtifactGovernanceBatchEntry defines model for ArtifactGovernanceBatchEntry.
 type ArtifactGovernanceBatchEntry struct {
+	AcceptedAdvisoryIds *[]string `json:"accepted_advisory_ids,omitempty"`
+
 	// Action "set" or "clear"
 	Action string `json:"action"`
 
 	// Decision set only
 	Decision  *string `json:"decision,omitempty"`
 	Ecosystem string  `json:"ecosystem"`
+	ExpiresAt *string `json:"expires_at,omitempty"`
 	Name      string  `json:"name"`
 	Reason    *string `json:"reason,omitempty"`
-	Version   *string `json:"version,omitempty"`
+
+	// Scope Scope, AcceptedAdvisoryIDs and ExpiresAt are those of the single POST
+	// and apply to a set of an allow only.
+	Scope   *ArtifactGovernanceBatchEntryScope `json:"scope,omitempty"`
+	Version *string                            `json:"version,omitempty"`
 }
+
+// ArtifactGovernanceBatchEntryScope Scope, AcceptedAdvisoryIDs and ExpiresAt are those of the single POST
+// and apply to a set of an allow only.
+type ArtifactGovernanceBatchEntryScope string
 
 // ArtifactGovernanceBatchRequest defines model for ArtifactGovernanceBatchRequest.
 type ArtifactGovernanceBatchRequest struct {
@@ -1749,8 +1940,12 @@ type ArtifactGovernanceOverride struct {
 	Decision            string   `json:"decision"`
 	Ecosystem           string   `json:"ecosystem"`
 	ExpiresAt           *string  `json:"expires_at,omitempty"`
-	Name                string   `json:"name"`
-	Reason              *string  `json:"reason,omitempty"`
+
+	// FloorGates FloorGates are the gates this exception covers that the organization
+	// requires; absent when there are none.
+	FloorGates *[]string `json:"floor_gates,omitempty"`
+	Name       string    `json:"name"`
+	Reason     *string   `json:"reason,omitempty"`
 
 	// Scope Scope is the gate an allow is limited to, or all.
 	Scope ArtifactGovernanceOverrideScope `json:"scope"`
@@ -1766,11 +1961,19 @@ type ArtifactGovernanceOverride struct {
 	// SetByName SetByName is the setter's display name (their email); absent when
 	// automated, when the user no longer exists, and on a POST response.
 	SetByName *string `json:"set_by_name,omitempty"`
-	Version   *string `json:"version,omitempty"`
+
+	// Status Status is "ineffective" when the organization's floors bar this exception
+	// from waiving a gate it covers (it waives nothing there), otherwise "active".
+	Status  *ArtifactGovernanceOverrideStatus `json:"status,omitempty"`
+	Version *string                           `json:"version,omitempty"`
 }
 
 // ArtifactGovernanceOverrideScope Scope is the gate an allow is limited to, or all.
 type ArtifactGovernanceOverrideScope string
+
+// ArtifactGovernanceOverrideStatus Status is "ineffective" when the organization's floors bar this exception
+// from waiving a gate it covers (it waives nothing there), otherwise "active".
+type ArtifactGovernanceOverrideStatus string
 
 // ArtifactSummary defines model for ArtifactSummary.
 type ArtifactSummary struct {
@@ -1863,19 +2066,19 @@ type BillingCheckoutResponse struct {
 type BillingPlan struct {
 	DisplayPrice *string  `json:"display_price,omitempty"`
 	Features     []string `json:"features"`
+	MaxMirrors   int      `json:"max_mirrors"`
 	MaxTenants   int      `json:"max_tenants"`
-	MaxUpstreams int      `json:"max_upstreams"`
 	PlanId       string   `json:"plan_id"`
 	PriceId      string   `json:"price_id"`
 }
 
 // BillingSubscription defines model for BillingSubscription.
 type BillingSubscription struct {
-	Features     []string `json:"features"`
-	MaxTenants   int      `json:"max_tenants"`
-	MaxUpstreams int      `json:"max_upstreams"`
-	PlanId       string   `json:"plan_id"`
-	Status       *string  `json:"status,omitempty"`
+	Features   []string `json:"features"`
+	MaxMirrors int      `json:"max_mirrors"`
+	MaxTenants int      `json:"max_tenants"`
+	PlanId     string   `json:"plan_id"`
+	Status     *string  `json:"status,omitempty"`
 }
 
 // Bucket defines model for Bucket.
@@ -1973,9 +2176,8 @@ type BucketPublicEndpointCheck struct {
 	// storage. A bearer URL: share it only with whoever runs the check.
 	ProbeUrl *string `json:"probe_url,omitempty"`
 
-	// Status Status is ok, signature_mismatch, access_denied, tls_error, dns_error,
-	// timeout, unreachable, error, not_checked (the endpoint check failed
-	// first) or cannot_presign.
+	// Status Status is signed, error (signing failed), not_checked (the endpoint
+	// check failed first) or cannot_presign.
 	Status BucketPublicEndpointStatus `json:"status"`
 }
 
@@ -2090,19 +2292,39 @@ type ControlCoverageEcosystem struct {
 
 // ControlCoverageEntry defines model for ControlCoverageEntry.
 type ControlCoverageEntry struct {
+	// Cause Cause says why kurra does not use the control: "ecosystem" (the ecosystem
+	// has no such mechanism) or "kurra" (it has one and kurra does not use it,
+	// a gap). Set when level is not_covered, and when level is partial and one
+	// cause explains the part that is not covered.
+	Cause   *ControlCoverageEntryCause  `json:"cause,omitempty"`
 	Control ControlCoverageEntryControl `json:"control"`
 
 	// Detail Detail says how the control covers the ecosystem, or why it does not.
 	Detail *string                   `json:"detail,omitempty"`
 	Level  ControlCoverageEntryLevel `json:"level"`
 	Name   string                    `json:"name"`
+
+	// Needs Needs lists what a control that runs depends on besides the ecosystem
+	// offering it: "keys" (public keys the tenant registers on the registry),
+	// "public_upstream" (only when the upstream is the ecosystem's public
+	// registry) and "enterprise" (the check is part of the enterprise build).
+	Needs *[]ControlCoverageEntryNeeds `json:"needs,omitempty"`
 }
+
+// ControlCoverageEntryCause Cause says why kurra does not use the control: "ecosystem" (the ecosystem
+// has no such mechanism) or "kurra" (it has one and kurra does not use it,
+// a gap). Set when level is not_covered, and when level is partial and one
+// cause explains the part that is not covered.
+type ControlCoverageEntryCause string
 
 // ControlCoverageEntryControl defines model for ControlCoverageEntry.Control.
 type ControlCoverageEntryControl string
 
 // ControlCoverageEntryLevel defines model for ControlCoverageEntry.Level.
 type ControlCoverageEntryLevel string
+
+// ControlCoverageEntryNeeds defines model for ControlCoverageEntry.Needs.
+type ControlCoverageEntryNeeds string
 
 // CreateInviteRequest defines model for CreateInviteRequest.
 type CreateInviteRequest struct {
@@ -2147,6 +2369,15 @@ type CreateRegistryRequest struct {
 	DisplayName *string `json:"display_name,omitempty"`
 	Ecosystem   string  `json:"ecosystem"`
 
+	// Hostname Hostname is the host a docker, terraform or OCI helm registry is
+	// reached on, such as docker.example.com. It becomes the registry's
+	// primary hostname; the platform hostname is created too and keeps
+	// serving. A name under the registry base domain must be one label.
+	// Any other name must be one the deployment can verify (a CNAME to the
+	// platform hostname) and counts against the registry's custom hostname
+	// limit.
+	Hostname *string `json:"hostname,omitempty"`
+
 	// Kind "mirror" | "hosted"
 	Kind string `json:"kind"`
 
@@ -2161,10 +2392,12 @@ type CreateRegistryRequest struct {
 	// match one, else the bundle is recorded as failed; the signer is the
 	// workflow its certificate names, else its source repository, else its
 	// subject. Changing the list is audited. A Docker mirror accepts "blob_fetch_mode":
-	// "cache_first" (the default: a layer is downloaded, scanned and checked
-	// against policy before it is served) or "direct" (the layer is streamed
-	// to the client while it is stored, so the first pull of a layer is not
-	// scanned or held by policy first; changing it is audited). A Helm
+	// "cache_first" (the default: a layer is downloaded and checked against
+	// policy before it is served) or "direct" (the layer is streamed to the
+	// client while it is stored, so on the first pull of a layer the digest,
+	// signature and attestation checks run at the end of the stream, not
+	// before the first byte; a layer that fails one is not stored; changing
+	// it is audited). A Helm
 	// registry accepts "oci": true, which gives it a hostname for helm push
 	// and helm pull oci:// (without it the registry is a path-addressed
 	// classic chart repository at /helm/{slug}/ only; either way a hosted
@@ -2179,6 +2412,17 @@ type CreateRegistryRequest struct {
 	// lists, and "chart_hosts", a list of other hosts the upstream's index may
 	// point chart downloads at; both changes are audited.
 	//
+	// Any other key is a 422 naming it, on every ecosystem and kind. A Terraform
+	// mirror accepts "module_passthrough": "allow" (the default) or "block". An apt
+	// or RPM mirror accepts "osv_release", the OSV release its packages are matched
+	// against, such as "Debian:12". A hosted RPM registry accepts "signing": "none"
+	// (the default) or "tenant"; a hosted apt registry also "architectures",
+	// "origin", "label" and "valid_until_days". An apk mirror accepts "branches",
+	// "repositories" and "architectures"; a hosted apk registry "repositories",
+	// "architectures" and "signing". Cargo, NuGet, Go, Composer and RubyGems
+	// registries, and mirrors of npm, PyPI and Maven, accept no setting but
+	// delivery_mode.
+	//
 	// Every registry accepts "delivery_mode": "proxy" (artifact bytes stream
 	// through kurra) or "redirect" (a GET for a large artifact file — a blob,
 	// wheel, tarball, jar, crate, zip, package — answers 307 to a short-lived
@@ -2190,7 +2434,12 @@ type CreateRegistryRequest struct {
 	// delivery_capability and delivery on the response say what applies.
 	// Changes are audited.
 	Settings *map[string]interface{} `json:"settings,omitempty"`
-	Slug     string                  `json:"slug"`
+
+	// Slug Slug names the registry for good; for a hostname-addressed registry it
+	// also makes its platform hostname, <slug>.<registry base domain>. It is
+	// required unless hostname is given, which derives it: the hostname with
+	// its dots turned to hyphens.
+	Slug string `json:"slug"`
 
 	// StrictMode StrictMode is for hosted registries only. On (the default): only
 	// names a reservation of the registry covers can be published.
@@ -2293,8 +2542,11 @@ type CreateTenantUserRequest struct {
 
 // CreateUpstreamCredentialRequest defines model for CreateUpstreamCredentialRequest.
 type CreateUpstreamCredentialRequest struct {
-	Description *string `json:"description,omitempty"`
-	Name        string  `json:"name"`
+	// AllowedUpstreams AllowedUpstreams are the upstream URL prefixes the credential may be
+	// sent to (1 to 25, http or https, no user info, query or fragment).
+	AllowedUpstreams []string `json:"allowed_upstreams"`
+	Description      *string  `json:"description,omitempty"`
+	Name             string   `json:"name"`
 
 	// Scheme "basic" | "bearer" | "raw"
 	Scheme   string  `json:"scheme"`
@@ -2333,14 +2585,15 @@ type CreateWorkloadIdentityTrustPolicyRequest struct {
 
 // CreatedTenant defines model for CreatedTenant.
 type CreatedTenant struct {
-	CreatedAt      string                  `json:"created_at"`
-	CreatorRole    *string                 `json:"creator_role,omitempty"`
-	Id             string                  `json:"id"`
-	MaxUpstreams   int                     `json:"max_upstreams"`
-	Name           string                  `json:"name"`
-	OrganizationId string                  `json:"organization_id"`
-	Settings       *map[string]interface{} `json:"settings,omitempty"`
-	Slug           string                  `json:"slug"`
+	CreatedAt      string  `json:"created_at"`
+	CreatorRole    *string `json:"creator_role,omitempty"`
+	Id             string  `json:"id"`
+	Name           string  `json:"name"`
+	OrganizationId string  `json:"organization_id"`
+
+	// Settings Settings is present in a response only when the caller may read settings.
+	Settings *map[string]interface{} `json:"settings,omitempty"`
+	Slug     string                  `json:"slug"`
 }
 
 // CustomRole defines model for CustomRole.
@@ -2411,10 +2664,22 @@ type Discovery struct {
 	// in which case a hostname-addressed registry cannot be created.
 	RegistryBaseDomain string `json:"registry_base_domain"`
 
+	// RegistryHostnameVerify RegistryHostnameVerify says how a custom registry hostname outside the
+	// registry base domain is proven to belong to whoever claims it: "cname"
+	// wants a CNAME record to the registry's platform hostname, checked when
+	// the hostname is claimed; "off" accepts any valid name.
+	RegistryHostnameVerify DiscoveryRegistryHostnameVerify `json:"registry_hostname_verify"`
+
 	// RegistryScheme RegistryScheme is the scheme clients use to reach a hostname-addressed
 	// registry: "https", or "http" in a dev setup.
 	RegistryScheme DiscoveryRegistryScheme `json:"registry_scheme"`
 }
+
+// DiscoveryRegistryHostnameVerify RegistryHostnameVerify says how a custom registry hostname outside the
+// registry base domain is proven to belong to whoever claims it: "cname"
+// wants a CNAME record to the registry's platform hostname, checked when
+// the hostname is claimed; "off" accepts any valid name.
+type DiscoveryRegistryHostnameVerify string
 
 // DiscoveryRegistryScheme RegistryScheme is the scheme clients use to reach a hostname-addressed
 // registry: "https", or "http" in a dev setup.
@@ -2476,28 +2741,40 @@ type Entitlements struct {
 	// Edition Edition is the build serving the API: "oss", "enterprise" (self-hosted
 	// with the enterprise code) or "saas" (kurra's hosted service). It tells
 	// a feature that is not licensed from one this edition cannot offer.
-	Edition        EntitlementsEdition `json:"edition"`
-	HostedRegistry bool                `json:"hosted_registry"`
+	Edition EntitlementsEdition `json:"edition"`
 
-	// MaxMembers MaxMembers is the organization's effective seat limit: a license
-	// limit when one is offered, else the organization's own setting. Unlike
-	// the two limits above, 0 means unlimited. MemberCount is the seats in
+	// MaxHostedRegistries MaxHostedRegistries is the active hosted registries each tenant may
+	// hold: the license's limit when it sets one, else the deployment's
+	// ceiling. 0 means unlimited.
+	MaxHostedRegistries int `json:"max_hosted_registries"`
+
+	// MaxMembers MaxMembers is the organization's seat limit. MemberCount is the seats in
 	// use (distinct members across the organization's tenants plus live
 	// invites). Both are absent on a server without member limits.
-	MaxMembers              *int `json:"max_members,omitempty"`
-	MaxTenants              int  `json:"max_tenants"`
-	MaxUpstreams            int  `json:"max_upstreams"`
-	MemberCount             *int `json:"member_count,omitempty"`
-	MinimumAge              bool `json:"minimum_age"`
-	OsvProactiveSync        bool `json:"osv_proactive_sync"`
-	PrivateNetworkAllowlist bool `json:"private_network_allowlist"`
-	PrivateRegistry         bool `json:"private_registry"`
-	RegistrySignatures      bool `json:"registry_signatures"`
-	Sbom                    bool `json:"sbom"`
-	SlsaProvenance          bool `json:"slsa_provenance"`
-	Sso                     bool `json:"sso"`
-	TyposquatDetection      bool `json:"typosquat_detection"`
-	WorkloadIdentity        bool `json:"workload_identity"`
+	MaxMembers *int `json:"max_members,omitempty"`
+
+	// MaxMirrors MaxMirrors is the active mirrors each tenant may hold, the default ones
+	// included.
+	MaxMirrors int `json:"max_mirrors"`
+
+	// MaxRegistryHostnames MaxRegistryHostnames is the custom hostnames each hostname-addressed
+	// registry may hold, counting the primary and replaced ones that still
+	// serve: the license's limit when it sets one, else the deployment's
+	// ceiling. 0 means unlimited.
+	MaxRegistryHostnames int `json:"max_registry_hostnames"`
+
+	// MaxTenants MaxTenants is the live tenants the organization may hold: the license's
+	// limit when it sets one, else the deployment's ceiling across all
+	// organizations.
+	MaxTenants         int  `json:"max_tenants"`
+	MemberCount        *int `json:"member_count,omitempty"`
+	MinimumAge         bool `json:"minimum_age"`
+	RegistrySignatures bool `json:"registry_signatures"`
+	Sbom               bool `json:"sbom"`
+	SlsaProvenance     bool `json:"slsa_provenance"`
+	Sso                bool `json:"sso"`
+	TyposquatDetection bool `json:"typosquat_detection"`
+	WorkloadIdentity   bool `json:"workload_identity"`
 }
 
 // EntitlementsEdition Edition is the build serving the API: "oss", "enterprise" (self-hosted
@@ -2515,6 +2792,22 @@ type EverHosted struct {
 	Name     string `json:"name"`
 	TenantId string `json:"tenant_id"`
 }
+
+// ExploitPrediction defines model for ExploitPrediction.
+type ExploitPrediction struct {
+	// Cve CVE is the CVE the reading is for; the highest-probability one when the
+	// advisory has several.
+	Cve         string  `json:"cve"`
+	Percentile  float32 `json:"percentile"`
+	Probability float32 `json:"probability"`
+
+	// ScoreDate ScoreDate is the feed date of the reading (YYYY-MM-DD).
+	ScoreDate string                `json:"score_date"`
+	Tier      ExploitPredictionTier `json:"tier"`
+}
+
+// ExploitPredictionTier defines model for ExploitPrediction.Tier.
+type ExploitPredictionTier string
 
 // FieldError defines model for FieldError.
 type FieldError struct {
@@ -2694,15 +2987,51 @@ type Invite struct {
 	TenantId string `json:"tenant_id"`
 }
 
+// KnownExploited defines model for KnownExploited.
+type KnownExploited struct {
+	// Cve CVE is the catalogued CVE id.
+	Cve string `json:"cve"`
+
+	// DateAdded DateAdded is when CISA listed the CVE (YYYY-MM-DD).
+	DateAdded string `json:"date_added"`
+
+	// DueDate DueDate is CISA's remediation due date for US federal civilian agencies
+	// (YYYY-MM-DD); omitted when the catalogue gives none. It is not a deadline
+	// for anyone else.
+	DueDate *string `json:"due_date,omitempty"`
+
+	// KnownRansomwareUse KnownRansomwareUse is true when CISA marks the CVE as used in ransomware
+	// campaigns.
+	KnownRansomwareUse bool   `json:"known_ransomware_use"`
+	Product            string `json:"product"`
+
+	// ReferenceUrls ReferenceURLs are links from the catalogue's notes: some are CISA's own,
+	// the rest belong to other sites. Never null.
+	ReferenceUrls []string `json:"reference_urls"`
+
+	// RequiredAction RequiredAction is CISA's text, verbatim.
+	RequiredAction    string `json:"required_action"`
+	VendorProject     string `json:"vendor_project"`
+	VulnerabilityName string `json:"vulnerability_name"`
+}
+
 // LicensePolicy defines model for LicensePolicy.
 type LicensePolicy struct {
 	Expressions []string `json:"expressions"`
 	Mode        string   `json:"mode"`
-	UpdatedAt   string   `json:"updated_at"`
+
+	// UnknownAction UnknownAction is what happens to a package whose license cannot be read
+	// or is not a license kurra understands, either block (the default) or allow.
+	UnknownAction LicensePolicyUnknownAction `json:"unknown_action"`
+	UpdatedAt     string                     `json:"updated_at"`
 
 	// UpdatedBy ID of the user who last set this policy; empty if not attributed
 	UpdatedBy *string `json:"updated_by,omitempty"`
 }
+
+// LicensePolicyUnknownAction UnknownAction is what happens to a package whose license cannot be read
+// or is not a license kurra understands, either block (the default) or allow.
+type LicensePolicyUnknownAction string
 
 // MavenVersionResponse defines model for MavenVersionResponse.
 type MavenVersionResponse struct {
@@ -2772,10 +3101,9 @@ type MeOrganization struct {
 
 // MeTenant defines model for MeTenant.
 type MeTenant struct {
-	Id           string `json:"id"`
-	MaxUpstreams int    `json:"max_upstreams"`
-	Name         string `json:"name"`
-	Slug         string `json:"slug"`
+	Id   string `json:"id"`
+	Name string `json:"name"`
+	Slug string `json:"slug"`
 }
 
 // MeTokenLifetime defines model for MeTokenLifetime.
@@ -3030,12 +3358,13 @@ type OciImageHistoryEntry struct {
 
 // OciManifestEntry defines model for OciManifestEntry.
 type OciManifestEntry struct {
-	Digest    string  `json:"digest"`
-	MediaType string  `json:"media_type"`
-	Platform  *string `json:"platform,omitempty"`
-	Position  int     `json:"position"`
-	Role      string  `json:"role"`
-	SizeBytes int     `json:"size_bytes"`
+	Digest         string  `json:"digest"`
+	ImageSizeBytes *int    `json:"image_size_bytes,omitempty"`
+	MediaType      string  `json:"media_type"`
+	Platform       *string `json:"platform,omitempty"`
+	Position       int     `json:"position"`
+	Role           string  `json:"role"`
+	SizeBytes      int     `json:"size_bytes"`
 }
 
 // OciTag defines model for OciTag.
@@ -3085,10 +3414,9 @@ type OrgRole string
 
 // OrgTenant defines model for OrgTenant.
 type OrgTenant struct {
-	CreatedAt    string  `json:"created_at"`
-	DeletedAt    *string `json:"deleted_at,omitempty"`
-	Id           string  `json:"id"`
-	MaxUpstreams int     `json:"max_upstreams"`
+	CreatedAt string  `json:"created_at"`
+	DeletedAt *string `json:"deleted_at,omitempty"`
+	Id        string  `json:"id"`
 
 	// MemberCount MemberCount is the number of distinct people with an account in the tenant.
 	MemberCount    int    `json:"member_count"`
@@ -3100,9 +3428,11 @@ type OrgTenant struct {
 	PurgeStartedAt *string `json:"purge_started_at,omitempty"`
 
 	// RegistryCount RegistryCount is the number of registries that are not removed.
-	RegistryCount int                     `json:"registry_count"`
-	Settings      *map[string]interface{} `json:"settings,omitempty"`
-	Slug          string                  `json:"slug"`
+	RegistryCount int `json:"registry_count"`
+
+	// Settings Settings is present in a response only when the caller may read settings.
+	Settings *map[string]interface{} `json:"settings,omitempty"`
+	Slug     string                  `json:"slug"`
 
 	// TokenCount TokenCount is the number of tokens that are neither revoked nor expired.
 	TokenCount int `json:"token_count"`
@@ -3119,14 +3449,11 @@ type OrgTenantsMeta struct {
 type Organization struct {
 	CreatedAt string `json:"created_at"`
 	Id        string `json:"id"`
+	Name      string `json:"name"`
 
-	// MaxMembers MaxMembers is the organization's seat limit: the most distinct
-	// people it may have as members (plus live invites). 0 means
-	// unlimited; a license limit overrides it.
-	MaxMembers int                     `json:"max_members"`
-	MaxTenants int                     `json:"max_tenants"`
-	Name       string                  `json:"name"`
-	Settings   *map[string]interface{} `json:"settings,omitempty"`
+	// Settings Settings is present in a response only when the caller may read
+	// organization settings.
+	Settings *map[string]interface{} `json:"settings,omitempty"`
 }
 
 // OrganizationChoice defines model for OrganizationChoice.
@@ -3368,12 +3695,17 @@ type Registry struct {
 	DisplayName        string              `json:"display_name"`
 	Ecosystem          string              `json:"ecosystem"`
 
-	// Hostname Hostname is the full public host for hostname-addressed registries,
-	// empty otherwise. Create derives it from the slug and base domain.
-	Hostname *string                                      `json:"hostname,omitempty"`
-	Id       string                                       `json:"id"`
-	Kind     GithubComKurraDevKurraInternalRegistriesKind `json:"kind"`
-	PurgedAt *string                                      `json:"purged_at,omitempty"`
+	// Hostname Hostname is the primary public host for hostname-addressed registries,
+	// empty otherwise: <slug>.<base domain> unless a custom host was made the
+	// primary (see HostnameStore).
+	Hostname *string `json:"hostname,omitempty"`
+
+	// Hostnames Hostnames is every host of a hostname-addressed registry, the primary
+	// first. The API fills it; the store's own reads leave it empty.
+	Hostnames *[]GithubComKurraDevKurraInternalRegistriesRegistryHostname `json:"hostnames,omitempty"`
+	Id        string                                                      `json:"id"`
+	Kind      GithubComKurraDevKurraInternalRegistriesKind                `json:"kind"`
+	PurgedAt  *string                                                     `json:"purged_at,omitempty"`
 
 	// RetentionDays RetentionDays is how long a removed registry stays restorable.
 	RetentionDays int `json:"retention_days"`
@@ -3524,6 +3856,14 @@ type ReleaseAgeStatus struct {
 	// Blocked Blocked is true when the policy stops the download.
 	Blocked bool `json:"blocked"`
 
+	// FirstSeenAt FirstSeenAt is when this registry first saw the version; set when
+	// Floored.
+	FirstSeenAt *string `json:"first_seen_at,omitempty"`
+
+	// Floored Floored is true when the age counts from FirstSeenAt because the
+	// upstream's publish time is one a publisher can choose.
+	Floored *bool `json:"floored,omitempty"`
+
 	// PolicyDays PolicyDays is the effective minimum age; omitted without a policy.
 	PolicyDays *float32 `json:"policy_days,omitempty"`
 	Reason     *string  `json:"reason,omitempty"`
@@ -3574,6 +3914,11 @@ type Reservation struct {
 	Pattern    string `json:"pattern"`
 	RegistryId string `json:"registry_id"`
 	TenantId   string `json:"tenant_id"`
+
+	// TenantOnly TenantOnly is set on a reservation that binds only its own tenant's
+	// mirrors: one made without organization authority. Otherwise every
+	// mirror of the organization refuses the names it covers.
+	TenantOnly bool `json:"tenant_only"`
 }
 
 // ReservationResult defines model for ReservationResult.
@@ -3586,9 +3931,14 @@ type ReservationResult struct {
 
 	// Pattern Pattern is what the admin entered; NormalizedPattern is the form that
 	// is stored, compared and matched.
-	Pattern    string              `json:"pattern"`
-	RegistryId string              `json:"registry_id"`
-	TenantId   string              `json:"tenant_id"`
+	Pattern    string `json:"pattern"`
+	RegistryId string `json:"registry_id"`
+	TenantId   string `json:"tenant_id"`
+
+	// TenantOnly TenantOnly is set on a reservation that binds only its own tenant's
+	// mirrors: one made without organization authority. Otherwise every
+	// mirror of the organization refuses the names it covers.
+	TenantOnly bool                `json:"tenant_only"`
 	Warnings   *[]GuardrailWarning `json:"warnings,omitempty"`
 }
 
@@ -3657,9 +4007,21 @@ type SecurityAdvisory struct {
 	// override is honored here too.
 	Decision      *string `json:"decision,omitempty"`
 	Ecosystem     string  `json:"ecosystem"`
+	KevCount      *int    `json:"kev_count,omitempty"`
+	KevRansomware *bool   `json:"kev_ransomware,omitempty"`
 	Name          string  `json:"name"`
 	Version       string  `json:"version"`
-	WorstSeverity string  `json:"worst_severity"`
+
+	// WorstEpss WorstEPSS is the highest-probability EPSS reading among all of the
+	// row's advisories, not only the listed ones; omitted when none is scored.
+	WorstEpss *ExploitPrediction `json:"worst_epss,omitempty"`
+
+	// WorstKev WorstKEV is the most significant KEV entry among all of the row's
+	// advisories, KEVCount how many of them have one and KEVRansomware whether
+	// any entry is linked to ransomware; all omitted when the catalogue was
+	// unavailable or no advisory resolved to a CVE.
+	WorstKev      *KnownExploited `json:"worst_kev,omitempty"`
+	WorstSeverity string          `json:"worst_severity"`
 }
 
 // SecurityAdvisoryCVSS defines model for SecurityAdvisoryCVSS.
@@ -3680,10 +4042,14 @@ type SecurityAdvisoryItem struct {
 	Cvss *SecurityAdvisoryCVSS `json:"cvss,omitempty"`
 
 	// Cwes CWEs are the advisory's weakness ids ("CWE-79").
-	Cwes            *[]string `json:"cwes,omitempty"`
-	Id              string    `json:"id"`
-	Modified        *string   `json:"modified,omitempty"`
-	PatchedVersions *string   `json:"patched_versions,omitempty"`
+	Cwes *[]string `json:"cwes,omitempty"`
+
+	// Epss EPSS is the exploit-likelihood reading of the advisory's CVE; omitted
+	// when it has no CVE or none is scored.
+	Epss            *ExploitPrediction `json:"epss,omitempty"`
+	Id              string             `json:"id"`
+	Modified        *string            `json:"modified,omitempty"`
+	PatchedVersions *string            `json:"patched_versions,omitempty"`
 
 	// Published Published and Modified are RFC 3339 UTC, present only when the
 	// source gave them (npm's bulk feed does not).
@@ -3700,7 +4066,16 @@ type SecurityAdvisoryItem struct {
 
 // SecurityAdvisoryMeta defines model for SecurityAdvisoryMeta.
 type SecurityAdvisoryMeta struct {
-	HasMore bool `json:"has_more"`
+	// EpssAsOf EPSSAsOf is the date of the EPSS scores in use and EPSSSyncedAt when
+	// they were last confirmed current; both omitted until a score has loaded.
+	EpssAsOf     *string `json:"epss_as_of,omitempty"`
+	EpssSyncedAt *string `json:"epss_synced_at,omitempty"`
+	HasMore      bool    `json:"has_more"`
+
+	// KevAsOf KEVAsOf and KEVSyncedAt describe the CISA catalogue in use; both omitted
+	// when it is unavailable.
+	KevAsOf     *string `json:"kev_as_of,omitempty"`
+	KevSyncedAt *string `json:"kev_synced_at,omitempty"`
 
 	// MultiFilter MultiFilter is always true: this server honours repeated or
 	// comma-separated ecosystem and decision params (IN semantics). A
@@ -3708,6 +4083,10 @@ type SecurityAdvisoryMeta struct {
 	// older server, which reads only one value of each.
 	MultiFilter bool    `json:"multi_filter"`
 	NextCursor  *string `json:"next_cursor,omitempty"`
+
+	// OsvCheckedAt OSVCheckedAt is the newest OSV sync activity among the ecosystems of the
+	// rows returned; omitted when none is known.
+	OsvCheckedAt *string `json:"osv_checked_at,omitempty"`
 
 	// Total Total counts every row matching the filters, independent of the
 	// cursor. Omitted when it could not be computed (a decision-filtered
@@ -3802,9 +4181,16 @@ type SetBucketRequest struct {
 
 // SetLicensePolicyRequest defines model for SetLicensePolicyRequest.
 type SetLicensePolicyRequest struct {
+	// Expressions Expressions lists one license per item (no AND/OR); matching ignores letter case.
 	Expressions []string `json:"expressions"`
 	Mode        string   `json:"mode"`
+
+	// UnknownAction UnknownAction is what to do with a package whose license cannot be read, either block (the default) or allow.
+	UnknownAction SetLicensePolicyRequestUnknownAction `json:"unknown_action"`
 }
+
+// SetLicensePolicyRequestUnknownAction UnknownAction is what to do with a package whose license cannot be read, either block (the default) or allow.
+type SetLicensePolicyRequestUnknownAction string
 
 // SetShadowOverrideRequest defines model for SetShadowOverrideRequest.
 type SetShadowOverrideRequest struct {
@@ -3929,6 +4315,12 @@ type SsoMappingPreview struct {
 	MatchedRuleIds []string            `json:"matched_rule_ids"`
 	Skipped        []SsoPreviewSkipped `json:"skipped"`
 	UsedDefault    bool                `json:"used_default"`
+
+	// WouldSkip WouldSkip lists grants whose author no longer holds the permissions of
+	// the role (reason grantor_lacks_permissions) while the deployment only
+	// checks and does not enforce. They are still in grants; once enforced
+	// they move to skipped.
+	WouldSkip []SsoPreviewSkipped `json:"would_skip"`
 }
 
 // SsoMappingRule defines model for SsoMappingRule.
@@ -3966,9 +4358,13 @@ type SsoPreviewGrantSource string
 
 // SsoPreviewSkipped defines model for SsoPreviewSkipped.
 type SsoPreviewSkipped struct {
-	Reason   SsoPreviewSkippedReason `json:"reason"`
-	Role     string                  `json:"role"`
-	TenantId string                  `json:"tenant_id"`
+	Reason SsoPreviewSkippedReason `json:"reason"`
+	Role   string                  `json:"role"`
+
+	// RuleIds RuleIDs are the rules that produced the grant; empty for the default
+	// mapping.
+	RuleIds  *[]string `json:"rule_ids,omitempty"`
+	TenantId string    `json:"tenant_id"`
 }
 
 // SsoPreviewSkippedReason defines model for SsoPreviewSkipped.Reason.
@@ -3993,13 +4389,14 @@ type SwitchTenantResponse struct {
 
 // Tenant defines model for Tenant.
 type Tenant struct {
-	CreatedAt      string                  `json:"created_at"`
-	Id             string                  `json:"id"`
-	MaxUpstreams   int                     `json:"max_upstreams"`
-	Name           string                  `json:"name"`
-	OrganizationId string                  `json:"organization_id"`
-	Settings       *map[string]interface{} `json:"settings,omitempty"`
-	Slug           string                  `json:"slug"`
+	CreatedAt      string `json:"created_at"`
+	Id             string `json:"id"`
+	Name           string `json:"name"`
+	OrganizationId string `json:"organization_id"`
+
+	// Settings Settings is present in a response only when the caller may read settings.
+	Settings *map[string]interface{} `json:"settings,omitempty"`
+	Slug     string                  `json:"slug"`
 }
 
 // TenantCounts defines model for TenantCounts.
@@ -4028,21 +4425,28 @@ type TenantEntitlements struct {
 	AuditExport        bool `json:"audit_export"`
 	CustomRoles        bool `json:"custom_roles"`
 	DistributedRuntime bool `json:"distributed_runtime"`
-	HostedRegistry     bool `json:"hosted_registry"`
 
-	// MaxUpstreams MaxUpstreams is the plan's mirror limit per tenant, 0 meaning no
-	// override (the tenant's own limit applies).
-	MaxUpstreams            int  `json:"max_upstreams"`
-	MinimumAge              bool `json:"minimum_age"`
-	OsvProactiveSync        bool `json:"osv_proactive_sync"`
-	PrivateNetworkAllowlist bool `json:"private_network_allowlist"`
-	PrivateRegistry         bool `json:"private_registry"`
-	RegistrySignatures      bool `json:"registry_signatures"`
-	Sbom                    bool `json:"sbom"`
-	SlsaProvenance          bool `json:"slsa_provenance"`
-	Sso                     bool `json:"sso"`
-	TyposquatDetection      bool `json:"typosquat_detection"`
-	WorkloadIdentity        bool `json:"workload_identity"`
+	// MaxHostedRegistries MaxHostedRegistries is the active hosted registries each tenant may
+	// hold: the license's limit when it sets one, else the deployment's
+	// ceiling. 0 means unlimited.
+	MaxHostedRegistries int `json:"max_hosted_registries"`
+
+	// MaxMirrors MaxMirrors is the active mirrors each tenant may hold, the default ones
+	// included: the license's limit when it sets one, else the deployment's
+	// ceiling. 0 means unlimited.
+	MaxMirrors int `json:"max_mirrors"`
+
+	// MaxRegistryHostnames MaxRegistryHostnames is the custom hostnames each hostname-addressed
+	// registry may hold: the license's limit when it sets one, else the
+	// deployment's ceiling. 0 means unlimited.
+	MaxRegistryHostnames int  `json:"max_registry_hostnames"`
+	MinimumAge           bool `json:"minimum_age"`
+	RegistrySignatures   bool `json:"registry_signatures"`
+	Sbom                 bool `json:"sbom"`
+	SlsaProvenance       bool `json:"slsa_provenance"`
+	Sso                  bool `json:"sso"`
+	TyposquatDetection   bool `json:"typosquat_detection"`
+	WorkloadIdentity     bool `json:"workload_identity"`
 }
 
 // TenantMembership defines model for TenantMembership.
@@ -4219,17 +4623,25 @@ type UpdateOrganizationRequest struct {
 
 // UpdateRegistryRequest defines model for UpdateRegistryRequest.
 type UpdateRegistryRequest struct {
-	DisplayName *string `json:"display_name,omitempty"`
+	ConfirmHostnameChange *string `json:"confirm_hostname_change,omitempty"`
+	DisplayName           *string `json:"display_name,omitempty"`
+
+	// Hostname Hostname makes another host the primary hostname of a docker, terraform
+	// or OCI helm registry, adding it first when the registry does not hold
+	// it. The previous primary keeps serving. It must be the only field of the
+	// request, and confirm_hostname_change must repeat it: clients and
+	// lockfiles record the address.
+	Hostname *string `json:"hostname,omitempty"`
 
 	// RetentionDays RetentionDays changes the restore window (1 to 3650).
 	RetentionDays *int `json:"retention_days,omitempty"`
 
-	// Settings Settings replaces the settings object; see createRegistryRequest.
+	// Settings Settings replaces the settings object; see createRegistryRequest. A key its ecosystem does not accept for the registry's kind is a 422, even one the registry already holds.
 	Settings *map[string]interface{} `json:"settings,omitempty"`
 
 	// StrictMode StrictMode turns strict mode on or off for a hosted registry. On is
 	// the default: only names a reservation of the registry covers can be
-	// published. Needs a license that includes hosted registries.
+	// published.
 	StrictMode *bool `json:"strict_mode,omitempty"`
 
 	// UpstreamCredentialId UpstreamCredentialID changes the credential reference; an empty
@@ -4275,11 +4687,12 @@ type UpdateTenantRequest struct {
 
 // UpdateUpstreamCredentialRequest defines model for UpdateUpstreamCredentialRequest.
 type UpdateUpstreamCredentialRequest struct {
-	Description *string `json:"description,omitempty"`
-	Name        *string `json:"name,omitempty"`
-	Scheme      *string `json:"scheme,omitempty"`
-	Secret      *string `json:"secret,omitempty"`
-	Username    *string `json:"username,omitempty"`
+	AllowedUpstreams *[]string `json:"allowed_upstreams,omitempty"`
+	Description      *string   `json:"description,omitempty"`
+	Name             *string   `json:"name,omitempty"`
+	Scheme           *string   `json:"scheme,omitempty"`
+	Secret           *string   `json:"secret,omitempty"`
+	Username         *string   `json:"username,omitempty"`
 }
 
 // UpdateWorkloadIdentityTrustPolicyRequest defines model for UpdateWorkloadIdentityTrustPolicyRequest.
@@ -4312,9 +4725,13 @@ type UpstreamAllowlistEntry struct {
 
 // UpstreamCredential defines model for UpstreamCredential.
 type UpstreamCredential struct {
-	CreatedAt   string  `json:"created_at"`
-	Description *string `json:"description,omitempty"`
-	Id          string  `json:"id"`
+	// AllowedUpstreams AllowedUpstreams are the upstream URL prefixes the credential may be
+	// sent to: a registry's upstream_url must equal one or lie below it.
+	// Never nil in a response.
+	AllowedUpstreams []string `json:"allowed_upstreams"`
+	CreatedAt        string   `json:"created_at"`
+	Description      *string  `json:"description,omitempty"`
+	Id               string   `json:"id"`
 
 	// LastUsedAt LastUsedAt is when a real upstream fetch last applied the credential,
 	// to within a minute. Absent until the first use. Never set by Verify.
@@ -4407,7 +4824,20 @@ type VerifyUpstreamCredentialResponse struct {
 type VulnerabilityStatus struct {
 	Advisories *[]AdvisoryDetail `json:"advisories,omitempty"`
 	CheckedAt  *string           `json:"checked_at,omitempty"`
-	Reason     *string           `json:"reason,omitempty"`
+
+	// EpssAsOf EPSSAsOf is the date of the EPSS scores in use and EPSSSyncedAt when
+	// they were last confirmed current; OSVCheckedAt is the newest OSV sync
+	// activity for the ecosystem. All three are present only when status is
+	// "checked", and each is omitted when not known.
+	EpssAsOf     *string `json:"epss_as_of,omitempty"`
+	EpssSyncedAt *string `json:"epss_synced_at,omitempty"`
+
+	// KevAsOf KEVAsOf is the UTC date of the CISA catalogue in use and KEVSyncedAt when
+	// it was last confirmed current; omitted when the catalogue is unavailable.
+	KevAsOf      *string `json:"kev_as_of,omitempty"`
+	KevSyncedAt  *string `json:"kev_synced_at,omitempty"`
+	OsvCheckedAt *string `json:"osv_checked_at,omitempty"`
+	Reason       *string `json:"reason,omitempty"`
 
 	// Status "not_available" | "not_checked" | "checked"
 	Status string `json:"status"`
@@ -4517,8 +4947,28 @@ type GithubComKurraDevKurraInternalAuthTokenScope struct {
 // GithubComKurraDevKurraInternalRegistriesAddressing defines model for github_com_kurra-dev_kurra_internal_registries.Addressing.
 type GithubComKurraDevKurraInternalRegistriesAddressing string
 
+// GithubComKurraDevKurraInternalRegistriesHostnameKind defines model for github_com_kurra-dev_kurra_internal_registries.HostnameKind.
+type GithubComKurraDevKurraInternalRegistriesHostnameKind string
+
 // GithubComKurraDevKurraInternalRegistriesKind defines model for github_com_kurra-dev_kurra_internal_registries.Kind.
 type GithubComKurraDevKurraInternalRegistriesKind string
+
+// GithubComKurraDevKurraInternalRegistriesRegistryHostname defines model for github_com_kurra-dev_kurra_internal_registries.RegistryHostname.
+type GithubComKurraDevKurraInternalRegistriesRegistryHostname struct {
+	CreatedAt string                                               `json:"created_at"`
+	Hostname  string                                               `json:"hostname"`
+	Kind      GithubComKurraDevKurraInternalRegistriesHostnameKind `json:"kind"`
+	Primary   bool                                                 `json:"primary"`
+
+	// VerifiedAt VerifiedAt is when the host's DNS was last confirmed to point at the
+	// registry; nil for a host that needs no verification.
+	VerifiedAt *string `json:"verified_at,omitempty"`
+
+	// VerifyFailingSince VerifyFailingSince is when a recheck first found the host's DNS no
+	// longer pointing at the registry; nil while it passes. A host that keeps
+	// failing is released after the grace period.
+	VerifyFailingSince *string `json:"verify_failing_since,omitempty"`
+}
 
 // GithubComKurraDevKurraInternalRegistriesState defines model for github_com_kurra-dev_kurra_internal_registries.State.
 type GithubComKurraDevKurraInternalRegistriesState string
@@ -5403,6 +5853,12 @@ type GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParams struct {
 // GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParamsKind defines parameters for GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones.
 type GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParamsKind string
 
+// DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams defines parameters for DeleteApiV1TenantsTenantIdRegistryHostnamesHostname.
+type DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams struct {
+	// Confirm The hostname again, to confirm
+	Confirm string `form:"confirm" json:"confirm"`
+}
+
 // GetApiV1TenantsTenantIdSbomParams defines parameters for GetApiV1TenantsTenantIdSbom.
 type GetApiV1TenantsTenantIdSbomParams struct {
 	// Ecosystem Ecosystem: docker or helm; docker-published or helm-published for an image or chart pushed to a hosted registry
@@ -5639,14 +6095,14 @@ type GetOauthGithubLoginParams struct {
 
 // GetOauthGithubOnboardingParams defines parameters for GetOauthGithubOnboarding.
 type GetOauthGithubOnboardingParams struct {
-	// Token Signed onboarding token from the redirect
-	Token string `form:"token" json:"token"`
+	// XKurraToken Signed onboarding token from the redirect
+	XKurraToken string `json:"X-Kurra-Token"`
 }
 
 // GetOauthGithubSelectOrganizationParams defines parameters for GetOauthGithubSelectOrganization.
 type GetOauthGithubSelectOrganizationParams struct {
-	// Token Signed select-organization token from the redirect
-	Token string `form:"token" json:"token"`
+	// XKurraToken Signed select-organization token from the redirect
+	XKurraToken string `json:"X-Kurra-Token"`
 }
 
 // GetOauthTerraformAuthzParams defines parameters for GetOauthTerraformAuthz.
@@ -6119,7 +6575,8 @@ type ClientInterface interface {
 	//
 	// Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 	// registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
-	// are created under (empty when the deployment has none), and the scheme clients use to reach those.
+	// are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
+	// custom hostname outside that domain is verified (`cname` or `off`).
 	//
 	// Corresponds with GET /api/v1/discovery (the `GetApiV1Discovery` operationId).
 	GetApiV1Discovery(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6138,7 +6595,7 @@ type ClientInterface interface {
 
 	// GetApiV1MeActivity List my own recent activity
 	//
-	// Available to any authenticated principal, any role: never anyone
+	// Browser session only, any role (403 for a bearer token): never anyone
 	// else's activity, regardless of whether the caller separately holds the
 	// `audit:read` permission. Aggregates across every tenant of the caller's
 	// own organization where they have an account. Newest first. Events carry no
@@ -6151,8 +6608,8 @@ type ClientInterface interface {
 	//
 	// Live (unconsumed, unexpired) invites addressed to the GitHub login linked to
 	// the caller's account, across organizations, minus tenants the caller already
-	// belongs to. Empty when the account has no GitHub identity. Available to any
-	// authenticated principal, any role.
+	// belongs to. Empty when the account has no GitHub identity. Browser session
+	// only, any role.
 	//
 	// Corresponds with GET /api/v1/me/invites (the `GetApiV1MeInvites` operationId).
 	GetApiV1MeInvites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6188,7 +6645,7 @@ type ClientInterface interface {
 
 	// DeleteApiV1MeSessions Log out my other sessions
 	//
-	// Available to any authenticated principal, any role. Never ends the
+	// Browser session only, any role (403 for a bearer token). Never ends the
 	// session making this very request.
 	//
 	// Corresponds with DELETE /api/v1/me/sessions (the `DeleteApiV1MeSessions` operationId).
@@ -6196,14 +6653,14 @@ type ClientInterface interface {
 
 	// GetApiV1MeSessions List my active sessions
 	//
-	// Available to any authenticated principal, any role.
+	// Browser session only, any role (403 for a bearer token).
 	//
 	// Corresponds with GET /api/v1/me/sessions (the `GetApiV1MeSessions` operationId).
 	GetApiV1MeSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApiV1MeSessionsSessionId Log out one of my other sessions
 	//
-	// Available to any authenticated principal, any role. 403s for the
+	// Browser session only, any role (403 for a bearer token). 403s for the
 	// caller's own current session. Use the ordinary sign-out flow for that.
 	//
 	// Corresponds with DELETE /api/v1/me/sessions/{session_id} (the `DeleteApiV1MeSessionsSessionId` operationId).
@@ -6211,7 +6668,8 @@ type ClientInterface interface {
 
 	// GetApiV1MeTokens List my personal API tokens
 	//
-	// Available to any authenticated principal, any role: never any other
+	// A browser session of any role, or a bearer token holding
+	// `tokens:self` (403 otherwise): never any other
 	// user's tokens, whatever the caller's role. Aggregates across
 	// every tenant of the caller's own organization where they have an
 	// account, not just their current tenant.
@@ -6236,6 +6694,7 @@ type ClientInterface interface {
 	// 90 days, or the effective token_max_lifetime_days when that is shorter;
 	// expires_in_days sets it, up to that maximum when one is set (422 above it);
 	// never_expires gives a token that does not expire, only while no maximum is set.
+	// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6259,6 +6718,7 @@ type ClientInterface interface {
 	// 90 days, or the effective token_max_lifetime_days when that is shorter;
 	// expires_in_days sets it, up to that maximum when one is set (422 above it);
 	// never_expires gives a token that does not expire, only while no maximum is set.
+	// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6267,7 +6727,9 @@ type ClientInterface interface {
 
 	// DeleteApiV1MeTokensTokenId Revoke one of my personal API tokens
 	//
-	// Available to any authenticated principal, any role: 404s for a
+	// A browser session of any role, or a bearer token holding
+	// `tokens:self`; any bearer token may revoke the token it is
+	// using (403 otherwise). 404s for a
 	// `token_id` that isn't one of the caller's own, in any tenant of their
 	// own organization.
 	//
@@ -6277,10 +6739,9 @@ type ClientInterface interface {
 	// GetApiV1Organizations List my organizations
 	//
 	// Returns every organization the caller belongs to, via any of their tenant
-	// memberships. Available to any authenticated caller, no specific permission
-	// required. An API token that isn't tied to a specific user account (for
-	// example, the initial bootstrap admin token) has no memberships to
-	// enumerate, so this returns just its own organization instead of an empty list.
+	// memberships. For the signed-in person only: a browser session, no specific
+	// permission required, and a bearer token is refused.
+	// Organization `settings` are never included: read them with `org_settings:read`.
 	//
 	// Corresponds with GET /api/v1/organizations (the `GetApiV1Organizations` operationId).
 	GetApiV1Organizations(ctx context.Context, params *GetApiV1OrganizationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6288,6 +6749,7 @@ type ClientInterface interface {
 	// GetApiV1OrganizationsOrgId Get an organization
 	//
 	// Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Corresponds with GET /api/v1/organizations/{org_id} (the `GetApiV1OrganizationsOrgId` operationId).
 	GetApiV1OrganizationsOrgId(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6296,6 +6758,7 @@ type ClientInterface interface {
 	//
 	// Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 	// The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6306,6 +6769,7 @@ type ClientInterface interface {
 	//
 	// Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 	// The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6407,8 +6871,9 @@ type ClientInterface interface {
 	// GetApiV1OrganizationsOrgIdEntitlements Get an organization's entitlements
 	//
 	// Requires the `entitlements:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
-	// `max_members` is the effective member (seat) limit, 0 meaning unlimited, and `member_count` the seats in use
-	// (members plus live invites).
+	// `max_tenants`, `max_mirrors`, `max_hosted_registries`, `max_registry_hostnames` and `max_members` are the effective
+	// limits: the license's value when it sets one, else the open-source ceiling, 0 meaning unlimited. `member_count` is
+	// the seats in use (members plus live invites).
 	//
 	// Corresponds with GET /api/v1/organizations/{org_id}/entitlements (the `GetApiV1OrganizationsOrgIdEntitlements` operationId).
 	GetApiV1OrganizationsOrgIdEntitlements(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6524,16 +6989,14 @@ type ClientInterface interface {
 	//
 	// Requires the `network_allowlist:read` permission on `org_id`, held by the owner and auditor organization roles.
 	// Entries are oldest first (ties by id). An organization holds at most `meta.limit` entries, so the list is
-	// returned whole: `meta.total` is the number of entries. Readable whether or not the plan is licensed, so
-	// entries added earlier stay visible; they are only enforced while licensed.
+	// returned whole: `meta.total` is the number of entries.
 	//
 	// Corresponds with GET /api/v1/organizations/{org_id}/network-allowlist (the `GetApiV1OrganizationsOrgIdNetworkAllowlist` operationId).
 	GetApiV1OrganizationsOrgIdNetworkAllowlist(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiV1OrganizationsOrgIdNetworkAllowlistWithBody Add a private-network allowlist entry
 	//
-	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-	// organization to be licensed for the private network allowlist (403 otherwise).
+	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 	// `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 	// (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 	// private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -6547,8 +7010,7 @@ type ClientInterface interface {
 
 	// PostApiV1OrganizationsOrgIdNetworkAllowlist Add a private-network allowlist entry
 	//
-	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-	// organization to be licensed for the private network allowlist (403 otherwise).
+	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 	// `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 	// (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 	// private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -6562,8 +7024,7 @@ type ClientInterface interface {
 
 	// DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryId Remove a private-network allowlist entry
 	//
-	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-	// organization to be licensed for the private network allowlist (403 otherwise).
+	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 	//
 	// Corresponds with DELETE /api/v1/organizations/{org_id}/network-allowlist/{entry_id} (the `DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryId` operationId).
 	DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryId(ctx context.Context, orgId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6696,7 +7157,7 @@ type ClientInterface interface {
 
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBody Update an SSO connection
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes any type of body and a specified content type.
@@ -6706,7 +7167,7 @@ type ClientInterface interface {
 
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId Update an SSO connection
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes a body of the `application/json` content type.
@@ -6717,6 +7178,7 @@ type ClientInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody Preview what a sign-in would receive
 	//
 	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6726,6 +7188,7 @@ type ClientInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview Preview what a sign-in would receive
 	//
 	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6787,6 +7250,7 @@ type ClientInterface interface {
 	// GetApiV1OrganizationsOrgIdTenants List an organization's tenants
 	//
 	// Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+	// Each tenant's `settings` is included only for a caller holding `org_settings:read`.
 	// Each tenant carries `member_count` (distinct people with an account in it), `registry_count` (registries that are not removed) and `token_count` (tokens that are neither revoked nor expired), computed in one grouped query. `meta.total` is the number of tenants the request lists across all pages. Older servers omit the counts and `meta.total`.
 	//
 	// Corresponds with GET /api/v1/organizations/{org_id}/tenants (the `GetApiV1OrganizationsOrgIdTenants` operationId).
@@ -6796,6 +7260,7 @@ type ClientInterface interface {
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Creating an organization itself isn't self-serve.
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
@@ -6808,6 +7273,7 @@ type ClientInterface interface {
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Creating an organization itself isn't self-serve.
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
@@ -6821,6 +7287,8 @@ type ClientInterface interface {
 	// Returns every tenant of `org_id` (any organization, not only the caller's
 	// current one) where the caller's own email has an account: the set they
 	// can switch their session into via POST /api/v1/tenants/{tenant_id}/sessions.
+	// For the signed-in person only: a bearer token is refused.
+	// Tenant `settings` are never included: read them with `settings:read`.
 	//
 	// Corresponds with GET /api/v1/organizations/{org_id}/tenants/mine (the `GetApiV1OrganizationsOrgIdTenantsMine` operationId).
 	GetApiV1OrganizationsOrgIdTenantsMine(ctx context.Context, orgId string, params *GetApiV1OrganizationsOrgIdTenantsMineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6838,6 +7306,7 @@ type ClientInterface interface {
 	// PutApiV1OrganizationsOrgIdTenantsTenantIdWithBody Rename a tenant within an organization
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6847,6 +7316,7 @@ type ClientInterface interface {
 	// PutApiV1OrganizationsOrgIdTenantsTenantId Rename a tenant within an organization
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6890,6 +7360,7 @@ type ClientInterface interface {
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 	// Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 	//
 	// Takes any type of body and a specified content type.
@@ -6902,6 +7373,7 @@ type ClientInterface interface {
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 	// Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 	//
 	// Takes a body of the `application/json` content type.
@@ -6920,8 +7392,11 @@ type ClientInterface interface {
 	// live role and stops working when the principal is disabled or deleted. The lifetime is
 	// the organization's workload-identity token TTL. Refused (403, audited) when the
 	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+	// endpoint is rate limited per client address and per organization.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -6939,8 +7414,11 @@ type ClientInterface interface {
 	// live role and stops working when the principal is disabled or deleted. The lifetime is
 	// the organization's workload-identity token TTL. Refused (403, audited) when the
 	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+	// endpoint is rate limited per client address and per organization.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7088,6 +7566,7 @@ type ClientInterface interface {
 	// GetApiV1TenantsTenantId Get a tenant
 	//
 	// Requires the `tenants:read` permission on `tenant_id`.
+	// `settings` is included only for a caller holding `settings:read`.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id} (the `GetApiV1TenantsTenantId` operationId).
 	GetApiV1TenantsTenantId(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7095,6 +7574,7 @@ type ClientInterface interface {
 	// PutApiV1TenantsTenantIdWithBody Rename a tenant
 	//
 	// Requires the `admin` role.
+	// `settings` is included only for a caller holding `settings:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7104,6 +7584,7 @@ type ClientInterface interface {
 	// PutApiV1TenantsTenantId Rename a tenant
 	//
 	// Requires the `admin` role.
+	// `settings` is included only for a caller holding `settings:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7146,7 +7627,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceWithBody Denylist, isolate, or allow an artifact
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7155,7 +7636,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernance Denylist, isolate, or allow an artifact
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7164,7 +7645,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithBody Set or clear many artifact governance overrides atomically
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7173,7 +7654,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceBatch Set or clear many artifact governance overrides atomically
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7263,8 +7744,8 @@ type ClientInterface interface {
 	// anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 	// returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 	// requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-	// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+	// `network_allowlist:write` permission, held by the owner organization role.
 	//
 	// public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 	// address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -7287,8 +7768,8 @@ type ClientInterface interface {
 	// anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 	// returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 	// requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-	// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+	// `network_allowlist:write` permission, held by the owner organization role.
 	//
 	// public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 	// address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -7310,10 +7791,9 @@ type ClientInterface interface {
 	// Requires the `bucket:test` permission on `tenant_id`. Checks the saved config, never client-supplied values.
 	// The endpoint check (ok, reason) reaches the bucket through its endpoint (assuming the role first for
 	// assume_role), reads it, and checks the bucket's ownership marker, writing it on the first success. The
-	// public-endpoint check presigns a GET of that marker for the public endpoint and fetches it from kurra,
-	// reporting the S3 error (signature_mismatch, access_denied) or network failure (tls_error, dns_error, timeout,
-	// unreachable). unreachable is normal when the public address is only reachable from client networks: run the
-	// returned curl command from one. Failures are reported in the body, not as an HTTP error status.
+	// public-endpoint check presigns a GET of that marker for the public endpoint (status signed) but never fetches
+	// it: the network between clients and storage is not kurra's to judge. Run the returned curl command from a
+	// client network to check it. Failures are reported in the body, not as an HTTP error status.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/bucket/test-connection (the `PostApiV1TenantsTenantIdBucketTestConnection` operationId).
 	PostApiV1TenantsTenantIdBucketTestConnection(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7333,7 +7813,7 @@ type ClientInterface interface {
 	//
 	// Requires the `tenants:read` permission on `tenant_id`, held by every system role, so a tenant
 	// member without an organization role can still see what the plan locks. Returns the plan's
-	// feature flags (the same as GET /organizations/{org_id}/entitlements) and `max_upstreams` only.
+	// feature flags (the same as GET /organizations/{org_id}/entitlements), `max_mirrors` and `max_hosted_registries` only.
 	// Seats (`max_members`, `member_count`) and `max_tenants` are organization concerns, returned
 	// only by the organization route to holders of an organization role.
 	//
@@ -7381,8 +7861,10 @@ type ClientInterface interface {
 	// Behaviour changes: the role may not include permissions the caller does not hold
 	// (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 	// 403 `quota_exceeded` once members plus live invites reach the organization's member
-	// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-	// further check. The response carries `invited_by_email` and `expired`.
+	// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+	// further check. The response carries `invited_by_email` and `expired`. A pending
+	// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+	// that no longer covers the invite's role.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7398,8 +7880,10 @@ type ClientInterface interface {
 	// Behaviour changes: the role may not include permissions the caller does not hold
 	// (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 	// 403 `quota_exceeded` once members plus live invites reach the organization's member
-	// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-	// further check. The response carries `invited_by_email` and `expired`.
+	// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+	// further check. The response carries `invited_by_email` and `expired`. A pending
+	// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+	// that no longer covers the invite's role.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7429,7 +7913,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdLicensePolicyWithBody Set the tenant's SPDX license allow/deny policy
 	//
-	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7438,7 +7922,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdLicensePolicy Set the tenant's SPDX license allow/deny policy
 	//
-	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7485,11 +7969,18 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 	// `upstream_url` (checked against the private-network rules) and may reference an
-	// `upstream_credential_id`; a hosted registry has neither and needs a license that
-	// includes hosted registries. The slug is immutable and never reused, even after
-	// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+	// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+	// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+	// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 	// stays restorable after removal. `strict_mode` (hosted only, default true) is
 	// whether only names a reservation of the registry covers can be published.
+	// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// deployment can turn verification off.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7500,11 +7991,18 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 	// `upstream_url` (checked against the private-network rules) and may reference an
-	// `upstream_credential_id`; a hosted registry has neither and needs a license that
-	// includes hosted registries. The slug is immutable and never reused, even after
-	// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+	// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+	// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+	// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 	// stays restorable after removal. `strict_mode` (hosted only, default true) is
 	// whether only names a reservation of the registry covers can be published.
+	// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// deployment can turn verification off.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7515,8 +8013,7 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Soft delete: the registry
 	// stops serving at once but the row is kept, so its slug is never reused.
-	// Removing an already removed registry is a no-op. Allowed for hosted registries
-	// whatever the license state.
+	// Removing an already removed registry is a no-op.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryId` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryId(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7532,8 +8029,14 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 	// change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-	// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-	// a license that includes hosted registries.
+	// A removed registry is a 404. `strict_mode` is for hosted registries only.
+	// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+	// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+	// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+	// hostname. The previous primary keeps serving; release it with
+	// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+	// only field of its request. A 409 means another registry holds the name; adding one past the
+	// registry's custom hostname limit is a 403 `quota_exceeded`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7544,8 +8047,14 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 	// change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-	// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-	// a license that includes hosted registries.
+	// A removed registry is a 404. `strict_mode` is for hosted registries only.
+	// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+	// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+	// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+	// hostname. The previous primary keeps serving; release it with
+	// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+	// only field of its request. A 409 means another registry holds the name; adding one past the
+	// registry's custom hostname limit is a 403 `quota_exceeded`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7586,8 +8095,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesWithBody Upload an .apk package to a hosted apk registry
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Either a multipart form with the file in the
+	// Requires the `admin` role on `tenant_id`. Either a multipart form with the file in the
 	// "apk" part, or the raw .apk as the request body with an optional `filename` query
 	// parameter. `branch` (required, for example `v3.20` or `edge`) and `repositories`
 	// (comma separated, default `main`) are form fields or query parameters; every other
@@ -7620,7 +8128,7 @@ type ClientInterface interface {
 	// tombstone stays, so the same name and version can never be uploaded again, and a
 	// purged package cannot be restored. The package must be removed first (a published
 	// package is a 409). Purging a purged package repeats the delete, so a purge that
-	// failed part-way can be retried. Allowed whatever the license state, and on a removed
+	// failed part-way can be retried. Allowed on a removed
 	// registry.
 	//
 	// Takes any type of body and a specified content type.
@@ -7636,7 +8144,7 @@ type ClientInterface interface {
 	// tombstone stays, so the same name and version can never be uploaded again, and a
 	// purged package cannot be restored. The package must be removed first (a published
 	// package is a 409). Purging a purged package repeats the delete, so a purge that
-	// failed part-way can be retried. Allowed whatever the license state, and on a removed
+	// failed part-way can be retried. Allowed on a removed
 	// registry.
 	//
 	// Takes a body of the `application/json` content type.
@@ -7652,8 +8160,7 @@ type ClientInterface interface {
 	// has an index without them, and their `.apk` files answer 404 at once. A removed
 	// package never reaches a mirror, and the same name and version is tombstoned for good,
 	// so it cannot be uploaded again. The files are kept until purged, so the package can
-	// be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A client that fetched the index before the removal gets a 404 for the file
+	// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 	// until it runs `apk update`. A registry with tenant signing keeps serving its last
 	// signed `APKINDEX`, which still lists the package, until the tenant signs the new
 	// snapshot.
@@ -7671,8 +8178,7 @@ type ClientInterface interface {
 	// has an index without them, and their `.apk` files answer 404 at once. A removed
 	// package never reaches a mirror, and the same name and version is tombstoned for good,
 	// so it cannot be uploaded again. The files are kept until purged, so the package can
-	// be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A client that fetched the index before the removal gets a 404 for the file
+	// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 	// until it runs `apk update`. A registry with tenant signing keeps serving its last
 	// signed `APKINDEX`, which still lists the package, until the tenant signs the new
 	// snapshot.
@@ -7684,12 +8190,14 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAddWithBody List a published apk package in more repositories
 	//
-	// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-	// registries. Lists the already published package (name, version and `arch`, which
+	// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 	// is `noarch` or the architecture it is built for) in each named repository of
 	// `branch`: a promotion. A noarch package goes into the repository of every accepted
 	// architecture unless `architectures` narrows it. A package already listed in one of
-	// them is a 409. kurra regenerates the index of each repository.
+	// them is a 409. The package passes the checks of an upload first: a name no
+	// reservation covers in strict mode is a 403, governance can refuse it, and its
+	// signature must still verify against the registry's current keys (a 422). kurra
+	// regenerates the index of each repository.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7698,12 +8206,14 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAdd List a published apk package in more repositories
 	//
-	// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-	// registries. Lists the already published package (name, version and `arch`, which
+	// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 	// is `noarch` or the architecture it is built for) in each named repository of
 	// `branch`: a promotion. A noarch package goes into the repository of every accepted
 	// architecture unless `architectures` narrows it. A package already listed in one of
-	// them is a 409. kurra regenerates the index of each repository.
+	// them is a 409. The package passes the checks of an upload first: a name no
+	// reservation covers in strict mode is a 403, governance can refuse it, and its
+	// signature must still verify against the registry's current keys (a 422). kurra
+	// regenerates the index of each repository.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7716,7 +8226,7 @@ type ClientInterface interface {
 	// and `arch`) in each named repository of `branch`, so the next index lacks it and its
 	// file answers 404 there. The package and its file stay, and it stays listed in the
 	// other repositories; use the remove call to take it out of the registry. A package
-	// not listed in one of the repositories is a 404. Allowed whatever the license state.
+	// not listed in one of the repositories is a 404.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7729,7 +8239,7 @@ type ClientInterface interface {
 	// and `arch`) in each named repository of `branch`, so the next index lacks it and its
 	// file answers 404 there. The package and its file stay, and it stays listed in the
 	// other repositories; use the remove call to take it out of the registry. A package
-	// not listed in one of the repositories is a 404. Allowed whatever the license state.
+	// not listed in one of the repositories is a 404.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7742,7 +8252,7 @@ type ClientInterface interface {
 	// packages back within the registry's `retention_days` of their removal: the `.apk`
 	// files are served again, the repositories that listed them list them again in a new
 	// snapshot, and the removal tombstone is cleared. A package past its retention, or
-	// purged, is a 409. Allowed whatever the license state. With tenant signing the
+	// purged, is a 409. With tenant signing the
 	// repositories list it again only once the tenant signs the new snapshot.
 	//
 	// Takes any type of body and a specified content type.
@@ -7756,7 +8266,7 @@ type ClientInterface interface {
 	// packages back within the registry's `retention_days` of their removal: the `.apk`
 	// files are served again, the repositories that listed them list them again in a new
 	// snapshot, and the removal tombstone is cleared. A package past its retention, or
-	// purged, is a 409. Allowed whatever the license state. With tenant signing the
+	// purged, is a 409. With tenant signing the
 	// repositories list it again only once the tenant signs the new snapshot.
 	//
 	// Takes a body of the `application/json` content type.
@@ -7795,8 +8305,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPendingIndexSignature Upload the signature of a repository's pending index
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. The body is the raw signature of the pending index
+	// Requires the `admin` role on `tenant_id`. The body is the raw signature of the pending index
 	// content segment (the bytes the pending-index call returns); `key_name` is the name
 	// clients know the key by, such as `corp@example.rsa.pub`, and `hash` is `sha256`
 	// (default) or `sha1`. kurra verifies the signature against the RSA public keys
@@ -7812,8 +8321,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesWithBody Upload a .deb package to a hosted apt registry
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Multipart form: "deb" (the .deb file itself:
+	// Requires the `admin` role on `tenant_id`. Multipart form: "deb" (the .deb file itself:
 	// every field is read from its own control file), "suite" (required, for example
 	// `stable` or `bookworm`) and "component" (default `main`). A file that is not a
 	// binary .deb is a 422: source packages, `.udeb` and `.ddeb` files are not hosted.
@@ -7848,7 +8356,7 @@ type ClientInterface interface {
 	// tombstone stays, so the same name, version and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first
 	// (a published package is a 409). Purging a purged package repeats the delete, so a
-	// purge that failed part-way can be retried. Allowed whatever the license state, and
+	// purge that failed part-way can be retried. Allowed
 	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
@@ -7864,7 +8372,7 @@ type ClientInterface interface {
 	// tombstone stays, so the same name, version and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first
 	// (a published package is a 409). Purging a purged package repeats the delete, so a
-	// purge that failed part-way can be retried. Allowed whatever the license state, and
+	// purge that failed part-way can be retried. Allowed
 	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
@@ -7882,7 +8390,7 @@ type ClientInterface interface {
 	// good, so it cannot be uploaded again. The file is kept until it is purged, so the
 	// package can be restored within the registry's `retention_days`. A package that a
 	// newer version superseded is not removed by that, and removing the newest version
-	// does not list the older ones again. Allowed whatever the license state. A client
+	// does not list the older ones again. A client
 	// that fetched the index before the removal gets a 404 for the file until it runs
 	// `apt update`. A registry with tenant signing keeps serving its last signed
 	// `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -7902,7 +8410,7 @@ type ClientInterface interface {
 	// good, so it cannot be uploaded again. The file is kept until it is purged, so the
 	// package can be restored within the registry's `retention_days`. A package that a
 	// newer version superseded is not removed by that, and removing the newest version
-	// does not list the older ones again. Allowed whatever the license state. A client
+	// does not list the older ones again. A client
 	// that fetched the index before the removal gets a 404 for the file until it runs
 	// `apt update`. A registry with tenant signing keeps serving its last signed
 	// `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -7920,8 +8428,7 @@ type ClientInterface interface {
 	// `Date` is later than the one before, and its removal tombstone is cleared. If a
 	// suite lists a newer version of the package by then, the restored version is
 	// served but not listed there, and an older listed version is superseded by it. A
-	// package past its retention, or purged, is a 409. Allowed whatever the license
-	// state. With tenant signing the suite lists it again only once the tenant signs
+	// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 	// the new snapshot.
 	//
 	// Takes any type of body and a specified content type.
@@ -7937,8 +8444,7 @@ type ClientInterface interface {
 	// `Date` is later than the one before, and its removal tombstone is cleared. If a
 	// suite lists a newer version of the package by then, the restored version is
 	// served but not listed there, and an older listed version is superseded by it. A
-	// package past its retention, or purged, is a 409. Allowed whatever the license
-	// state. With tenant signing the suite lists it again only once the tenant signs
+	// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 	// the new snapshot.
 	//
 	// Takes a body of the `application/json` content type.
@@ -7972,8 +8478,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSignatureWithBody Upload the signatures of a suite's pending Release file
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Multipart form: "release_gpg" (the armored
+	// Requires the `admin` role on `tenant_id`. Multipart form: "release_gpg" (the armored
 	// detached signature of the pending Release file, which apt reads as
 	// Release.gpg) and/or "in_release" (the cleartext signed InRelease, which must
 	// contain exactly the pending Release file). kurra verifies every document it is
@@ -8006,7 +8511,7 @@ type ClientInterface interface {
 	// Requires the `cargo:delete` permission on `tenant_id`. Soft-removes every published
 	// version of the crate as removing each one would. The crate keeps its name in the
 	// registry, so new versions can be published at once; the removed versions can never be
-	// published again. Not gated on the hosted-registry license.
+	// published again.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesName` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesName(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8015,7 +8520,7 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 	// version of the crate as purging each one would. Every version must be removed first: a
-	// crate with a published version is a 409. Allowed whatever the license state.
+	// crate with a published version is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNamePurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNamePurge(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8030,7 +8535,6 @@ type ClientInterface interface {
 	// `retention_days`. Cargo's own protocol has no removal (`cargo yank` only flags a
 	// version and keeps it downloadable), so this is the only way to remove one. Builds
 	// that already have the crate in their cargo cache keep working.
-	// Not gated on the hosted-registry license.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersion` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersion(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8042,8 +8546,7 @@ type ClientInterface interface {
 	// version still references the same content. A permanent purged tombstone stays, so the
 	// version can never be published again, and its index line stays marked yanked. The
 	// version must be removed first (a published version is a 409). Purging a purged version
-	// repeats the delete, so a purge that failed part-way can be retried. Allowed whatever
-	// the license state.
+	// repeats the delete, so a purge that failed part-way can be retried.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/{version}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionPurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionPurge(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8053,16 +8556,15 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version back
 	// within the registry's `retention_days` of its removal: it downloads again, its removal
 	// tombstone is cleared and its index line shows the author's own yank flag again. A
-	// version past its retention, or purged, is a 409. Allowed whatever the license state.
+	// version past its retention, or purged, is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/{version}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionRestore` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionRestore(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesWithBody Upload a Composer package to a hosted registry
 	//
-	// Requires the `composer:publish` permission on `tenant_id`, and a license
-	// that includes hosted registries for the organization. Every attempt, refused
-	// ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
+	// Requires the `composer:publish` permission on `tenant_id`. Every attempt,
+	// refused ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
 	// "v1.2.3-beta1" or "dev-main"), "zip" (the package source, a zip with
 	// composer.json at its root or exactly one directory deep, the layout a GitHub
 	// archive download or `composer archive` produces). The composer.json must name
@@ -8095,7 +8597,7 @@ type ClientInterface interface {
 	// the package and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8111,7 +8613,7 @@ type ClientInterface interface {
 	// the package and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8131,7 +8633,7 @@ type ClientInterface interface {
 	// zip is kept until it is purged, so the version can be restored within the
 	// registry's `retention_days`. Removing every version leaves the package with the
 	// registry: its p2 document is an empty list, not a 404, so Composer does not look
-	// for the name in another repository. Allowed whatever the license state. A client
+	// for the name in another repository. A client
 	// that already has the zip in its own Composer cache keeps installing it.
 	//
 	// Takes any type of body and a specified content type.
@@ -8152,7 +8654,7 @@ type ClientInterface interface {
 	// zip is kept until it is purged, so the version can be restored within the
 	// registry's `retention_days`. Removing every version leaves the package with the
 	// registry: its p2 document is an empty list, not a 404, so Composer does not look
-	// for the name in another repository. Allowed whatever the license state. A client
+	// for the name in another repository. A client
 	// that already has the zip in its own Composer cache keeps installing it.
 	//
 	// Takes a body of the `application/json` content type.
@@ -8167,8 +8669,7 @@ type ClientInterface interface {
 	// again and a release's removal tombstone is cleared. Restoring a dev version brings
 	// back its newest removed upload, and the uploads removed with it are superseded
 	// again, with a new retention window. A version past its retention, or purged, is a
-	// 409, and so is a dev version that was uploaded again after its removal. Allowed
-	// whatever the license state.
+	// 409, and so is a dev version that was uploaded again after its removal.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8182,8 +8683,7 @@ type ClientInterface interface {
 	// again and a release's removal tombstone is cleared. Restoring a dev version brings
 	// back its newest removed upload, and the uploads removed with it are superseded
 	// again, with a new retention window. A version past its retention, or purged, is a
-	// 409, and so is a dev version that was uploaded again after its removal. Allowed
-	// whatever the license state.
+	// 409, and so is a dev version that was uploaded again after its removal.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8194,7 +8694,7 @@ type ClientInterface interface {
 	//
 	// Requires the `composer:publish` permission on `tenant_id`. Clears
 	// Composer's abandoned flag and its replacement; clearing a flag that is not set
-	// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+	// changes nothing. Every attempt is audited.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/composer-packages/{vendor}/{name}/abandoned (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesVendorNameAbandoned` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesVendorNameAbandoned(ctx context.Context, tenantId string, registryId string, vendor string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8207,7 +8707,7 @@ type ClientInterface interface {
 	// installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 	// It is not a removal: the versions stay listed and downloadable, nothing is
 	// tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-	// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+	// changes nothing. Every attempt is audited.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8222,7 +8722,7 @@ type ClientInterface interface {
 	// installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 	// It is not a removal: the versions stay listed and downloadable, nothing is
 	// tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-	// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+	// changes nothing. Every attempt is audited.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8238,7 +8738,7 @@ type ClientInterface interface {
 	// the registry's garbage collection once their grace period has passed. A permanent
 	// purged tombstone stays, so the digest can never be pushed again, and a purged image
 	// cannot be restored. The image must be removed first (a live one is a 409). Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8254,7 +8754,7 @@ type ClientInterface interface {
 	// the registry's garbage collection once their grace period has passed. A permanent
 	// purged tombstone stays, so the digest can never be pushed again, and a purged image
 	// cannot be restored. The image must be removed first (a live one is a 409). Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8270,7 +8770,7 @@ type ClientInterface interface {
 	// can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 	// be pushed to the repository again until it is restored; a tag can be pushed to a
 	// different image. The content is kept until it is purged, so the image can be restored
-	// within the registry's `retention_days`. Allowed whatever the license state. Clients
+	// within the registry's `retention_days`. Clients
 	// that already pulled the image keep their copy.
 	//
 	// Takes any type of body and a specified content type.
@@ -8287,7 +8787,7 @@ type ClientInterface interface {
 	// can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 	// be pushed to the repository again until it is restored; a tag can be pushed to a
 	// different image. The content is kept until it is purged, so the image can be restored
-	// within the registry's `retention_days`. Allowed whatever the license state. Clients
+	// within the registry's `retention_days`. Clients
 	// that already pulled the image keep their copy.
 	//
 	// Takes a body of the `application/json` content type.
@@ -8301,7 +8801,7 @@ type ClientInterface interface {
 	// back within the registry's `retention_days` of its removal: it is served again with
 	// the tags its removal took, and its digest tombstone is cleared so the image can be
 	// pushed again. An image past its retention, a purged one, or one whose layers were
-	// deleted since is a 409. Allowed whatever the license state.
+	// deleted since is a 409.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8314,7 +8814,7 @@ type ClientInterface interface {
 	// back within the registry's `retention_days` of its removal: it is served again with
 	// the tags its removal took, and its digest tombstone is cleared so the image can be
 	// pushed again. An image past its retention, a purged one, or one whose layers were
-	// deleted since is a 409. Allowed whatever the license state.
+	// deleted since is a 409.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8323,9 +8823,8 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesWithBody Upload a Go module to a hosted registry
 	//
-	// Requires the `go:publish` permission on `tenant_id`, and a license that
-	// includes hosted registries for the organization. Every attempt, refused ones
-	// included, is audited. Multipart form: "module" (the module path,
+	// Requires the `go:publish` permission on `tenant_id`. Every attempt, refused
+	// ones included, is audited. Multipart form: "module" (the module path,
 	// unescaped, e.g. "example.com/acme/foo"), "version" (canonical, e.g. "v1.0.0" or
 	// "v2.0.0+incompatible"), "zip" (the module source zip, following the standard Go
 	// module zip layout: files rooted under "<module>@<version>/"), and optionally
@@ -8359,7 +8858,7 @@ type ClientInterface interface {
 	// path and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can
-	// be retried. Allowed whatever the license state, and on a removed registry.
+	// be retried. Allowed on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8375,7 +8874,7 @@ type ClientInterface interface {
 	// path and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can
-	// be retried. Allowed whatever the license state, and on a removed registry.
+	// be retried. Allowed on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8393,8 +8892,7 @@ type ClientInterface interface {
 	// clients), so this is the only way to take a version away. The zip is kept until it is
 	// purged, so the version can be restored within the registry's `retention_days`.
 	// Removing a module leaves its path with the registry, so new versions can be uploaded
-	// at once. Entries in the public checksum database are not affected. Allowed
-	// whatever the license state.
+	// at once. Entries in the public checksum database are not affected.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8412,8 +8910,7 @@ type ClientInterface interface {
 	// clients), so this is the only way to take a version away. The zip is kept until it is
 	// purged, so the version can be restored within the registry's `retention_days`.
 	// Removing a module leaves its path with the registry, so new versions can be uploaded
-	// at once. Entries in the public checksum database are not affected. Allowed
-	// whatever the license state.
+	// at once. Entries in the public checksum database are not affected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8425,7 +8922,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8437,7 +8934,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8455,8 +8952,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsWithBody Upload a chart to a hosted Helm registry
 	//
-	// Requires the `helm:publish` permission on `tenant_id` and a license that includes hosted
-	// registries. A multipart form with the chart archive in `chart` and an optional
+	// Requires the `helm:publish` permission on `tenant_id`. A multipart form with the chart archive in `chart` and an optional
 	// provenance file in `prov`. The chart name must be a valid OCI repository name
 	// (lowercase, else 422); a chart name lives in one repository of the registry, fixed by
 	// its first push, and a new name goes in the repository of its own name. In strict mode a
@@ -8480,7 +8976,7 @@ type ClientInterface interface {
 	// chart layer is deleted by the registry's garbage collection once nothing refers to it
 	// and its grace period has passed. A permanent purged tombstone stays, so the version can
 	// never be published again, and a purged version cannot be restored. The version must be
-	// removed first (a live one is a 409). Allowed whatever the license state, and on a
+	// removed first (a live one is a 409). Allowed on a
 	// removed registry.
 	//
 	// Takes any type of body and a specified content type.
@@ -8495,7 +8991,7 @@ type ClientInterface interface {
 	// chart layer is deleted by the registry's garbage collection once nothing refers to it
 	// and its grace period has passed. A permanent purged tombstone stays, so the version can
 	// never be published again, and a purged version cannot be restored. The version must be
-	// removed first (a live one is a 409). Allowed whatever the license state, and on a
+	// removed first (a live one is a 409). Allowed on a
 	// removed registry.
 	//
 	// Takes a body of the `application/json` content type.
@@ -8510,8 +9006,7 @@ type ClientInterface interface {
 	// `helm pull oci://`, with every manifest the version was pushed as. The version is
 	// tombstoned for good, so it cannot be published again (not under another repository
 	// either) until it is restored. The content is kept until it is purged, so the version
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. Clients that already pulled the chart keep their copy, and Helm caches
+	// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 	// downloaded charts, so a removal does not reach a client's cache.
 	//
 	// Takes any type of body and a specified content type.
@@ -8526,8 +9021,7 @@ type ClientInterface interface {
 	// `helm pull oci://`, with every manifest the version was pushed as. The version is
 	// tombstoned for good, so it cannot be published again (not under another repository
 	// either) until it is restored. The content is kept until it is purged, so the version
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. Clients that already pulled the chart keep their copy, and Helm caches
+	// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 	// downloaded charts, so a removal does not reach a client's cache.
 	//
 	// Takes a body of the `application/json` content type.
@@ -8541,7 +9035,7 @@ type ClientInterface interface {
 	// version back within the registry's `retention_days` of its removal: it is served again
 	// by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 	// the same chart can be pushed again. A version past its retention, a purged one, or one
-	// whose content was deleted since is a 409. Allowed whatever the license state.
+	// whose content was deleted since is a 409.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8554,7 +9048,7 @@ type ClientInterface interface {
 	// version back within the registry's `retention_days` of its removal: it is served again
 	// by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 	// the same chart can be pushed again. A version past its retention, a purged one, or one
-	// whose content was deleted since is a 409. Allowed whatever the license state.
+	// whose content was deleted since is a 409.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8573,8 +9067,7 @@ type ClientInterface interface {
 	// other file uses. `mvn deploy`'s own protocol has no delete operation, so this is
 	// the only way to remove a deployed version. Clients that already downloaded the
 	// version keep their copy, and a client that cached the 404 keeps it until its
-	// update interval passes or it runs with `-U`. Not gated on the hosted-registry
-	// license, so a lapsed organization can still remove its versions. Every
+	// update interval passes or it runs with `-U`. Every
 	// attempt is audited, a refused one included.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/maven-packages/{group_id}/{artifact_id}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGroupIdArtifactIdVersion` operationId).
@@ -8583,8 +9076,7 @@ type ClientInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGroupIdArtifactIdVersion Promote, restore or purge a version of a hosted Maven registry
 	//
 	// The last path segment is the version followed by the action, for example
-	// `1.0.0:promote`. None of the actions is gated on the hosted-registry license,
-	// and every attempt is audited, a refused one included.
+	// `1.0.0:promote`. Every attempt is audited, a refused one included.
 	//
 	// `:promote` requires the `registries:admin` permission on `tenant_id`. Makes a
 	// staged version available to readers, whatever principal deployed it, for
@@ -8710,7 +9202,7 @@ type ClientInterface interface {
 	// and version can never be pushed again, and a purged version cannot be restored. The
 	// content must be removed first (a published version is a 409). Purging purged
 	// content repeats the delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8726,7 +9218,7 @@ type ClientInterface interface {
 	// and version can never be pushed again, and a purged version cannot be restored. The
 	// content must be removed first (a published version is a 409). Purging purged
 	// content repeats the delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8743,8 +9235,8 @@ type ClientInterface interface {
 	// removal: the id and version are tombstoned for good under their canonical form, so
 	// the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 	// is purged, so the version can be restored within the registry's `retention_days`.
-	// Removing every version keeps the package with the registry. Allowed whatever the
-	// license state. A client that already holds the package in its global packages
+	// Removing every version keeps the package with the registry. A client that
+	// already holds the package in its global packages
 	// folder keeps using it, and one that cached the version list may see the version for
 	// up to the client's own HTTP cache lifetime.
 	//
@@ -8763,8 +9255,8 @@ type ClientInterface interface {
 	// removal: the id and version are tombstoned for good under their canonical form, so
 	// the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 	// is purged, so the version can be restored within the registry's `retention_days`.
-	// Removing every version keeps the package with the registry. Allowed whatever the
-	// license state. A client that already holds the package in its global packages
+	// Removing every version keeps the package with the registry. A client that
+	// already holds the package in its global packages
 	// folder keeps using it, and one that cached the version list may see the version for
 	// up to the client's own HTTP cache lifetime.
 	//
@@ -8778,7 +9270,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8790,7 +9282,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8801,7 +9293,7 @@ type ClientInterface interface {
 	//
 	// Requires the `nuget:publish` permission on `tenant_id`. Clears the version's
 	// deprecation; clearing one that is not set changes nothing. Every attempt is
-	// audited. Not gated on the hosted-registry license.
+	// audited.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/nuget-packages/{id}/versions/{version}/deprecation (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVersionsVersionDeprecation` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVersionsVersionDeprecation(ctx context.Context, tenantId string, registryId string, id string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8814,8 +9306,7 @@ type ClientInterface interface {
 	// show it. The id and version are matched as NuGet matches them. It is not a
 	// removal: the version stays listed and downloadable, nothing is tombstoned and
 	// the flag is reversible (DELETE). Setting the deprecation the version already
-	// has changes nothing. Every attempt is audited. Not gated on the
-	// hosted-registry license.
+	// has changes nothing. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 	//
 	// Takes any type of body and a specified content type.
@@ -8831,8 +9322,7 @@ type ClientInterface interface {
 	// show it. The id and version are matched as NuGet matches them. It is not a
 	// removal: the version stays listed and downloadable, nothing is tombstoned and
 	// the flag is reversible (DELETE). Setting the deprecation the version already
-	// has changes nothing. Every attempt is audited. Not gated on the
-	// hosted-registry license.
+	// has changes nothing. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 	//
 	// Takes a body of the `application/json` content type.
@@ -8845,9 +9335,8 @@ type ClientInterface interface {
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Irreversible: deletes
 	// every object under the registry's storage prefix and marks it purged. The registry
 	// must be removed first (an active one is a 409). Purging an already purged registry
-	// repeats the content delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state. Fails with 501 when the tenant's storage backend cannot
-	// delete by prefix.
+	// repeats the content delete, so a purge that failed part-way can be retried. Fails
+	// with 501 when the tenant's storage backend cannot delete by prefix.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPurge(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8858,7 +9347,6 @@ type ClientInterface interface {
 	// release of the project as removing each one would: the files leave the index at once,
 	// the file routes answer 404 and each version is tombstoned. The index still answers
 	// 200 with no files, so the name stays with the registry. Content is kept until purged.
-	// Not gated on the hosted-registry license.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesName` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesName(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8869,7 +9357,7 @@ type ClientInterface interface {
 	// it leaves the index at once and its file, `.metadata` and provenance routes answer 404.
 	// The release and its other files stay. The filename is recorded for good: PyPI never
 	// reuses a filename, so uploading it again is refused, even with identical content.
-	// Content is kept until purged. Not gated on the hosted-registry license.
+	// Content is kept until purged.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/files/{filename} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilename` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilename(ctx context.Context, tenantId string, registryId string, name string, filename string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8880,7 +9368,7 @@ type ClientInterface interface {
 	// the removed file purged and deletes its content, except objects another file still
 	// references. The filename stays recorded and can never be uploaded again. The file
 	// must be removed first (a ready file is a 409). Purging a purged file repeats the
-	// delete. Allowed whatever the license state.
+	// delete.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/files/{filename}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenamePurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenamePurge(ctx context.Context, tenantId string, registryId string, name string, filename string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8891,7 +9379,7 @@ type ClientInterface interface {
 	// removed on its own back within the registry's `retention_days` of its removal. A file
 	// removed with its release is restored by restoring the release (409 here). A file past
 	// its retention, or purged, is a 409, as is one whose release has another source
-	// distribution now. Allowed whatever the license state.
+	// distribution now.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/files/{filename}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenameRestore` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenameRestore(ctx context.Context, tenantId string, registryId string, name string, filename string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8900,8 +9388,7 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Purges every
 	// removed release of the project as purging each one would. Every release must be
-	// removed first: a project with an active release is a 409. Allowed whatever the
-	// license state.
+	// removed first: a project with an active release is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNamePurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNamePurge(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8914,7 +9401,6 @@ type ClientInterface interface {
 	// The content is kept in storage. twine upload's own protocol has no delete operation,
 	// so this is the only way to remove an uploaded release. To keep a release downloadable
 	// but steer resolvers away from it, yank it instead.
-	// Not gated on the hosted-registry license, so a lapsed organization can still remove its releases.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersion` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersion(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8927,7 +9413,7 @@ type ClientInterface interface {
 	// identical bytes). A permanent purged tombstone stays, so the version can never be
 	// uploaded again, and the filenames stay recorded. The release must be removed first
 	// (an active release is a 409). Purging a purged release repeats the delete, so a purge
-	// that failed part-way can be retried. Allowed whatever the license state.
+	// that failed part-way can be retried.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionPurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionPurge(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8938,7 +9424,7 @@ type ClientInterface interface {
 	// (any spelling of the version) back within the registry's `retention_days` of its
 	// removal, with the files its removal took: they are listed and served again and the
 	// removal tombstone is cleared. Files removed on their own stay removed. A release past
-	// its retention, or purged, is a 409. Allowed whatever the license state.
+	// its retention, or purged, is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionRestore` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionRestore(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8947,7 +9433,6 @@ type ClientInterface interface {
 	//
 	// Requires the `pypi:delete` permission on `tenant_id`. Clears PEP 592's yank flag
 	// and its reason; unyanking a release that is not yanked changes nothing.
-	// Not gated on the hosted-registry license.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version}/unyank (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionUnyank` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionUnyank(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8960,7 +9445,7 @@ type ClientInterface interface {
 	// and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 	// It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 	// Yanking a yanked release with a new reason changes the reason; with the same
-	// reason it changes nothing. Not gated on the hosted-registry license.
+	// reason it changes nothing.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -8975,7 +9460,7 @@ type ClientInterface interface {
 	// and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 	// It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 	// Yanking a yanked release with a new reason changes the reason; with the same
-	// reason it changes nothing. Not gated on the hosted-registry license.
+	// reason it changes nothing.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8992,14 +9477,18 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithBody Reserve a name on a hosted registry
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Reservations are unique across the organization: a pattern that
-	// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-	// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+	// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+	// organization-wide: every mirror of every tenant of the organization refuses what it
+	// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+	// ignored by the other tenants. A pattern that overlaps another reservation of the same
+	// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+	// example `@acme` and `@acme/foo`, or `com.acme` and
 	// `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 	// conflicting reservation only when it belongs to this tenant. Only hosted registries
-	// have reservations. A pattern that covers a package another hosted registry of the
-	// organization already holds is a 409 as well. A reservation of one exact name is
+	// have reservations. A pattern that covers a package another hosted registry of this
+	// tenant already holds is a 409 as well. For an organization-wide reservation the check
+	// also covers the other tenants of the organization, and that 409 does not say which
+	// tenant, registry or package. A reservation of one exact name is
 	// checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 	// the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 	// (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -9012,14 +9501,18 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdReservations Reserve a name on a hosted registry
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Reservations are unique across the organization: a pattern that
-	// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-	// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+	// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+	// organization-wide: every mirror of every tenant of the organization refuses what it
+	// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+	// ignored by the other tenants. A pattern that overlaps another reservation of the same
+	// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+	// example `@acme` and `@acme/foo`, or `com.acme` and
 	// `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 	// conflicting reservation only when it belongs to this tenant. Only hosted registries
-	// have reservations. A pattern that covers a package another hosted registry of the
-	// organization already holds is a 409 as well. A reservation of one exact name is
+	// have reservations. A pattern that covers a package another hosted registry of this
+	// tenant already holds is a 409 as well. For an organization-wide reservation the check
+	// also covers the other tenants of the organization, and that 409 does not say which
+	// tenant, registry or package. A reservation of one exact name is
 	// checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 	// the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 	// (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -9032,9 +9525,9 @@ type ClientInterface interface {
 
 	// DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReservationId Remove a reservation
 	//
-	// Requires the `registries:admin` permission on `tenant_id`. Works whatever the
-	// license state and the registry's state, so a removed registry's names can be
-	// released. Removing a reservation does not delete anything already published; the
+	// Requires the `registries:admin` permission on `tenant_id`, and `org_settings:write`
+	// for an organization-wide reservation. Works whatever the
+	// registry's state, so a removed registry's names can be released. Removing a reservation does not delete anything already published; the
 	// ever-hosted record keeps blocking mirrors for names that were published.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/reservations/{reservation_id} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReservationId` operationId).
@@ -9044,15 +9537,17 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Only a removed registry
 	// within its retention period can be restored; an active one is a 409, and so is one
-	// whose retention has ended or that was purged. Allowed whatever the license state.
+	// whose retention has ended or that was purged.
+	// Restoring counts against the tenant's mirror limit or, for a hosted registry, its hosted
+	// registry limit (403 quota_exceeded); the state and retention checks come first, so a
+	// registry past its retention is a 409 even when the tenant is full.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRestore` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdRestore(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesWithBody Upload an RPM package to a hosted registry
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Multipart form: "rpm" (the .rpm file itself:
+	// Requires the `admin` role on `tenant_id`. Multipart form: "rpm" (the .rpm file itself:
 	// every field is read from its own header, nothing else is taken from the
 	// request). A file that is not a valid rpm, or whose signature does not verify
 	// against a key registered on the registry, is a 422; an unsigned package is
@@ -9083,7 +9578,7 @@ type ClientInterface interface {
 	// stays, so the same name, version, release and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first (a
 	// published package is a 409). Purging a purged package repeats the delete, so a purge
-	// that failed part-way can be retried. Allowed whatever the license state, and on a
+	// that failed part-way can be retried. Allowed on a
 	// removed registry.
 	//
 	// Takes any type of body and a specified content type.
@@ -9099,7 +9594,7 @@ type ClientInterface interface {
 	// stays, so the same name, version, release and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first (a
 	// published package is a 409). Purging a purged package repeats the delete, so a purge
-	// that failed part-way can be retried. Allowed whatever the license state, and on a
+	// that failed part-way can be retried. Allowed on a
 	// removed registry.
 	//
 	// Takes a body of the `application/json` content type.
@@ -9115,8 +9610,7 @@ type ClientInterface interface {
 	// leaves the package out, a removed package never reaches a mirror, and the same
 	// name, version, release and architecture is tombstoned for good, whatever its epoch,
 	// so it cannot be uploaded again. The file is kept until it is purged, so the package
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A registry with tenant signing keeps serving its last signed repodata, which
+	// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 	// still lists the package, until the tenant signs the new snapshot (see
 	// `rpm/pending-repomd`); installing the package fails in between because its file is
 	// gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -9135,8 +9629,7 @@ type ClientInterface interface {
 	// leaves the package out, a removed package never reaches a mirror, and the same
 	// name, version, release and architecture is tombstoned for good, whatever its epoch,
 	// so it cannot be uploaded again. The file is kept until it is purged, so the package
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A registry with tenant signing keeps serving its last signed repodata, which
+	// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 	// still lists the package, until the tenant signs the new snapshot (see
 	// `rpm/pending-repomd`); installing the package fails in between because its file is
 	// gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -9152,8 +9645,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 	// package back within the registry's `retention_days` of its removal: the `.rpm` is
 	// served again, the next repodata snapshot lists it and its removal tombstone is
-	// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-	// license state. With tenant signing the repodata lists it again only once the
+	// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 	// tenant signs the new snapshot.
 	//
 	// Takes any type of body and a specified content type.
@@ -9166,8 +9658,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 	// package back within the registry's `retention_days` of its removal: the `.rpm` is
 	// served again, the next repodata snapshot lists it and its removal tombstone is
-	// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-	// license state. With tenant signing the repodata lists it again only once the
+	// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 	// tenant signs the new snapshot.
 	//
 	// Takes a body of the `application/json` content type.
@@ -9188,8 +9679,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignature Upload the signature of a hosted RPM registry's pending repomd.xml
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. The body is the detached OpenPGP signature
+	// Requires the `admin` role on `tenant_id`. The body is the detached OpenPGP signature
 	// (armored or binary) of the pending repomd.xml. kurra verifies it against the
 	// public keys registered on the registry, never signs, and on success serves the
 	// repomd.xml with this signature, byte for byte, as repodata/repomd.xml.asc.
@@ -9206,7 +9696,7 @@ type ClientInterface interface {
 	// Requires the `rubygems:delete` permission on `tenant_id`. Soft-removes every
 	// published version of the gem, on every platform, as removing each one would. The gem
 	// keeps its name in the registry, so new versions can be pushed at once; the removed
-	// versions can never be pushed again. Not gated on the hosted-registry license.
+	// versions can never be pushed again.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsName` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsName(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9215,8 +9705,7 @@ type ClientInterface interface {
 	//
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 	// version of the gem, on every platform, as purging each one would. Every version must
-	// be removed first: a gem with a published version is a 409. Allowed whatever the
-	// license state.
+	// be removed first: a gem with a published version is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNamePurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNamePurge(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9230,7 +9719,7 @@ type ClientInterface interface {
 	// pushed again. The content is kept until it is purged, so the version can be restored
 	// within the registry's `retention_days`, which `gem yank` cannot do. A
 	// platform-specific gem is removed with the `platform` query parameter and leaves the
-	// other platforms of the version alone. Not gated on the hosted-registry license.
+	// other platforms of the version alone.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersion` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersion(ctx context.Context, tenantId string, registryId string, name string, version string, params *DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9242,8 +9731,7 @@ type ClientInterface interface {
 	// version still references the same content. A permanent purged tombstone stays, so the
 	// version can never be pushed again, and the version stays marked "-" in `versions`.
 	// The version must be removed first (a published version is a 409). Purging a purged
-	// version repeats the delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state.
+	// version repeats the delete, so a purge that failed part-way can be retried.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/{version}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionPurge` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionPurge(ctx context.Context, tenantId string, registryId string, name string, version string, params *PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionPurgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9254,7 +9742,7 @@ type ClientInterface interface {
 	// back within the registry's `retention_days` of its removal, whether `gem yank` or an
 	// administrator removed it: it downloads again, appears in the info document and
 	// loses its "-" in `versions`, and its removal tombstone is cleared. A version past its
-	// retention, or purged, is a 409. Allowed whatever the license state.
+	// retention, or purged, is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/{version}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionRestore` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionRestore(ctx context.Context, tenantId string, registryId string, name string, version string, params *PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionRestoreParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9262,7 +9750,7 @@ type ClientInterface interface {
 	// GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys List a registry's signing keys
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Revoked keys are included
-	// with `revoked_at` set. Works whatever the license state.
+	// with `revoked_at` set.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/signing-keys (the `GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9270,9 +9758,8 @@ type ClientInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithBody Register signing keys on a registry
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-	// verify what is uploaded to it, and a license that includes hosted registries is required; on
-	// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-	// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+	// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+	// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 	// form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 	// signatures against these keys and never holds private keys: a keyring containing private key
 	// material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -9280,6 +9767,17 @@ type ClientInterface interface {
 	// registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 	// With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 	// bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+	// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+	// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+	// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+	// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+	// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+	// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+	// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+	// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+	// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+	// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+	// `warnings` entry saying so.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9289,9 +9787,8 @@ type ClientInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys Register signing keys on a registry
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-	// verify what is uploaded to it, and a license that includes hosted registries is required; on
-	// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-	// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+	// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+	// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 	// form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 	// signatures against these keys and never holds private keys: a keyring containing private key
 	// material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -9299,6 +9796,17 @@ type ClientInterface interface {
 	// registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 	// With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 	// bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+	// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+	// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+	// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+	// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+	// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+	// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+	// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+	// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+	// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+	// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+	// `warnings` entry saying so.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9308,16 +9816,15 @@ type ClientInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevoke Revoke a signing key
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. The key stays listed with
-	// `revoked_at` set and is no longer used to verify signatures. Works whatever the license
-	// state and the registry's state. Revoking twice is a 409.
+	// `revoked_at` set and is no longer used to verify signatures. Works whatever the
+	// registry's state. Revoking twice is a 409.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/signing-keys/{key_id}/revoke (the `PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevoke` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevoke(ctx context.Context, tenantId string, registryId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesWithBody Upload a Terraform module to a hosted registry
 	//
-	// Requires the `terraform:publish` permission on `tenant_id`, and a license
-	// that includes hosted registries for the organization. Every attempt, refused
+	// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 	// ones included, is audited. Multipart form: "namespace", "name", "system"
 	// (the module's target provider, such as "aws"), "version" (a semantic version, with
 	// or without a leading "v"; build metadata such as 1.0.0+build is kept for display
@@ -9343,8 +9850,8 @@ type ClientInterface interface {
 	// references the same content. A permanent purged tombstone stays, so the version can
 	// never be uploaded again, and a purged version cannot be restored. The content must
 	// be removed first (a published version is a 409). Purging purged content repeats the
-	// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-	// state, and on a removed registry.
+	// delete, so a purge that failed part-way can be retried. Allowed
+	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9359,8 +9866,8 @@ type ClientInterface interface {
 	// references the same content. A permanent purged tombstone stays, so the version can
 	// never be uploaded again, and a purged version cannot be restored. The content must
 	// be removed first (a published version is a 409). Purging purged content repeats the
-	// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-	// state, and on a removed registry.
+	// delete, so a purge that failed part-way can be retried. Allowed
+	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9377,7 +9884,7 @@ type ClientInterface interface {
 	// version cannot be uploaded again, with or without build metadata. The archive is
 	// kept until it is purged, so the version can be restored within the registry's
 	// `retention_days`. Removing every version keeps the module with the registry.
-	// Allowed whatever the license state. A configuration that already installed the
+	// A configuration that already installed the
 	// module keeps its `.terraform` copy and a lock file pins no module, so the next
 	// `terraform init` fails for a pinned version.
 	//
@@ -9396,7 +9903,7 @@ type ClientInterface interface {
 	// version cannot be uploaded again, with or without build metadata. The archive is
 	// kept until it is purged, so the version can be restored within the registry's
 	// `retention_days`. Removing every version keeps the module with the registry.
-	// Allowed whatever the license state. A configuration that already installed the
+	// A configuration that already installed the
 	// module keeps its `.terraform` copy and a lock file pins no module, so the next
 	// `terraform init` fails for a pinned version.
 	//
@@ -9410,7 +9917,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9422,7 +9929,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9431,8 +9938,7 @@ type ClientInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersWithBody Upload a Terraform provider version to a hosted registry
 	//
-	// Requires the `terraform:publish` permission on `tenant_id`, and a license
-	// that includes hosted registries for the organization. Every attempt, refused
+	// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 	// ones included, is audited. Multipart form: "namespace", "type" (for example
 	// "random" for terraform-provider-random), "version" (a semantic version, with or
 	// without a leading "v"), "protocols" (optional, comma separated plugin protocol
@@ -9463,7 +9969,7 @@ type ClientInterface interface {
 	// stays, so the version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9479,7 +9985,7 @@ type ClientInterface interface {
 	// stays, so the version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9495,8 +10001,7 @@ type ClientInterface interface {
 	// including links already issued; a removed version never reaches a mirror. The
 	// provider and canonical version are tombstoned for good, so the same version cannot
 	// be uploaded again. The content is kept until it is purged, so the version can be
-	// restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A lock file that pins the version fails its next `terraform init` unless the
+	// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 	// provider is already in the plugin cache.
 	//
 	// Takes any type of body and a specified content type.
@@ -9513,8 +10018,7 @@ type ClientInterface interface {
 	// including links already issued; a removed version never reaches a mirror. The
 	// provider and canonical version are tombstoned for good, so the same version cannot
 	// be uploaded again. The content is kept until it is purged, so the version can be
-	// restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A lock file that pins the version fails its next `terraform init` unless the
+	// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 	// provider is already in the plugin cache.
 	//
 	// Takes a body of the `application/json` content type.
@@ -9527,7 +10031,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again with every platform and its removal tombstone is cleared. A version past its
-	// retention, or purged, is a 409. Allowed whatever the license state.
+	// retention, or purged, is a 409.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9539,7 +10043,7 @@ type ClientInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again with every platform and its removal tombstone is cleared. A version past its
-	// retention, or purged, is a 409. Allowed whatever the license state.
+	// retention, or purged, is a 409.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9559,9 +10063,23 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/tombstones (the `GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones(ctx context.Context, tenantId string, registryId string, params *GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteApiV1TenantsTenantIdRegistryHostnamesHostname Release a registry hostname
+	//
+	// Requires the `registries:admin` permission on `tenant_id`. Stops a custom hostname of
+	// one of the tenant's registries serving, and frees its place against the registry's
+	// hostname limit. Clients still using it will fail to connect, pull, push or log in, so
+	// `confirm` must repeat the hostname or the request is a 422. The registry's primary
+	// hostname and its platform hostname (`<slug>.<registry base domain>`) cannot be released
+	// (409): make another hostname the primary first. A released hostname outside the registry
+	// base domain can be claimed by anyone who passes verification; one under it stays
+	// reserved to the tenant.
+	//
+	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname} (the `DeleteApiV1TenantsTenantIdRegistryHostnamesHostname` operationId).
+	DeleteApiV1TenantsTenantIdRegistryHostnamesHostname(ctx context.Context, tenantId string, hostname string, params *DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiV1TenantsTenantIdRoles List a tenant's roles
 	//
-	// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission.
+	// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission. Available at every license tier; creating custom roles is an enterprise feature.
 	// Each role carries `member_count` and `token_count` (this tenant's users and tokens holding it).
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/roles (the `GetApiV1TenantsTenantIdRoles` operationId).
@@ -9871,8 +10389,7 @@ type ClientInterface interface {
 
 	// DeleteApiV1TenantsTenantIdShadowOverrides Remove a guardrail override
 	//
-	// Requires the `registries:admin` permission on `tenant_id`. Allowed whatever the license
-	// state. The name is probed again at its next publish or reservation; names already
+	// Requires the `registries:admin` permission on `tenant_id`. The name is probed again at its next publish or reservation; names already
 	// published stay published.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/shadow-overrides (the `DeleteApiV1TenantsTenantIdShadowOverrides` operationId).
@@ -9887,8 +10404,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdShadowOverridesWithBody Override the public-name guardrail for a name
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+	// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 	// with a 409 when one of the tenant's mirrors already serves a public package of that
 	// name, because every mirror of the tenant would refuse it from then on. Recording an
 	// override for the exact name accepts that: later publishes and reservations of the name
@@ -9902,8 +10418,7 @@ type ClientInterface interface {
 
 	// PutApiV1TenantsTenantIdShadowOverrides Override the public-name guardrail for a name
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+	// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 	// with a 409 when one of the tenant's mirrors already serves a public package of that
 	// name, because every mirror of the tenant would refuse it from then on. Recording an
 	// override for the exact name accepts that: later publishes and reservations of the name
@@ -9930,7 +10445,9 @@ type ClientInterface interface {
 	// PostApiV1TenantsTenantIdUpstreamCredentialsWithBody Create an upstream credential
 	//
 	// Requires the `credentials:write` permission on `tenant_id`. The secret is
-	// write-only: never echoed back, here or by any other endpoint.
+	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9940,7 +10457,9 @@ type ClientInterface interface {
 	// PostApiV1TenantsTenantIdUpstreamCredentials Create an upstream credential
 	//
 	// Requires the `credentials:write` permission on `tenant_id`. The secret is
-	// write-only: never echoed back, here or by any other endpoint.
+	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9970,7 +10489,10 @@ type ClientInterface interface {
 	// Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 	// change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 	// edit does not). Registries referencing the credential pick up the new secret on their
-	// next upstream fetch.
+	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+	// in any state would be left outside the new list.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9982,7 +10504,10 @@ type ClientInterface interface {
 	// Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 	// change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 	// edit does not). Registries referencing the credential pick up the new secret on their
-	// next upstream fetch.
+	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+	// in any state would be left outside the new list.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10058,7 +10583,7 @@ type ClientInterface interface {
 	// include permissions the caller does not hold (403 `permission_escalation`; holders
 	// of the system admin role may grant any role). A person who is not yet a member of
 	// any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-	// organization's member limit (`max_members`, unlimited when unset) is reached.
+	// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10075,7 +10600,7 @@ type ClientInterface interface {
 	// include permissions the caller does not hold (403 `permission_escalation`; holders
 	// of the system admin role may grant any role). A person who is not yet a member of
 	// any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-	// organization's member limit (`max_members`, unlimited when unset) is reached.
+	// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10093,7 +10618,8 @@ type ClientInterface interface {
 	// role has permissions the caller lacks cannot be removed (403 `permission_escalation`,
 	// system admin exempt). The removal now also revokes, in the same transaction, the
 	// member's browser sessions and API tokens in this tenant (never another tenant's);
-	// the audit event records how many of each.
+	// the audit event records how many of each. Pending invites the user issued in this
+	// tenant are withdrawn as well.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/users/{user_id} (the `DeleteApiV1TenantsTenantIdUsersUserId` operationId).
 	DeleteApiV1TenantsTenantIdUsersUserId(ctx context.Context, tenantId string, userId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10110,6 +10636,8 @@ type ClientInterface interface {
 	// effect immediately: sessions resolve the role from the membership on every request,
 	// and the member's API tokens in this tenant that carry permissions the new role does
 	// not grant are revoked in the same transaction (the count is in the audit event).
+	// A pending invite the member issued is withdrawn when it is moved to a role that no
+	// longer covers the invite's role.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10128,6 +10656,8 @@ type ClientInterface interface {
 	// effect immediately: sessions resolve the role from the membership on every request,
 	// and the member's API tokens in this tenant that carry permissions the new role does
 	// not grant are revoked in the same transaction (the count is in the audit event).
+	// A pending invite the member issued is withdrawn when it is moved to a role that no
+	// longer covers the invite's role.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10258,8 +10788,7 @@ type ClientInterface interface {
 	// '_', a letter first, at most 64 characters, not reserved) and the version a
 	// semantic version. '-' and '_' are the same character and case is folded when
 	// comparing names, so Foo_Bar and foo-bar are one crate. Publishing a version again,
-	// in any spelling that differs only by build metadata, answers 409. The hosted-registry
-	// license is required; a mirror answers 405. With strict mode on (the default) the
+	// in any spelling that differs only by build metadata, answers 409. A mirror answers 405. With strict mode on (the default) the
 	// crate name must be covered by one of the registry's reservations, or the publish is a
 	// 403. The first publish of a name the tenant's hosted registries have not recorded is
 	// checked against the tenant's Cargo mirrors: when one serves the crate the publish is a
@@ -10288,8 +10817,7 @@ type ClientInterface interface {
 
 	// PutCargoSlugApiV1CratesCrateVersionUnyank cargo unyank
 	//
-	// Clears a version's yanked flag. Needs the cargo:delete permission and is not
-	// gated by the license. A version an administrator removed answers 404.
+	// Clears a version's yanked flag. Needs the cargo:delete permission. A version an administrator removed answers 404.
 	// https://doc.rust-lang.org/cargo/reference/registry-web-api.html#unyank
 	//
 	// Corresponds with PUT /cargo/{slug}/api/v1/crates/{crate}/{version}/unyank (the `PutCargoSlugApiV1CratesCrateVersionUnyank` operationId).
@@ -10299,7 +10827,7 @@ type ClientInterface interface {
 	//
 	// Marks a version yanked: it stays downloadable and listed in the index with
 	// yanked set, so existing lockfiles keep building and new resolution skips it.
-	// Reversible with unyank, never removed or purged, and not gated by the license.
+	// Reversible with unyank, never removed or purged.
 	// Needs the cargo:delete permission. Yanking a yanked version answers ok. A version
 	// an administrator removed answers 404.
 	// https://doc.rust-lang.org/cargo/reference/registry-web-api.html#yank
@@ -10401,7 +10929,8 @@ type ClientInterface interface {
 	// of the organisation, or ever published to one by the tenant, is a 403 on a
 	// mirror (not a 404, which would let a GOPROXY list fall through to the next
 	// entry), also when a copy is cached; golang.org/toolchain is never denied. A
-	// mirror proxies the checksum databases sum.golang.org and
+	// mirror proxies the .info of a version query (a branch, a commit id) live and
+	// never stores it. A mirror proxies the checksum databases sum.golang.org and
 	// sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 	// tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 	// Basic (netrc, any user name) credentials.
@@ -10425,7 +10954,8 @@ type ClientInterface interface {
 	// of the organisation, or ever published to one by the tenant, is a 403 on a
 	// mirror (not a 404, which would let a GOPROXY list fall through to the next
 	// entry), also when a copy is cached; golang.org/toolchain is never denied. A
-	// mirror proxies the checksum databases sum.golang.org and
+	// mirror proxies the .info of a version query (a branch, a commit id) live and
+	// never stores it. A mirror proxies the checksum databases sum.golang.org and
 	// sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 	// tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 	// Basic (netrc, any user name) credentials.
@@ -10440,7 +10970,7 @@ type ClientInterface interface {
 
 	// PostHelmSlugApiChartsWithBody Upload a chart to a hosted Helm registry (ChartMuseum API)
 	//
-	// Requires the `helm:publish` permission and a license that includes hosted registries.
+	// Requires the `helm:publish` permission.
 	// A multipart form with the chart archive in `chart` and an optional `.prov` file in
 	// `prov`. The chart name must be a valid OCI repository name (lowercase), else 422; a
 	// chart name lives in one repository of the registry, fixed by its first push. A
@@ -10457,8 +10987,7 @@ type ClientInterface interface {
 	//
 	// Requires the `helm:delete` permission. Removes the chart version as an administrator's
 	// removal does (see the admin API): it answers 404 at once, can be restored within the
-	// registry's retention, and cannot be published again until restored. Allowed whatever
-	// the license state.
+	// registry's retention, and cannot be published again until restored.
 	//
 	// Corresponds with DELETE /helm/{slug}/api/charts/{name}/{version} (the `DeleteHelmSlugApiChartsNameVersion` operationId).
 	DeleteHelmSlugApiChartsNameVersion(ctx context.Context, slug string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10554,8 +11083,7 @@ type ClientInterface interface {
 	// decides whether release or snapshot versions are accepted, and its signature
 	// policy whether a version needs verified signatures before it becomes available.
 	// A request without a valid token gets 401 with a Basic challenge. The token
-	// needs the maven:publish permission (403 otherwise) and the hosted-registry
-	// license is required; a mirror answers 405. Every attempt is audited: each file
+	// needs the maven:publish permission (403 otherwise); a mirror answers 405. Every attempt is audited: each file
 	// stored (and one found already stored), the version becoming available, and each
 	// refusal with the coordinates it named and the reason given. With strict mode on
 	// (the default) the groupId must be covered by one of the registry's reservations,
@@ -10712,8 +11240,8 @@ type ClientInterface interface {
 	// true duplicate answers 409, because `--skip-duplicate` treats every 409 as
 	// success: a version that was removed earlier answers 403, a push of the same
 	// version in flight answers 503 with Retry-After. A symbol package (.snupkg) is
-	// refused with 501 and nothing is stored. Needs the nuget:publish permission
-	// and the hosted-registry license; a mirror answers 405. The token is sent as
+	// refused with 501 and nothing is stored. Needs the nuget:publish permission;
+	// a mirror answers 405. The token is sent as
 	// X-NuGet-ApiKey, as the Basic password after a challenge, or as a Bearer
 	// token. Every attempt is audited. With strict mode on (the default) the id
 	// must be covered by one of the registry's reservations, or the push is a 403.
@@ -10735,8 +11263,8 @@ type ClientInterface interface {
 	// and autocomplete. The id and version are matched as NuGet matches them, so
 	// the client's spelling does not matter. Unlisting a version that is unlisted
 	// answers 204 and changes nothing. It is not a removal: it is reversible with a
-	// relist and nothing is deleted or purged. Needs the nuget:delete permission and
-	// is not gated by the license; a mirror answers 405. Every attempt is audited.
+	// relist and nothing is deleted or purged. Needs the nuget:delete permission; a
+	// mirror answers 405. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/package-publish-resource#delete-a-package
 	//
 	// Corresponds with DELETE /nuget/{slug}/v3/push/{id}/{version} (the `DeleteNugetSlugV3PushIdVersion` operationId).
@@ -10745,8 +11273,7 @@ type ClientInterface interface {
 	// PostNugetSlugV3PushIdVersion nuget relist
 	//
 	// Lists a version again. Succeeds when the version is already listed. Needs the
-	// nuget:delete permission and is not gated by the license; a mirror answers
-	// 405. Every attempt is audited.
+	// nuget:delete permission; a mirror answers 405. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/package-publish-resource#relist-a-package
 	//
 	// Corresponds with POST /nuget/{slug}/v3/push/{id}/{version} (the `PostNugetSlugV3PushIdVersion` operationId).
@@ -10988,10 +11515,13 @@ type ClientInterface interface {
 	//
 	// On a mirror registry, a cache-through fetch of an immutable package file (or its
 	// `.metadata` core metadata) from the host named in the rewritten index url:
-	// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-	// host or a host its own index for the project names is served. The file name must
-	// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-	// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+	// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+	// writes it. A file not yet cached is fetched only when the project's own index lists
+	// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+	// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+	// project in the path and state a version the name can be read from (404 otherwise),
+	// and a name reserved by a hosted registry, or any other project the file name can
+	// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 	// uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 	// a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 	// carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -11005,10 +11535,13 @@ type ClientInterface interface {
 	//
 	// On a mirror registry, a cache-through fetch of an immutable package file (or its
 	// `.metadata` core metadata) from the host named in the rewritten index url:
-	// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-	// host or a host its own index for the project names is served. The file name must
-	// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-	// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+	// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+	// writes it. A file not yet cached is fetched only when the project's own index lists
+	// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+	// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+	// project in the path and state a version the name can be read from (404 otherwise),
+	// and a name reserved by a hosted registry, or any other project the file name can
+	// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 	// uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 	// a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 	// carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -11035,7 +11568,7 @@ type ClientInterface interface {
 	// blake2_256_digest is required and must match. Uploading the same file again
 	// answers 200; a different file with the same name answers 400, a claim held by
 	// another upload of the same file 503 with Retry-After, and a removed filename 400.
-	// The hosted-registry license is required; a mirror answers 405. With strict mode
+	// A mirror answers 405. With strict mode
 	// on (the default) the project name must be covered by one of the registry's
 	// reservations, or the upload is a 403. The first upload of a name no mirror of the
 	// tenant has been told about is checked against the tenant's PyPI mirrors: when one
@@ -11100,6 +11633,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with HEAD /pypi/{slug}/simple/{name}/ (the `HeadPypiSlugSimpleName` operationId).
 	HeadPypiSlugSimpleName(ctx context.Context, slug string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReadyz Readiness check
+	//
+	// 200 while the instance accepts traffic; 503 while it is shutting down or its database does not answer.
+	//
+	// Corresponds with GET /readyz (the `GetReadyz` operationId).
+	GetReadyz(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRpmSlugPath yum/dnf repository protocol
 	//
@@ -11173,8 +11713,8 @@ type ClientInterface interface {
 	// rubygems.org accepts (ASCII letters, digits, '-', '_' and '.', at least one
 	// letter, at most 255 characters) and the version a gem version; names compare
 	// case-insensitively. Pushing a version again, in any spelling that has the same
-	// canonical version for the platform (1.0 and 1.0.0), answers 409. The
-	// hosted-registry license is required; a mirror answers 405. With strict mode on
+	// canonical version for the platform (1.0 and 1.0.0), answers 409. A
+	// mirror answers 405. With strict mode on
 	// (the default) the gem name must be covered by one of the registry's reservations,
 	// or the push is a 403. The first push of a name the tenant's hosted registries have
 	// not recorded is checked against the tenant's RubyGems mirrors: when one serves the
@@ -11190,7 +11730,7 @@ type ClientInterface interface {
 	// Removes a version, as yank does on rubygems.org: it leaves the info document,
 	// is marked with a "-" in versions and its .gem answers 404 at once. There is no
 	// unyank, and the version can never be pushed again. Needs the rubygems:delete
-	// permission and is not gated by the license. Parameters come from the query or a
+	// permission. Parameters come from the query or a
 	// form body; a second yank of the version answers 422.
 	// https://guides.rubygems.org/rubygems-org-api/
 	//
@@ -11204,7 +11744,7 @@ type ClientInterface interface {
 	// Removes a version, as yank does on rubygems.org: it leaves the info document,
 	// is marked with a "-" in versions and its .gem answers 404 at once. There is no
 	// unyank, and the version can never be pushed again. Needs the rubygems:delete
-	// permission and is not gated by the license. Parameters come from the query or a
+	// permission. Parameters come from the query or a
 	// form body; a second yank of the version answers 422.
 	// https://guides.rubygems.org/rubygems-org-api/
 	//
@@ -11417,8 +11957,7 @@ type ClientInterface interface {
 	// Served on a hosted Docker or Helm registry hostname, never on kurra's own primary host.
 	// Removes the repository's link to the blob; other repositories keep theirs. Refused
 	// with 409 `DENIED` while a manifest of the repository still names the blob, so delete
-	// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm) but not the
-	// hosted-registry license.
+	// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm).
 	//
 	// Corresponds with DELETE /v2/{name}/blobs/{digest} (the `DeleteV2NameBlobsDigest` operationId).
 	DeleteV2NameBlobsDigest(ctx context.Context, name string, digest string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11442,8 +11981,7 @@ type ClientInterface interface {
 	// registry a tag removes only the tag; on a Helm registry a tag removes the chart version
 	// (Helm has no other way to remove), with every manifest it was pushed as, and the version
 	// cannot be published again until an administrator restores it. Needs `oci:delete` (Docker)
-	// or `helm:delete` (Helm) but not the hosted-registry license. A mirror answers 405
-	// `UNSUPPORTED`.
+	// or `helm:delete` (Helm). A mirror answers 405 `UNSUPPORTED`.
 	//
 	// Corresponds with DELETE /v2/{name}/manifests/{reference} (the `DeleteV2NameManifestsReference` operationId).
 	DeleteV2NameManifestsReference(ctx context.Context, name string, reference string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11460,9 +11998,8 @@ type ClientInterface interface {
 	// PutV2NameManifestsReferenceWithBody Push a manifest or image index
 	//
 	// Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-	// and the hosted-registry license; every blob and child manifest the manifest names
-	// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+	// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 	// the chart name must be the last component of the repository, the tag must be the
 	// chart version (`+` written as `_`), a published version is immutable (the same chart
 	// again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -11477,9 +12014,8 @@ type ClientInterface interface {
 	// PutV2NameManifestsReference Push a manifest or image index
 	//
 	// Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-	// and the hosted-registry license; every blob and child manifest the manifest names
-	// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+	// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 	// the chart name must be the last component of the repository, the tag must be the
 	// chart version (`+` written as `_`), a published version is immutable (the same chart
 	// again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -11573,7 +12109,8 @@ func (c *Client) GetApiV1DeliveryCapabilities(ctx context.Context, reqEditors ..
 //
 // Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 // registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
-// are created under (empty when the deployment has none), and the scheme clients use to reach those.
+// are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
+// custom hostname outside that domain is verified (`cname` or `off`).
 //
 // Corresponds with GET /api/v1/discovery (the `GetApiV1Discovery` operationId).
 func (c *Client) GetApiV1Discovery(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11612,7 +12149,7 @@ func (c *Client) GetApiV1Me(ctx context.Context, reqEditors ...RequestEditorFn) 
 
 // GetApiV1MeActivity List my own recent activity
 //
-// Available to any authenticated principal, any role: never anyone
+// Browser session only, any role (403 for a bearer token): never anyone
 // else's activity, regardless of whether the caller separately holds the
 // `audit:read` permission. Aggregates across every tenant of the caller's
 // own organization where they have an account. Newest first. Events carry no
@@ -11635,8 +12172,8 @@ func (c *Client) GetApiV1MeActivity(ctx context.Context, params *GetApiV1MeActiv
 //
 // Live (unconsumed, unexpired) invites addressed to the GitHub login linked to
 // the caller's account, across organizations, minus tenants the caller already
-// belongs to. Empty when the account has no GitHub identity. Available to any
-// authenticated principal, any role.
+// belongs to. Empty when the account has no GitHub identity. Browser session
+// only, any role.
 //
 // Corresponds with GET /api/v1/me/invites (the `GetApiV1MeInvites` operationId).
 func (c *Client) GetApiV1MeInvites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11712,7 +12249,7 @@ func (c *Client) PostApiV1MeOrganizationsOnboardingToken(ctx context.Context, re
 
 // DeleteApiV1MeSessions Log out my other sessions
 //
-// Available to any authenticated principal, any role. Never ends the
+// Browser session only, any role (403 for a bearer token). Never ends the
 // session making this very request.
 //
 // Corresponds with DELETE /api/v1/me/sessions (the `DeleteApiV1MeSessions` operationId).
@@ -11730,7 +12267,7 @@ func (c *Client) DeleteApiV1MeSessions(ctx context.Context, reqEditors ...Reques
 
 // GetApiV1MeSessions List my active sessions
 //
-// Available to any authenticated principal, any role.
+// Browser session only, any role (403 for a bearer token).
 //
 // Corresponds with GET /api/v1/me/sessions (the `GetApiV1MeSessions` operationId).
 func (c *Client) GetApiV1MeSessions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11747,7 +12284,7 @@ func (c *Client) GetApiV1MeSessions(ctx context.Context, reqEditors ...RequestEd
 
 // DeleteApiV1MeSessionsSessionId Log out one of my other sessions
 //
-// Available to any authenticated principal, any role. 403s for the
+// Browser session only, any role (403 for a bearer token). 403s for the
 // caller's own current session. Use the ordinary sign-out flow for that.
 //
 // Corresponds with DELETE /api/v1/me/sessions/{session_id} (the `DeleteApiV1MeSessionsSessionId` operationId).
@@ -11765,7 +12302,8 @@ func (c *Client) DeleteApiV1MeSessionsSessionId(ctx context.Context, sessionId s
 
 // GetApiV1MeTokens List my personal API tokens
 //
-// Available to any authenticated principal, any role: never any other
+// A browser session of any role, or a bearer token holding
+// `tokens:self` (403 otherwise): never any other
 // user's tokens, whatever the caller's role. Aggregates across
 // every tenant of the caller's own organization where they have an
 // account, not just their current tenant.
@@ -11800,6 +12338,7 @@ func (c *Client) GetApiV1MeTokens(ctx context.Context, reqEditors ...RequestEdit
 // 90 days, or the effective token_max_lifetime_days when that is shorter;
 // expires_in_days sets it, up to that maximum when one is set (422 above it);
 // never_expires gives a token that does not expire, only while no maximum is set.
+// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 //
 // Takes any type of body and a specified content type.
 //
@@ -11833,6 +12372,7 @@ func (c *Client) PostApiV1MeTokensWithBody(ctx context.Context, contentType stri
 // 90 days, or the effective token_max_lifetime_days when that is shorter;
 // expires_in_days sets it, up to that maximum when one is set (422 above it);
 // never_expires gives a token that does not expire, only while no maximum is set.
+// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11851,7 +12391,9 @@ func (c *Client) PostApiV1MeTokens(ctx context.Context, body PostApiV1MeTokensJS
 
 // DeleteApiV1MeTokensTokenId Revoke one of my personal API tokens
 //
-// Available to any authenticated principal, any role: 404s for a
+// A browser session of any role, or a bearer token holding
+// `tokens:self`; any bearer token may revoke the token it is
+// using (403 otherwise). 404s for a
 // `token_id` that isn't one of the caller's own, in any tenant of their
 // own organization.
 //
@@ -11871,10 +12413,9 @@ func (c *Client) DeleteApiV1MeTokensTokenId(ctx context.Context, tokenId string,
 // GetApiV1Organizations List my organizations
 //
 // Returns every organization the caller belongs to, via any of their tenant
-// memberships. Available to any authenticated caller, no specific permission
-// required. An API token that isn't tied to a specific user account (for
-// example, the initial bootstrap admin token) has no memberships to
-// enumerate, so this returns just its own organization instead of an empty list.
+// memberships. For the signed-in person only: a browser session, no specific
+// permission required, and a bearer token is refused.
+// Organization `settings` are never included: read them with `org_settings:read`.
 //
 // Corresponds with GET /api/v1/organizations (the `GetApiV1Organizations` operationId).
 func (c *Client) GetApiV1Organizations(ctx context.Context, params *GetApiV1OrganizationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11892,6 +12433,7 @@ func (c *Client) GetApiV1Organizations(ctx context.Context, params *GetApiV1Orga
 // GetApiV1OrganizationsOrgId Get an organization
 //
 // Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Corresponds with GET /api/v1/organizations/{org_id} (the `GetApiV1OrganizationsOrgId` operationId).
 func (c *Client) GetApiV1OrganizationsOrgId(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11910,6 +12452,7 @@ func (c *Client) GetApiV1OrganizationsOrgId(ctx context.Context, orgId string, r
 //
 // Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 // The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11930,6 +12473,7 @@ func (c *Client) PutApiV1OrganizationsOrgIdWithBody(ctx context.Context, orgId s
 //
 // Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 // The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12121,8 +12665,9 @@ func (c *Client) GetApiV1OrganizationsOrgIdBillingSubscription(ctx context.Conte
 // GetApiV1OrganizationsOrgIdEntitlements Get an organization's entitlements
 //
 // Requires the `entitlements:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
-// `max_members` is the effective member (seat) limit, 0 meaning unlimited, and `member_count` the seats in use
-// (members plus live invites).
+// `max_tenants`, `max_mirrors`, `max_hosted_registries`, `max_registry_hostnames` and `max_members` are the effective
+// limits: the license's value when it sets one, else the open-source ceiling, 0 meaning unlimited. `member_count` is
+// the seats in use (members plus live invites).
 //
 // Corresponds with GET /api/v1/organizations/{org_id}/entitlements (the `GetApiV1OrganizationsOrgIdEntitlements` operationId).
 func (c *Client) GetApiV1OrganizationsOrgIdEntitlements(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12378,8 +12923,7 @@ func (c *Client) DeleteApiV1OrganizationsOrgIdMembershipsUserId(ctx context.Cont
 //
 // Requires the `network_allowlist:read` permission on `org_id`, held by the owner and auditor organization roles.
 // Entries are oldest first (ties by id). An organization holds at most `meta.limit` entries, so the list is
-// returned whole: `meta.total` is the number of entries. Readable whether or not the plan is licensed, so
-// entries added earlier stay visible; they are only enforced while licensed.
+// returned whole: `meta.total` is the number of entries.
 //
 // Corresponds with GET /api/v1/organizations/{org_id}/network-allowlist (the `GetApiV1OrganizationsOrgIdNetworkAllowlist` operationId).
 func (c *Client) GetApiV1OrganizationsOrgIdNetworkAllowlist(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12396,8 +12940,7 @@ func (c *Client) GetApiV1OrganizationsOrgIdNetworkAllowlist(ctx context.Context,
 
 // PostApiV1OrganizationsOrgIdNetworkAllowlistWithBody Add a private-network allowlist entry
 //
-// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-// organization to be licensed for the private network allowlist (403 otherwise).
+// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 // `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 // (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 // private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -12421,8 +12964,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdNetworkAllowlistWithBody(ctx context
 
 // PostApiV1OrganizationsOrgIdNetworkAllowlist Add a private-network allowlist entry
 //
-// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-// organization to be licensed for the private network allowlist (403 otherwise).
+// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 // `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 // (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 // private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -12446,8 +12988,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdNetworkAllowlist(ctx context.Context
 
 // DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryId Remove a private-network allowlist entry
 //
-// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-// organization to be licensed for the private network allowlist (403 otherwise).
+// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 //
 // Corresponds with DELETE /api/v1/organizations/{org_id}/network-allowlist/{entry_id} (the `DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryId` operationId).
 func (c *Client) DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryId(ctx context.Context, orgId string, entryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12720,7 +13261,7 @@ func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx contex
 
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBody Update an SSO connection
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 // Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes any type of body and a specified content type.
@@ -12740,7 +13281,7 @@ func (c *Client) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBody(
 
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId Update an SSO connection
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 // Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes a body of the `application/json` content type.
@@ -12761,6 +13302,7 @@ func (c *Client) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx cont
 // PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody Preview what a sign-in would receive
 //
 // Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12780,6 +13322,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPre
 // PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview Preview what a sign-in would receive
 //
 // Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12911,6 +13454,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecr
 // GetApiV1OrganizationsOrgIdTenants List an organization's tenants
 //
 // Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+// Each tenant's `settings` is included only for a caller holding `org_settings:read`.
 // Each tenant carries `member_count` (distinct people with an account in it), `registry_count` (registries that are not removed) and `token_count` (tokens that are neither revoked nor expired), computed in one grouped query. `meta.total` is the number of tenants the request lists across all pages. Older servers omit the counts and `meta.total`.
 //
 // Corresponds with GET /api/v1/organizations/{org_id}/tenants (the `GetApiV1OrganizationsOrgIdTenants` operationId).
@@ -12930,6 +13474,7 @@ func (c *Client) GetApiV1OrganizationsOrgIdTenants(ctx context.Context, orgId st
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Creating an organization itself isn't self-serve.
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 // `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
@@ -12952,6 +13497,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenantsWithBody(ctx context.Context,
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Creating an organization itself isn't self-serve.
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 // `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
@@ -12975,6 +13521,8 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenants(ctx context.Context, orgId s
 // Returns every tenant of `org_id` (any organization, not only the caller's
 // current one) where the caller's own email has an account: the set they
 // can switch their session into via POST /api/v1/tenants/{tenant_id}/sessions.
+// For the signed-in person only: a bearer token is refused.
+// Tenant `settings` are never included: read them with `settings:read`.
 //
 // Corresponds with GET /api/v1/organizations/{org_id}/tenants/mine (the `GetApiV1OrganizationsOrgIdTenantsMine` operationId).
 func (c *Client) GetApiV1OrganizationsOrgIdTenantsMine(ctx context.Context, orgId string, params *GetApiV1OrganizationsOrgIdTenantsMineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13012,6 +13560,7 @@ func (c *Client) DeleteApiV1OrganizationsOrgIdTenantsTenantId(ctx context.Contex
 // PutApiV1OrganizationsOrgIdTenantsTenantIdWithBody Rename a tenant within an organization
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13031,6 +13580,7 @@ func (c *Client) PutApiV1OrganizationsOrgIdTenantsTenantIdWithBody(ctx context.C
 // PutApiV1OrganizationsOrgIdTenantsTenantId Rename a tenant within an organization
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13114,6 +13664,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenantsTenantIdPurge(ctx context.Con
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 // Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 //
 // Takes any type of body and a specified content type.
@@ -13136,6 +13687,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreWithBody(ctx c
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 // Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 //
 // Takes a body of the `application/json` content type.
@@ -13164,8 +13716,11 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenantsTenantIdRestore(ctx context.C
 // live role and stops working when the principal is disabled or deleted. The lifetime is
 // the organization's workload-identity token TTL. Refused (403, audited) when the
 // principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+// endpoint is rate limited per client address and per organization.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13193,8 +13748,11 @@ func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBody(ctx
 // live role and stops working when the principal is disabled or deleted. The lifetime is
 // the organization's workload-identity token TTL. Refused (403, audited) when the
 // principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+// endpoint is rate limited per client address and per organization.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13452,6 +14010,7 @@ func (c *Client) GetApiV1Permissions(ctx context.Context, reqEditors ...RequestE
 // GetApiV1TenantsTenantId Get a tenant
 //
 // Requires the `tenants:read` permission on `tenant_id`.
+// `settings` is included only for a caller holding `settings:read`.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id} (the `GetApiV1TenantsTenantId` operationId).
 func (c *Client) GetApiV1TenantsTenantId(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13469,6 +14028,7 @@ func (c *Client) GetApiV1TenantsTenantId(ctx context.Context, tenantId string, r
 // PutApiV1TenantsTenantIdWithBody Rename a tenant
 //
 // Requires the `admin` role.
+// `settings` is included only for a caller holding `settings:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13488,6 +14048,7 @@ func (c *Client) PutApiV1TenantsTenantIdWithBody(ctx context.Context, tenantId s
 // PutApiV1TenantsTenantId Rename a tenant
 //
 // Requires the `admin` role.
+// `settings` is included only for a caller holding `settings:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13580,7 +14141,7 @@ func (c *Client) GetApiV1TenantsTenantIdArtifactsGovernance(ctx context.Context,
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceWithBody Denylist, isolate, or allow an artifact
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13599,7 +14160,7 @@ func (c *Client) PostApiV1TenantsTenantIdArtifactsGovernanceWithBody(ctx context
 
 // PostApiV1TenantsTenantIdArtifactsGovernance Denylist, isolate, or allow an artifact
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13618,7 +14179,7 @@ func (c *Client) PostApiV1TenantsTenantIdArtifactsGovernance(ctx context.Context
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithBody Set or clear many artifact governance overrides atomically
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13637,7 +14198,7 @@ func (c *Client) PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithBody(ctx co
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceBatch Set or clear many artifact governance overrides atomically
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13827,8 +14388,8 @@ func (c *Client) GetApiV1TenantsTenantIdBucket(ctx context.Context, tenantId str
 // anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 // returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 // requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+// `network_allowlist:write` permission, held by the owner organization role.
 //
 // public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 // address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -13861,8 +14422,8 @@ func (c *Client) PutApiV1TenantsTenantIdBucketWithBody(ctx context.Context, tena
 // anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 // returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 // requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+// `network_allowlist:write` permission, held by the owner organization role.
 //
 // public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 // address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -13894,10 +14455,9 @@ func (c *Client) PutApiV1TenantsTenantIdBucket(ctx context.Context, tenantId str
 // Requires the `bucket:test` permission on `tenant_id`. Checks the saved config, never client-supplied values.
 // The endpoint check (ok, reason) reaches the bucket through its endpoint (assuming the role first for
 // assume_role), reads it, and checks the bucket's ownership marker, writing it on the first success. The
-// public-endpoint check presigns a GET of that marker for the public endpoint and fetches it from kurra,
-// reporting the S3 error (signature_mismatch, access_denied) or network failure (tls_error, dns_error, timeout,
-// unreachable). unreachable is normal when the public address is only reachable from client networks: run the
-// returned curl command from one. Failures are reported in the body, not as an HTTP error status.
+// public-endpoint check presigns a GET of that marker for the public endpoint (status signed) but never fetches
+// it: the network between clients and storage is not kurra's to judge. Run the returned curl command from a
+// client network to check it. Failures are reported in the body, not as an HTTP error status.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/bucket/test-connection (the `PostApiV1TenantsTenantIdBucketTestConnection` operationId).
 func (c *Client) PostApiV1TenantsTenantIdBucketTestConnection(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13937,7 +14497,7 @@ func (c *Client) GetApiV1TenantsTenantIdCounts(ctx context.Context, tenantId str
 //
 // Requires the `tenants:read` permission on `tenant_id`, held by every system role, so a tenant
 // member without an organization role can still see what the plan locks. Returns the plan's
-// feature flags (the same as GET /organizations/{org_id}/entitlements) and `max_upstreams` only.
+// feature flags (the same as GET /organizations/{org_id}/entitlements), `max_mirrors` and `max_hosted_registries` only.
 // Seats (`max_members`, `member_count`) and `max_tenants` are organization concerns, returned
 // only by the organization route to holders of an organization role.
 //
@@ -14025,8 +14585,10 @@ func (c *Client) GetApiV1TenantsTenantIdInvites(ctx context.Context, tenantId st
 // Behaviour changes: the role may not include permissions the caller does not hold
 // (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 // 403 `quota_exceeded` once members plus live invites reach the organization's member
-// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-// further check. The response carries `invited_by_email` and `expired`.
+// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+// further check. The response carries `invited_by_email` and `expired`. A pending
+// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+// that no longer covers the invite's role.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14052,8 +14614,10 @@ func (c *Client) PostApiV1TenantsTenantIdInvitesWithBody(ctx context.Context, te
 // Behaviour changes: the role may not include permissions the caller does not hold
 // (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 // 403 `quota_exceeded` once members plus live invites reach the organization's member
-// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-// further check. The response carries `invited_by_email` and `expired`.
+// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+// further check. The response carries `invited_by_email` and `expired`. A pending
+// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+// that no longer covers the invite's role.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14123,7 +14687,7 @@ func (c *Client) GetApiV1TenantsTenantIdLicensePolicy(ctx context.Context, tenan
 
 // PutApiV1TenantsTenantIdLicensePolicyWithBody Set the tenant's SPDX license allow/deny policy
 //
-// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14142,7 +14706,7 @@ func (c *Client) PutApiV1TenantsTenantIdLicensePolicyWithBody(ctx context.Contex
 
 // PutApiV1TenantsTenantIdLicensePolicy Set the tenant's SPDX license allow/deny policy
 //
-// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14249,11 +14813,18 @@ func (c *Client) GetApiV1TenantsTenantIdRegistries(ctx context.Context, tenantId
 //
 // Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 // `upstream_url` (checked against the private-network rules) and may reference an
-// `upstream_credential_id`; a hosted registry has neither and needs a license that
-// includes hosted registries. The slug is immutable and never reused, even after
-// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 // stays restorable after removal. `strict_mode` (hosted only, default true) is
 // whether only names a reservation of the registry covers can be published.
+// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// deployment can turn verification off.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14274,11 +14845,18 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesWithBody(ctx context.Context,
 //
 // Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 // `upstream_url` (checked against the private-network rules) and may reference an
-// `upstream_credential_id`; a hosted registry has neither and needs a license that
-// includes hosted registries. The slug is immutable and never reused, even after
-// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 // stays restorable after removal. `strict_mode` (hosted only, default true) is
 // whether only names a reservation of the registry covers can be published.
+// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// deployment can turn verification off.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14299,8 +14877,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistries(ctx context.Context, tenantI
 //
 // Requires the `registries:admin` permission on `tenant_id`. Soft delete: the registry
 // stops serving at once but the row is kept, so its slug is never reused.
-// Removing an already removed registry is a no-op. Allowed for hosted registries
-// whatever the license state.
+// Removing an already removed registry is a no-op.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryId` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryId(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14336,8 +14913,14 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryId(ctx context.Context
 //
 // Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 // change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-// a license that includes hosted registries.
+// A removed registry is a 404. `strict_mode` is for hosted registries only.
+// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+// hostname. The previous primary keeps serving; release it with
+// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+// only field of its request. A 409 means another registry holds the name; adding one past the
+// registry's custom hostname limit is a 403 `quota_exceeded`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14358,8 +14941,14 @@ func (c *Client) PatchApiV1TenantsTenantIdRegistriesRegistryIdWithBody(ctx conte
 //
 // Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 // change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-// a license that includes hosted registries.
+// A removed registry is a 404. `strict_mode` is for hosted registries only.
+// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+// hostname. The previous primary keeps serving; release it with
+// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+// only field of its request. A 409 means another registry holds the name; adding one past the
+// registry's custom hostname limit is a 403 `quota_exceeded`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14450,8 +15039,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(ctx
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesWithBody Upload an .apk package to a hosted apk registry
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Either a multipart form with the file in the
+// Requires the `admin` role on `tenant_id`. Either a multipart form with the file in the
 // "apk" part, or the raw .apk as the request body with an optional `filename` query
 // parameter. `branch` (required, for example `v3.20` or `edge`) and `repositories`
 // (comma separated, default `main`) are form fields or query parameters; every other
@@ -14494,7 +15082,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesWithBody
 // tombstone stays, so the same name and version can never be uploaded again, and a
 // purged package cannot be restored. The package must be removed first (a published
 // package is a 409). Purging a purged package repeats the delete, so a purge that
-// failed part-way can be retried. Allowed whatever the license state, and on a removed
+// failed part-way can be retried. Allowed on a removed
 // registry.
 //
 // Takes any type of body and a specified content type.
@@ -14520,7 +15108,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesPurgeWit
 // tombstone stays, so the same name and version can never be uploaded again, and a
 // purged package cannot be restored. The package must be removed first (a published
 // package is a 409). Purging a purged package repeats the delete, so a purge that
-// failed part-way can be retried. Allowed whatever the license state, and on a removed
+// failed part-way can be retried. Allowed on a removed
 // registry.
 //
 // Takes a body of the `application/json` content type.
@@ -14546,8 +15134,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesPurge(ct
 // has an index without them, and their `.apk` files answer 404 at once. A removed
 // package never reaches a mirror, and the same name and version is tombstoned for good,
 // so it cannot be uploaded again. The files are kept until purged, so the package can
-// be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A client that fetched the index before the removal gets a 404 for the file
+// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 // until it runs `apk update`. A registry with tenant signing keeps serving its last
 // signed `APKINDEX`, which still lists the package, until the tenant signs the new
 // snapshot.
@@ -14575,8 +15162,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRemoveWi
 // has an index without them, and their `.apk` files answer 404 at once. A removed
 // package never reaches a mirror, and the same name and version is tombstoned for good,
 // so it cannot be uploaded again. The files are kept until purged, so the package can
-// be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A client that fetched the index before the removal gets a 404 for the file
+// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 // until it runs `apk update`. A registry with tenant signing keeps serving its last
 // signed `APKINDEX`, which still lists the package, until the tenant signs the new
 // snapshot.
@@ -14598,12 +15184,14 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRemove(c
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAddWithBody List a published apk package in more repositories
 //
-// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-// registries. Lists the already published package (name, version and `arch`, which
+// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 // is `noarch` or the architecture it is built for) in each named repository of
 // `branch`: a promotion. A noarch package goes into the repository of every accepted
 // architecture unless `architectures` narrows it. A package already listed in one of
-// them is a 409. kurra regenerates the index of each repository.
+// them is a 409. The package passes the checks of an upload first: a name no
+// reservation covers in strict mode is a 403, governance can refuse it, and its
+// signature must still verify against the registry's current keys (a 422). kurra
+// regenerates the index of each repository.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14622,12 +15210,14 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesReposito
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAdd List a published apk package in more repositories
 //
-// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-// registries. Lists the already published package (name, version and `arch`, which
+// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 // is `noarch` or the architecture it is built for) in each named repository of
 // `branch`: a promotion. A noarch package goes into the repository of every accepted
 // architecture unless `architectures` narrows it. A package already listed in one of
-// them is a 409. kurra regenerates the index of each repository.
+// them is a 409. The package passes the checks of an upload first: a name no
+// reservation covers in strict mode is a 403, governance can refuse it, and its
+// signature must still verify against the registry's current keys (a 422). kurra
+// regenerates the index of each repository.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14650,7 +15240,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesReposito
 // and `arch`) in each named repository of `branch`, so the next index lacks it and its
 // file answers 404 there. The package and its file stay, and it stays listed in the
 // other repositories; use the remove call to take it out of the registry. A package
-// not listed in one of the repositories is a 404. Allowed whatever the license state.
+// not listed in one of the repositories is a 404.
 //
 // Takes any type of body and a specified content type.
 //
@@ -14673,7 +15263,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesReposito
 // and `arch`) in each named repository of `branch`, so the next index lacks it and its
 // file answers 404 there. The package and its file stay, and it stays listed in the
 // other repositories; use the remove call to take it out of the registry. A package
-// not listed in one of the repositories is a 404. Allowed whatever the license state.
+// not listed in one of the repositories is a 404.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -14696,7 +15286,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesReposito
 // packages back within the registry's `retention_days` of their removal: the `.apk`
 // files are served again, the repositories that listed them list them again in a new
 // snapshot, and the removal tombstone is cleared. A package past its retention, or
-// purged, is a 409. Allowed whatever the license state. With tenant signing the
+// purged, is a 409. With tenant signing the
 // repositories list it again only once the tenant signs the new snapshot.
 //
 // Takes any type of body and a specified content type.
@@ -14720,7 +15310,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRestoreW
 // packages back within the registry's `retention_days` of their removal: the `.apk`
 // files are served again, the repositories that listed them list them again in a new
 // snapshot, and the removal tombstone is cleared. A package past its retention, or
-// purged, is a 409. Allowed whatever the license state. With tenant signing the
+// purged, is a 409. With tenant signing the
 // repositories list it again only once the tenant signs the new snapshot.
 //
 // Takes a body of the `application/json` content type.
@@ -14799,8 +15389,7 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranc
 
 // PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPendingIndexSignature Upload the signature of a repository's pending index
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. The body is the raw signature of the pending index
+// Requires the `admin` role on `tenant_id`. The body is the raw signature of the pending index
 // content segment (the bytes the pending-index call returns); `key_name` is the name
 // clients know the key by, such as `corp@example.rsa.pub`, and `hash` is `sha256`
 // (default) or `sha1`. kurra verifies the signature against the RSA public keys
@@ -14826,8 +15415,7 @@ func (c *Client) PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranc
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesWithBody Upload a .deb package to a hosted apt registry
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Multipart form: "deb" (the .deb file itself:
+// Requires the `admin` role on `tenant_id`. Multipart form: "deb" (the .deb file itself:
 // every field is read from its own control file), "suite" (required, for example
 // `stable` or `bookworm`) and "component" (default `main`). A file that is not a
 // binary .deb is a 422: source packages, `.udeb` and `.ddeb` files are not hosted.
@@ -14872,7 +15460,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesWithBody
 // tombstone stays, so the same name, version and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first
 // (a published package is a 409). Purging a purged package repeats the delete, so a
-// purge that failed part-way can be retried. Allowed whatever the license state, and
+// purge that failed part-way can be retried. Allowed
 // on a removed registry.
 //
 // Takes any type of body and a specified content type.
@@ -14898,7 +15486,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesPurgeWit
 // tombstone stays, so the same name, version and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first
 // (a published package is a 409). Purging a purged package repeats the delete, so a
-// purge that failed part-way can be retried. Allowed whatever the license state, and
+// purge that failed part-way can be retried. Allowed
 // on a removed registry.
 //
 // Takes a body of the `application/json` content type.
@@ -14926,7 +15514,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesPurge(ct
 // good, so it cannot be uploaded again. The file is kept until it is purged, so the
 // package can be restored within the registry's `retention_days`. A package that a
 // newer version superseded is not removed by that, and removing the newest version
-// does not list the older ones again. Allowed whatever the license state. A client
+// does not list the older ones again. A client
 // that fetched the index before the removal gets a 404 for the file until it runs
 // `apt update`. A registry with tenant signing keeps serving its last signed
 // `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -14956,7 +15544,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesRemoveWi
 // good, so it cannot be uploaded again. The file is kept until it is purged, so the
 // package can be restored within the registry's `retention_days`. A package that a
 // newer version superseded is not removed by that, and removing the newest version
-// does not list the older ones again. Allowed whatever the license state. A client
+// does not list the older ones again. A client
 // that fetched the index before the removal gets a 404 for the file until it runs
 // `apt update`. A registry with tenant signing keeps serving its last signed
 // `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -14984,8 +15572,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesRemove(c
 // `Date` is later than the one before, and its removal tombstone is cleared. If a
 // suite lists a newer version of the package by then, the restored version is
 // served but not listed there, and an older listed version is superseded by it. A
-// package past its retention, or purged, is a 409. Allowed whatever the license
-// state. With tenant signing the suite lists it again only once the tenant signs
+// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 // the new snapshot.
 //
 // Takes any type of body and a specified content type.
@@ -15011,8 +15598,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesRestoreW
 // `Date` is later than the one before, and its removal tombstone is cleared. If a
 // suite lists a newer version of the package by then, the restored version is
 // served but not listed there, and an older listed version is superseded by it. A
-// package past its retention, or purged, is a 409. Allowed whatever the license
-// state. With tenant signing the suite lists it again only once the tenant signs
+// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 // the new snapshot.
 //
 // Takes a body of the `application/json` content type.
@@ -15076,8 +15662,7 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendin
 
 // PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSignatureWithBody Upload the signatures of a suite's pending Release file
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Multipart form: "release_gpg" (the armored
+// Requires the `admin` role on `tenant_id`. Multipart form: "release_gpg" (the armored
 // detached signature of the pending Release file, which apt reads as
 // Release.gpg) and/or "in_release" (the cleartext signed InRelease, which must
 // contain exactly the pending Release file). kurra verifies every document it is
@@ -15130,7 +15715,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCachePurge(ctx cont
 // Requires the `cargo:delete` permission on `tenant_id`. Soft-removes every published
 // version of the crate as removing each one would. The crate keeps its name in the
 // registry, so new versions can be published at once; the removed versions can never be
-// published again. Not gated on the hosted-registry license.
+// published again.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesName` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesName(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15149,7 +15734,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesName(c
 //
 // Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 // version of the crate as purging each one would. Every version must be removed first: a
-// crate with a published version is a 409. Allowed whatever the license state.
+// crate with a published version is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNamePurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNamePurge(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15174,7 +15759,6 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNamePurg
 // `retention_days`. Cargo's own protocol has no removal (`cargo yank` only flags a
 // version and keeps it downloadable), so this is the only way to remove one. Builds
 // that already have the crate in their cargo cache keep working.
-// Not gated on the hosted-registry license.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersion` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersion(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15196,8 +15780,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVe
 // version still references the same content. A permanent purged tombstone stays, so the
 // version can never be published again, and its index line stays marked yanked. The
 // version must be removed first (a published version is a 409). Purging a purged version
-// repeats the delete, so a purge that failed part-way can be retried. Allowed whatever
-// the license state.
+// repeats the delete, so a purge that failed part-way can be retried.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/{version}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionPurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionPurge(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15217,7 +15800,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVers
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version back
 // within the registry's `retention_days` of its removal: it downloads again, its removal
 // tombstone is cleared and its index line shows the author's own yank flag again. A
-// version past its retention, or purged, is a 409. Allowed whatever the license state.
+// version past its retention, or purged, is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/cargo-crates/{name}/{version}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionRestore` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVersionRestore(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15234,9 +15817,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoCratesNameVers
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesWithBody Upload a Composer package to a hosted registry
 //
-// Requires the `composer:publish` permission on `tenant_id`, and a license
-// that includes hosted registries for the organization. Every attempt, refused
-// ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
+// Requires the `composer:publish` permission on `tenant_id`. Every attempt,
+// refused ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
 // "v1.2.3-beta1" or "dev-main"), "zip" (the package source, a zip with
 // composer.json at its root or exactly one directory deep, the layout a GitHub
 // archive download or `composer archive` produces). The composer.json must name
@@ -15279,7 +15861,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesWit
 // the package and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15305,7 +15887,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesPur
 // the package and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15335,7 +15917,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesPur
 // zip is kept until it is purged, so the version can be restored within the
 // registry's `retention_days`. Removing every version leaves the package with the
 // registry: its p2 document is an empty list, not a 404, so Composer does not look
-// for the name in another repository. Allowed whatever the license state. A client
+// for the name in another repository. A client
 // that already has the zip in its own Composer cache keeps installing it.
 //
 // Takes any type of body and a specified content type.
@@ -15366,7 +15948,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesRem
 // zip is kept until it is purged, so the version can be restored within the
 // registry's `retention_days`. Removing every version leaves the package with the
 // registry: its p2 document is an empty list, not a 404, so Composer does not look
-// for the name in another repository. Allowed whatever the license state. A client
+// for the name in another repository. A client
 // that already has the zip in its own Composer cache keeps installing it.
 //
 // Takes a body of the `application/json` content type.
@@ -15391,8 +15973,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesRem
 // again and a release's removal tombstone is cleared. Restoring a dev version brings
 // back its newest removed upload, and the uploads removed with it are superseded
 // again, with a new retention window. A version past its retention, or purged, is a
-// 409, and so is a dev version that was uploaded again after its removal. Allowed
-// whatever the license state.
+// 409, and so is a dev version that was uploaded again after its removal.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15416,8 +15997,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesRes
 // again and a release's removal tombstone is cleared. Restoring a dev version brings
 // back its newest removed upload, and the uploads removed with it are superseded
 // again, with a new retention window. A version past its retention, or purged, is a
-// 409, and so is a dev version that was uploaded again after its removal. Allowed
-// whatever the license state.
+// 409, and so is a dev version that was uploaded again after its removal.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15438,7 +16018,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesRes
 //
 // Requires the `composer:publish` permission on `tenant_id`. Clears
 // Composer's abandoned flag and its replacement; clearing a flag that is not set
-// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+// changes nothing. Every attempt is audited.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/composer-packages/{vendor}/{name}/abandoned (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesVendorNameAbandoned` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesVendorNameAbandoned(ctx context.Context, tenantId string, registryId string, vendor string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15461,7 +16041,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesV
 // installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 // It is not a removal: the versions stay listed and downloadable, nothing is
 // tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+// changes nothing. Every attempt is audited.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15486,7 +16066,7 @@ func (c *Client) PutApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesVend
 // installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 // It is not a removal: the versions stay listed and downloadable, nothing is
 // tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+// changes nothing. Every attempt is audited.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15512,7 +16092,7 @@ func (c *Client) PutApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesVend
 // the registry's garbage collection once their grace period has passed. A permanent
 // purged tombstone stays, so the digest can never be pushed again, and a purged image
 // cannot be restored. The image must be removed first (a live one is a 409). Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15538,7 +16118,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdDockerImagesPurgeWi
 // the registry's garbage collection once their grace period has passed. A permanent
 // purged tombstone stays, so the digest can never be pushed again, and a purged image
 // cannot be restored. The image must be removed first (a live one is a 409). Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15564,7 +16144,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdDockerImagesPurge(c
 // can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 // be pushed to the repository again until it is restored; a tag can be pushed to a
 // different image. The content is kept until it is purged, so the image can be restored
-// within the registry's `retention_days`. Allowed whatever the license state. Clients
+// within the registry's `retention_days`. Clients
 // that already pulled the image keep their copy.
 //
 // Takes any type of body and a specified content type.
@@ -15591,7 +16171,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdDockerImagesRemoveW
 // can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 // be pushed to the repository again until it is restored; a tag can be pushed to a
 // different image. The content is kept until it is purged, so the image can be restored
-// within the registry's `retention_days`. Allowed whatever the license state. Clients
+// within the registry's `retention_days`. Clients
 // that already pulled the image keep their copy.
 //
 // Takes a body of the `application/json` content type.
@@ -15615,7 +16195,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdDockerImagesRemove(
 // back within the registry's `retention_days` of its removal: it is served again with
 // the tags its removal took, and its digest tombstone is cleared so the image can be
 // pushed again. An image past its retention, a purged one, or one whose layers were
-// deleted since is a 409. Allowed whatever the license state.
+// deleted since is a 409.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15638,7 +16218,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdDockerImagesRestore
 // back within the registry's `retention_days` of its removal: it is served again with
 // the tags its removal took, and its digest tombstone is cleared so the image can be
 // pushed again. An image past its retention, a purged one, or one whose layers were
-// deleted since is a 409. Allowed whatever the license state.
+// deleted since is a 409.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15657,9 +16237,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdDockerImagesRestore
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesWithBody Upload a Go module to a hosted registry
 //
-// Requires the `go:publish` permission on `tenant_id`, and a license that
-// includes hosted registries for the organization. Every attempt, refused ones
-// included, is audited. Multipart form: "module" (the module path,
+// Requires the `go:publish` permission on `tenant_id`. Every attempt, refused
+// ones included, is audited. Multipart form: "module" (the module path,
 // unescaped, e.g. "example.com/acme/foo"), "version" (canonical, e.g. "v1.0.0" or
 // "v2.0.0+incompatible"), "zip" (the module source zip, following the standard Go
 // module zip layout: files rooted under "<module>@<version>/"), and optionally
@@ -15703,7 +16282,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesWithBody(c
 // path and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can
-// be retried. Allowed whatever the license state, and on a removed registry.
+// be retried. Allowed on a removed registry.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15729,7 +16308,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesPurgeWithB
 // path and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can
-// be retried. Allowed whatever the license state, and on a removed registry.
+// be retried. Allowed on a removed registry.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15757,8 +16336,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesPurge(ctx 
 // clients), so this is the only way to take a version away. The zip is kept until it is
 // purged, so the version can be restored within the registry's `retention_days`.
 // Removing a module leaves its path with the registry, so new versions can be uploaded
-// at once. Entries in the public checksum database are not affected. Allowed
-// whatever the license state.
+// at once. Entries in the public checksum database are not affected.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15786,8 +16364,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesRemoveWith
 // clients), so this is the only way to take a version away. The zip is kept until it is
 // purged, so the version can be restored within the registry's `retention_days`.
 // Removing a module leaves its path with the registry, so new versions can be uploaded
-// at once. Entries in the public checksum database are not affected. Allowed
-// whatever the license state.
+// at once. Entries in the public checksum database are not affected.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15809,7 +16386,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesRemove(ctx
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15831,7 +16408,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesRestoreWit
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -15869,8 +16446,7 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdHelmCharts(ctx conte
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsWithBody Upload a chart to a hosted Helm registry
 //
-// Requires the `helm:publish` permission on `tenant_id` and a license that includes hosted
-// registries. A multipart form with the chart archive in `chart` and an optional
+// Requires the `helm:publish` permission on `tenant_id`. A multipart form with the chart archive in `chart` and an optional
 // provenance file in `prov`. The chart name must be a valid OCI repository name
 // (lowercase, else 422); a chart name lives in one repository of the registry, fixed by
 // its first push, and a new name goes in the repository of its own name. In strict mode a
@@ -15904,7 +16480,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsWithBody(
 // chart layer is deleted by the registry's garbage collection once nothing refers to it
 // and its grace period has passed. A permanent purged tombstone stays, so the version can
 // never be published again, and a purged version cannot be restored. The version must be
-// removed first (a live one is a 409). Allowed whatever the license state, and on a
+// removed first (a live one is a 409). Allowed on a
 // removed registry.
 //
 // Takes any type of body and a specified content type.
@@ -15929,7 +16505,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsPurgeWith
 // chart layer is deleted by the registry's garbage collection once nothing refers to it
 // and its grace period has passed. A permanent purged tombstone stays, so the version can
 // never be published again, and a purged version cannot be restored. The version must be
-// removed first (a live one is a 409). Allowed whatever the license state, and on a
+// removed first (a live one is a 409). Allowed on a
 // removed registry.
 //
 // Takes a body of the `application/json` content type.
@@ -15954,8 +16530,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsPurge(ctx
 // `helm pull oci://`, with every manifest the version was pushed as. The version is
 // tombstoned for good, so it cannot be published again (not under another repository
 // either) until it is restored. The content is kept until it is purged, so the version
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. Clients that already pulled the chart keep their copy, and Helm caches
+// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 // downloaded charts, so a removal does not reach a client's cache.
 //
 // Takes any type of body and a specified content type.
@@ -15980,8 +16555,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsRemoveWit
 // `helm pull oci://`, with every manifest the version was pushed as. The version is
 // tombstoned for good, so it cannot be published again (not under another repository
 // either) until it is restored. The content is kept until it is purged, so the version
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. Clients that already pulled the chart keep their copy, and Helm caches
+// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 // downloaded charts, so a removal does not reach a client's cache.
 //
 // Takes a body of the `application/json` content type.
@@ -16005,7 +16579,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsRemove(ct
 // version back within the registry's `retention_days` of its removal: it is served again
 // by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 // the same chart can be pushed again. A version past its retention, a purged one, or one
-// whose content was deleted since is a 409. Allowed whatever the license state.
+// whose content was deleted since is a 409.
 //
 // Takes any type of body and a specified content type.
 //
@@ -16028,7 +16602,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsRestoreWi
 // version back within the registry's `retention_days` of its removal: it is served again
 // by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 // the same chart can be pushed again. A version past its retention, a purged one, or one
-// whose content was deleted since is a 409. Allowed whatever the license state.
+// whose content was deleted since is a 409.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16057,8 +16631,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsRestore(c
 // other file uses. `mvn deploy`'s own protocol has no delete operation, so this is
 // the only way to remove a deployed version. Clients that already downloaded the
 // version keep their copy, and a client that cached the 404 keeps it until its
-// update interval passes or it runs with `-U`. Not gated on the hosted-registry
-// license, so a lapsed organization can still remove its versions. Every
+// update interval passes or it runs with `-U`. Every
 // attempt is audited, a refused one included.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/maven-packages/{group_id}/{artifact_id}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGroupIdArtifactIdVersion` operationId).
@@ -16077,8 +16650,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGrou
 // PostApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGroupIdArtifactIdVersion Promote, restore or purge a version of a hosted Maven registry
 //
 // The last path segment is the version followed by the action, for example
-// `1.0.0:promote`. None of the actions is gated on the hosted-registry license,
-// and every attempt is audited, a refused one included.
+// `1.0.0:promote`. Every attempt is audited, a refused one included.
 //
 // `:promote` requires the `registries:admin` permission on `tenant_id`. Makes a
 // staged version available to readers, whatever principal deployed it, for
@@ -16274,7 +16846,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNpmRestore(ctx cont
 // and version can never be pushed again, and a purged version cannot be restored. The
 // content must be removed first (a published version is a 409). Purging purged
 // content repeats the delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes any type of body and a specified content type.
 //
@@ -16300,7 +16872,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesPurgeW
 // and version can never be pushed again, and a purged version cannot be restored. The
 // content must be removed first (a published version is a 409). Purging purged
 // content repeats the delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16327,8 +16899,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesPurge(
 // removal: the id and version are tombstoned for good under their canonical form, so
 // the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 // is purged, so the version can be restored within the registry's `retention_days`.
-// Removing every version keeps the package with the registry. Allowed whatever the
-// license state. A client that already holds the package in its global packages
+// Removing every version keeps the package with the registry. A client that
+// already holds the package in its global packages
 // folder keeps using it, and one that cached the version list may see the version for
 // up to the client's own HTTP cache lifetime.
 //
@@ -16357,8 +16929,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesRemove
 // removal: the id and version are tombstoned for good under their canonical form, so
 // the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 // is purged, so the version can be restored within the registry's `retention_days`.
-// Removing every version keeps the package with the registry. Allowed whatever the
-// license state. A client that already holds the package in its global packages
+// Removing every version keeps the package with the registry. A client that
+// already holds the package in its global packages
 // folder keeps using it, and one that cached the version list may see the version for
 // up to the client's own HTTP cache lifetime.
 //
@@ -16382,7 +16954,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesRemove
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes any type of body and a specified content type.
 //
@@ -16404,7 +16976,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesRestor
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16425,7 +16997,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesRestor
 //
 // Requires the `nuget:publish` permission on `tenant_id`. Clears the version's
 // deprecation; clearing one that is not set changes nothing. Every attempt is
-// audited. Not gated on the hosted-registry license.
+// audited.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/nuget-packages/{id}/versions/{version}/deprecation (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVersionsVersionDeprecation` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVersionsVersionDeprecation(ctx context.Context, tenantId string, registryId string, id string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16448,8 +17020,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVe
 // show it. The id and version are matched as NuGet matches them. It is not a
 // removal: the version stays listed and downloadable, nothing is tombstoned and
 // the flag is reversible (DELETE). Setting the deprecation the version already
-// has changes nothing. Every attempt is audited. Not gated on the
-// hosted-registry license.
+// has changes nothing. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 //
 // Takes any type of body and a specified content type.
@@ -16475,8 +17046,7 @@ func (c *Client) PutApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVersi
 // show it. The id and version are matched as NuGet matches them. It is not a
 // removal: the version stays listed and downloadable, nothing is tombstoned and
 // the flag is reversible (DELETE). Setting the deprecation the version already
-// has changes nothing. Every attempt is audited. Not gated on the
-// hosted-registry license.
+// has changes nothing. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 //
 // Takes a body of the `application/json` content type.
@@ -16499,9 +17069,8 @@ func (c *Client) PutApiV1TenantsTenantIdRegistriesRegistryIdNugetPackagesIdVersi
 // Requires the `registries:hard_delete` permission on `tenant_id`. Irreversible: deletes
 // every object under the registry's storage prefix and marks it purged. The registry
 // must be removed first (an active one is a 409). Purging an already purged registry
-// repeats the content delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state. Fails with 501 when the tenant's storage backend cannot
-// delete by prefix.
+// repeats the content delete, so a purge that failed part-way can be retried. Fails
+// with 501 when the tenant's storage backend cannot delete by prefix.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPurge(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16522,7 +17091,6 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPurge(ctx context.C
 // release of the project as removing each one would: the files leave the index at once,
 // the file routes answer 404 and each version is tombstoned. The index still answers
 // 200 with no files, so the name stays with the registry. Content is kept until purged.
-// Not gated on the hosted-registry license.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesName` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesName(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16543,7 +17111,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesName(
 // it leaves the index at once and its file, `.metadata` and provenance routes answer 404.
 // The release and its other files stay. The filename is recorded for good: PyPI never
 // reuses a filename, so uploading it again is refused, even with identical content.
-// Content is kept until purged. Not gated on the hosted-registry license.
+// Content is kept until purged.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/files/{filename} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilename` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilename(ctx context.Context, tenantId string, registryId string, name string, filename string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16564,7 +17132,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameF
 // the removed file purged and deletes its content, except objects another file still
 // references. The filename stays recorded and can never be uploaded again. The file
 // must be removed first (a ready file is a 409). Purging a purged file repeats the
-// delete. Allowed whatever the license state.
+// delete.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/files/{filename}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenamePurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenamePurge(ctx context.Context, tenantId string, registryId string, name string, filename string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16585,7 +17153,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFil
 // removed on its own back within the registry's `retention_days` of its removal. A file
 // removed with its release is restored by restoring the release (409 here). A file past
 // its retention, or purged, is a 409, as is one whose release has another source
-// distribution now. Allowed whatever the license state.
+// distribution now.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/files/{filename}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenameRestore` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFilesFilenameRestore(ctx context.Context, tenantId string, registryId string, name string, filename string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16604,8 +17172,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameFil
 //
 // Requires the `registries:hard_delete` permission on `tenant_id`. Purges every
 // removed release of the project as purging each one would. Every release must be
-// removed first: a project with an active release is a 409. Allowed whatever the
-// license state.
+// removed first: a project with an active release is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNamePurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNamePurge(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16628,7 +17195,6 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNamePur
 // The content is kept in storage. twine upload's own protocol has no delete operation,
 // so this is the only way to remove an uploaded release. To keep a release downloadable
 // but steer resolvers away from it, yank it instead.
-// Not gated on the hosted-registry license, so a lapsed organization can still remove its releases.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersion` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersion(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16651,7 +17217,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameV
 // identical bytes). A permanent purged tombstone stays, so the version can never be
 // uploaded again, and the filenames stay recorded. The release must be removed first
 // (an active release is a 409). Purging a purged release repeats the delete, so a purge
-// that failed part-way can be retried. Allowed whatever the license state.
+// that failed part-way can be retried.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionPurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionPurge(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16672,7 +17238,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVer
 // (any spelling of the version) back within the registry's `retention_days` of its
 // removal, with the files its removal took: they are listed and served again and the
 // removal tombstone is cleared. Files removed on their own stay removed. A release past
-// its retention, or purged, is a 409. Allowed whatever the license state.
+// its retention, or purged, is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionRestore` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionRestore(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16691,7 +17257,6 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVer
 //
 // Requires the `pypi:delete` permission on `tenant_id`. Clears PEP 592's yank flag
 // and its reason; unyanking a release that is not yanked changes nothing.
-// Not gated on the hosted-registry license.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/pypi-packages/{name}/{version}/unyank (the `PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionUnyank` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVersionUnyank(ctx context.Context, tenantId string, registryId string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16714,7 +17279,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVer
 // and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 // It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 // Yanking a yanked release with a new reason changes the reason; with the same
-// reason it changes nothing. Not gated on the hosted-registry license.
+// reason it changes nothing.
 //
 // Takes any type of body and a specified content type.
 //
@@ -16739,7 +17304,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPackagesNameVer
 // and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 // It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 // Yanking a yanked release with a new reason changes the reason; with the same
-// reason it changes nothing. Not gated on the hosted-registry license.
+// reason it changes nothing.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16776,14 +17341,18 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdReservations(ctx con
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithBody Reserve a name on a hosted registry
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Reservations are unique across the organization: a pattern that
-// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+// organization-wide: every mirror of every tenant of the organization refuses what it
+// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+// ignored by the other tenants. A pattern that overlaps another reservation of the same
+// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+// example `@acme` and `@acme/foo`, or `com.acme` and
 // `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 // conflicting reservation only when it belongs to this tenant. Only hosted registries
-// have reservations. A pattern that covers a package another hosted registry of the
-// organization already holds is a 409 as well. A reservation of one exact name is
+// have reservations. A pattern that covers a package another hosted registry of this
+// tenant already holds is a 409 as well. For an organization-wide reservation the check
+// also covers the other tenants of the organization, and that 409 does not say which
+// tenant, registry or package. A reservation of one exact name is
 // checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 // the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 // (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -16806,14 +17375,18 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithBod
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdReservations Reserve a name on a hosted registry
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Reservations are unique across the organization: a pattern that
-// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+// organization-wide: every mirror of every tenant of the organization refuses what it
+// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+// ignored by the other tenants. A pattern that overlaps another reservation of the same
+// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+// example `@acme` and `@acme/foo`, or `com.acme` and
 // `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 // conflicting reservation only when it belongs to this tenant. Only hosted registries
-// have reservations. A pattern that covers a package another hosted registry of the
-// organization already holds is a 409 as well. A reservation of one exact name is
+// have reservations. A pattern that covers a package another hosted registry of this
+// tenant already holds is a 409 as well. For an organization-wide reservation the check
+// also covers the other tenants of the organization, and that 409 does not say which
+// tenant, registry or package. A reservation of one exact name is
 // checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 // the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 // (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -16836,9 +17409,9 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdReservations(ctx co
 
 // DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReservationId Remove a reservation
 //
-// Requires the `registries:admin` permission on `tenant_id`. Works whatever the
-// license state and the registry's state, so a removed registry's names can be
-// released. Removing a reservation does not delete anything already published; the
+// Requires the `registries:admin` permission on `tenant_id`, and `org_settings:write`
+// for an organization-wide reservation. Works whatever the
+// registry's state, so a removed registry's names can be released. Removing a reservation does not delete anything already published; the
 // ever-hosted record keeps blocking mirrors for names that were published.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/reservations/{reservation_id} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReservationId` operationId).
@@ -16858,7 +17431,10 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReser
 //
 // Requires the `registries:admin` permission on `tenant_id`. Only a removed registry
 // within its retention period can be restored; an active one is a 409, and so is one
-// whose retention has ended or that was purged. Allowed whatever the license state.
+// whose retention has ended or that was purged.
+// Restoring counts against the tenant's mirror limit or, for a hosted registry, its hosted
+// registry limit (403 quota_exceeded); the state and retention checks come first, so a
+// registry past its retention is a 409 even when the tenant is full.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRestore` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRestore(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16875,8 +17451,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRestore(ctx context
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesWithBody Upload an RPM package to a hosted registry
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Multipart form: "rpm" (the .rpm file itself:
+// Requires the `admin` role on `tenant_id`. Multipart form: "rpm" (the .rpm file itself:
 // every field is read from its own header, nothing else is taken from the
 // request). A file that is not a valid rpm, or whose signature does not verify
 // against a key registered on the registry, is a 422; an unsigned package is
@@ -16917,7 +17492,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesWithBody
 // stays, so the same name, version, release and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first (a
 // published package is a 409). Purging a purged package repeats the delete, so a purge
-// that failed part-way can be retried. Allowed whatever the license state, and on a
+// that failed part-way can be retried. Allowed on a
 // removed registry.
 //
 // Takes any type of body and a specified content type.
@@ -16943,7 +17518,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesPurgeWit
 // stays, so the same name, version, release and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first (a
 // published package is a 409). Purging a purged package repeats the delete, so a purge
-// that failed part-way can be retried. Allowed whatever the license state, and on a
+// that failed part-way can be retried. Allowed on a
 // removed registry.
 //
 // Takes a body of the `application/json` content type.
@@ -16969,8 +17544,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesPurge(ct
 // leaves the package out, a removed package never reaches a mirror, and the same
 // name, version, release and architecture is tombstoned for good, whatever its epoch,
 // so it cannot be uploaded again. The file is kept until it is purged, so the package
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A registry with tenant signing keeps serving its last signed repodata, which
+// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 // still lists the package, until the tenant signs the new snapshot (see
 // `rpm/pending-repomd`); installing the package fails in between because its file is
 // gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -16999,8 +17573,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesRemoveWi
 // leaves the package out, a removed package never reaches a mirror, and the same
 // name, version, release and architecture is tombstoned for good, whatever its epoch,
 // so it cannot be uploaded again. The file is kept until it is purged, so the package
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A registry with tenant signing keeps serving its last signed repodata, which
+// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 // still lists the package, until the tenant signs the new snapshot (see
 // `rpm/pending-repomd`); installing the package fails in between because its file is
 // gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -17026,8 +17599,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesRemove(c
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 // package back within the registry's `retention_days` of its removal: the `.rpm` is
 // served again, the next repodata snapshot lists it and its removal tombstone is
-// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-// license state. With tenant signing the repodata lists it again only once the
+// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 // tenant signs the new snapshot.
 //
 // Takes any type of body and a specified content type.
@@ -17050,8 +17622,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesRestoreW
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 // package back within the registry's `retention_days` of its removal: the `.rpm` is
 // served again, the next repodata snapshot lists it and its removal tombstone is
-// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-// license state. With tenant signing the repodata lists it again only once the
+// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 // tenant signs the new snapshot.
 //
 // Takes a body of the `application/json` content type.
@@ -17092,8 +17663,7 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomd(ctx
 
 // PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignature Upload the signature of a hosted RPM registry's pending repomd.xml
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. The body is the detached OpenPGP signature
+// Requires the `admin` role on `tenant_id`. The body is the detached OpenPGP signature
 // (armored or binary) of the pending repomd.xml. kurra verifies it against the
 // public keys registered on the registry, never signs, and on success serves the
 // repomd.xml with this signature, byte for byte, as repodata/repomd.xml.asc.
@@ -17120,7 +17690,7 @@ func (c *Client) PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSign
 // Requires the `rubygems:delete` permission on `tenant_id`. Soft-removes every
 // published version of the gem, on every platform, as removing each one would. The gem
 // keeps its name in the registry, so new versions can be pushed at once; the removed
-// versions can never be pushed again. Not gated on the hosted-registry license.
+// versions can never be pushed again.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsName` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsName(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17139,8 +17709,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsName(
 //
 // Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 // version of the gem, on every platform, as purging each one would. Every version must
-// be removed first: a gem with a published version is a 409. Allowed whatever the
-// license state.
+// be removed first: a gem with a published version is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNamePurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNamePurge(ctx context.Context, tenantId string, registryId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17164,7 +17733,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNamePur
 // pushed again. The content is kept until it is purged, so the version can be restored
 // within the registry's `retention_days`, which `gem yank` cannot do. A
 // platform-specific gem is removed with the `platform` query parameter and leaves the
-// other platforms of the version alone. Not gated on the hosted-registry license.
+// other platforms of the version alone.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/{version} (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersion` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersion(ctx context.Context, tenantId string, registryId string, name string, version string, params *DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17186,8 +17755,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameV
 // version still references the same content. A permanent purged tombstone stays, so the
 // version can never be pushed again, and the version stays marked "-" in `versions`.
 // The version must be removed first (a published version is a 409). Purging a purged
-// version repeats the delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state.
+// version repeats the delete, so a purge that failed part-way can be retried.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/{version}/purge (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionPurge` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionPurge(ctx context.Context, tenantId string, registryId string, name string, version string, params *PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionPurgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17208,7 +17776,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVer
 // back within the registry's `retention_days` of its removal, whether `gem yank` or an
 // administrator removed it: it downloads again, appears in the info document and
 // loses its "-" in `versions`, and its removal tombstone is cleared. A version past its
-// retention, or purged, is a 409. Allowed whatever the license state.
+// retention, or purged, is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/rubygems-gems/{name}/{version}/restore (the `PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionRestore` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionRestore(ctx context.Context, tenantId string, registryId string, name string, version string, params *PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVersionRestoreParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17226,7 +17794,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdRubygemsGemsNameVer
 // GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys List a registry's signing keys
 //
 // Requires the `registries:admin` permission on `tenant_id`. Revoked keys are included
-// with `revoked_at` set. Works whatever the license state.
+// with `revoked_at` set.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/signing-keys (the `GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys` operationId).
 func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17244,9 +17812,8 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys(ctx cont
 // PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithBody Register signing keys on a registry
 //
 // Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-// verify what is uploaded to it, and a license that includes hosted registries is required; on
-// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 // form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 // signatures against these keys and never holds private keys: a keyring containing private key
 // material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -17254,6 +17821,17 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys(ctx cont
 // registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 // With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 // bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+// `warnings` entry saying so.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17273,9 +17851,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithBody
 // PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys Register signing keys on a registry
 //
 // Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-// verify what is uploaded to it, and a license that includes hosted registries is required; on
-// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 // form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 // signatures against these keys and never holds private keys: a keyring containing private key
 // material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -17283,6 +17860,17 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithBody
 // registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 // With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 // bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+// `warnings` entry saying so.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17302,8 +17890,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeys(ctx con
 // PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevoke Revoke a signing key
 //
 // Requires the `registries:admin` permission on `tenant_id`. The key stays listed with
-// `revoked_at` set and is no longer used to verify signatures. Works whatever the license
-// state and the registry's state. Revoking twice is a 409.
+// `revoked_at` set and is no longer used to verify signatures. Works whatever the
+// registry's state. Revoking twice is a 409.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/signing-keys/{key_id}/revoke (the `PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevoke` operationId).
 func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevoke(ctx context.Context, tenantId string, registryId string, keyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17320,8 +17908,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRev
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesWithBody Upload a Terraform module to a hosted registry
 //
-// Requires the `terraform:publish` permission on `tenant_id`, and a license
-// that includes hosted registries for the organization. Every attempt, refused
+// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 // ones included, is audited. Multipart form: "namespace", "name", "system"
 // (the module's target provider, such as "aws"), "version" (a semantic version, with
 // or without a leading "v"; build metadata such as 1.0.0+build is kept for display
@@ -17357,8 +17944,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesWit
 // references the same content. A permanent purged tombstone stays, so the version can
 // never be uploaded again, and a purged version cannot be restored. The content must
 // be removed first (a published version is a 409). Purging purged content repeats the
-// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-// state, and on a removed registry.
+// delete, so a purge that failed part-way can be retried. Allowed
+// on a removed registry.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17383,8 +17970,8 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesPur
 // references the same content. A permanent purged tombstone stays, so the version can
 // never be uploaded again, and a purged version cannot be restored. The content must
 // be removed first (a published version is a 409). Purging purged content repeats the
-// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-// state, and on a removed registry.
+// delete, so a purge that failed part-way can be retried. Allowed
+// on a removed registry.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17411,7 +17998,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesPur
 // version cannot be uploaded again, with or without build metadata. The archive is
 // kept until it is purged, so the version can be restored within the registry's
 // `retention_days`. Removing every version keeps the module with the registry.
-// Allowed whatever the license state. A configuration that already installed the
+// A configuration that already installed the
 // module keeps its `.terraform` copy and a lock file pins no module, so the next
 // `terraform init` fails for a pinned version.
 //
@@ -17440,7 +18027,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesRem
 // version cannot be uploaded again, with or without build metadata. The archive is
 // kept until it is purged, so the version can be restored within the registry's
 // `retention_days`. Removing every version keeps the module with the registry.
-// Allowed whatever the license state. A configuration that already installed the
+// A configuration that already installed the
 // module keeps its `.terraform` copy and a lock file pins no module, so the next
 // `terraform init` fails for a pinned version.
 //
@@ -17464,7 +18051,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesRem
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17486,7 +18073,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesRes
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17505,8 +18092,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesRes
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersWithBody Upload a Terraform provider version to a hosted registry
 //
-// Requires the `terraform:publish` permission on `tenant_id`, and a license
-// that includes hosted registries for the organization. Every attempt, refused
+// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 // ones included, is audited. Multipart form: "namespace", "type" (for example
 // "random" for terraform-provider-random), "version" (a semantic version, with or
 // without a leading "v"), "protocols" (optional, comma separated plugin protocol
@@ -17547,7 +18133,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersW
 // stays, so the version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17573,7 +18159,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersP
 // stays, so the version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17599,8 +18185,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersP
 // including links already issued; a removed version never reaches a mirror. The
 // provider and canonical version are tombstoned for good, so the same version cannot
 // be uploaded again. The content is kept until it is purged, so the version can be
-// restored within the registry's `retention_days`. Allowed whatever the license
-// state. A lock file that pins the version fails its next `terraform init` unless the
+// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 // provider is already in the plugin cache.
 //
 // Takes any type of body and a specified content type.
@@ -17627,8 +18212,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersR
 // including links already issued; a removed version never reaches a mirror. The
 // provider and canonical version are tombstoned for good, so the same version cannot
 // be uploaded again. The content is kept until it is purged, so the version can be
-// restored within the registry's `retention_days`. Allowed whatever the license
-// state. A lock file that pins the version fails its next `terraform init` unless the
+// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 // provider is already in the plugin cache.
 //
 // Takes a body of the `application/json` content type.
@@ -17651,7 +18235,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersR
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again with every platform and its removal tombstone is cleared. A version past its
-// retention, or purged, is a 409. Allowed whatever the license state.
+// retention, or purged, is a 409.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17673,7 +18257,7 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersR
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again with every platform and its removal tombstone is cleared. A version past its
-// retention, or purged, is a 409. Allowed whatever the license state.
+// retention, or purged, is a 409.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17713,9 +18297,33 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones(ctx conte
 	return c.Client.Do(req)
 }
 
+// DeleteApiV1TenantsTenantIdRegistryHostnamesHostname Release a registry hostname
+//
+// Requires the `registries:admin` permission on `tenant_id`. Stops a custom hostname of
+// one of the tenant's registries serving, and frees its place against the registry's
+// hostname limit. Clients still using it will fail to connect, pull, push or log in, so
+// `confirm` must repeat the hostname or the request is a 422. The registry's primary
+// hostname and its platform hostname (`<slug>.<registry base domain>`) cannot be released
+// (409): make another hostname the primary first. A released hostname outside the registry
+// base domain can be claimed by anyone who passes verification; one under it stays
+// reserved to the tenant.
+//
+// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname} (the `DeleteApiV1TenantsTenantIdRegistryHostnamesHostname` operationId).
+func (c *Client) DeleteApiV1TenantsTenantIdRegistryHostnamesHostname(ctx context.Context, tenantId string, hostname string, params *DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameRequest(c.Server, tenantId, hostname, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiV1TenantsTenantIdRoles List a tenant's roles
 //
-// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission.
+// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission. Available at every license tier; creating custom roles is an enterprise feature.
 // Each role carries `member_count` and `token_count` (this tenant's users and tokens holding it).
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/roles (the `GetApiV1TenantsTenantIdRoles` operationId).
@@ -18325,8 +18933,7 @@ func (c *Client) PutApiV1TenantsTenantIdSettings(ctx context.Context, tenantId s
 
 // DeleteApiV1TenantsTenantIdShadowOverrides Remove a guardrail override
 //
-// Requires the `registries:admin` permission on `tenant_id`. Allowed whatever the license
-// state. The name is probed again at its next publish or reservation; names already
+// Requires the `registries:admin` permission on `tenant_id`. The name is probed again at its next publish or reservation; names already
 // published stay published.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/shadow-overrides (the `DeleteApiV1TenantsTenantIdShadowOverrides` operationId).
@@ -18361,8 +18968,7 @@ func (c *Client) GetApiV1TenantsTenantIdShadowOverrides(ctx context.Context, ten
 
 // PutApiV1TenantsTenantIdShadowOverridesWithBody Override the public-name guardrail for a name
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 // with a 409 when one of the tenant's mirrors already serves a public package of that
 // name, because every mirror of the tenant would refuse it from then on. Recording an
 // override for the exact name accepts that: later publishes and reservations of the name
@@ -18386,8 +18992,7 @@ func (c *Client) PutApiV1TenantsTenantIdShadowOverridesWithBody(ctx context.Cont
 
 // PutApiV1TenantsTenantIdShadowOverrides Override the public-name guardrail for a name
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 // with a 409 when one of the tenant's mirrors already serves a public package of that
 // name, because every mirror of the tenant would refuse it from then on. Recording an
 // override for the exact name accepts that: later publishes and reservations of the name
@@ -18434,7 +19039,9 @@ func (c *Client) GetApiV1TenantsTenantIdUpstreamCredentials(ctx context.Context,
 // PostApiV1TenantsTenantIdUpstreamCredentialsWithBody Create an upstream credential
 //
 // Requires the `credentials:write` permission on `tenant_id`. The secret is
-// write-only: never echoed back, here or by any other endpoint.
+// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18454,7 +19061,9 @@ func (c *Client) PostApiV1TenantsTenantIdUpstreamCredentialsWithBody(ctx context
 // PostApiV1TenantsTenantIdUpstreamCredentials Create an upstream credential
 //
 // Requires the `credentials:write` permission on `tenant_id`. The secret is
-// write-only: never echoed back, here or by any other endpoint.
+// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18514,7 +19123,10 @@ func (c *Client) GetApiV1TenantsTenantIdUpstreamCredentialsUpstreamCredentialId(
 // Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 // change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 // edit does not). Registries referencing the credential pick up the new secret on their
-// next upstream fetch.
+// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+// in any state would be left outside the new list.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18536,7 +19148,10 @@ func (c *Client) PatchApiV1TenantsTenantIdUpstreamCredentialsUpstreamCredentialI
 // Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 // change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 // edit does not). Registries referencing the credential pick up the new secret on their
-// next upstream fetch.
+// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+// in any state would be left outside the new list.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18662,7 +19277,7 @@ func (c *Client) GetApiV1TenantsTenantIdUsers(ctx context.Context, tenantId stri
 // include permissions the caller does not hold (403 `permission_escalation`; holders
 // of the system admin role may grant any role). A person who is not yet a member of
 // any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-// organization's member limit (`max_members`, unlimited when unset) is reached.
+// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18689,7 +19304,7 @@ func (c *Client) PostApiV1TenantsTenantIdUsersWithBody(ctx context.Context, tena
 // include permissions the caller does not hold (403 `permission_escalation`; holders
 // of the system admin role may grant any role). A person who is not yet a member of
 // any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-// organization's member limit (`max_members`, unlimited when unset) is reached.
+// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18717,7 +19332,8 @@ func (c *Client) PostApiV1TenantsTenantIdUsers(ctx context.Context, tenantId str
 // role has permissions the caller lacks cannot be removed (403 `permission_escalation`,
 // system admin exempt). The removal now also revokes, in the same transaction, the
 // member's browser sessions and API tokens in this tenant (never another tenant's);
-// the audit event records how many of each.
+// the audit event records how many of each. Pending invites the user issued in this
+// tenant are withdrawn as well.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/users/{user_id} (the `DeleteApiV1TenantsTenantIdUsersUserId` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdUsersUserId(ctx context.Context, tenantId string, userId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18744,6 +19360,8 @@ func (c *Client) DeleteApiV1TenantsTenantIdUsersUserId(ctx context.Context, tena
 // effect immediately: sessions resolve the role from the membership on every request,
 // and the member's API tokens in this tenant that carry permissions the new role does
 // not grant are revoked in the same transaction (the count is in the audit event).
+// A pending invite the member issued is withdrawn when it is moved to a role that no
+// longer covers the invite's role.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18772,6 +19390,8 @@ func (c *Client) PutApiV1TenantsTenantIdUsersUserIdRoleWithBody(ctx context.Cont
 // effect immediately: sessions resolve the role from the membership on every request,
 // and the member's API tokens in this tenant that carry permissions the new role does
 // not grant are revoked in the same transaction (the count is in the audit event).
+// A pending invite the member issued is withdrawn when it is moved to a role that no
+// longer covers the invite's role.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18992,8 +19612,7 @@ func (c *Client) GetCargoSlugApiV1Crates(ctx context.Context, slug string, param
 // '_', a letter first, at most 64 characters, not reserved) and the version a
 // semantic version. '-' and '_' are the same character and case is folded when
 // comparing names, so Foo_Bar and foo-bar are one crate. Publishing a version again,
-// in any spelling that differs only by build metadata, answers 409. The hosted-registry
-// license is required; a mirror answers 405. With strict mode on (the default) the
+// in any spelling that differs only by build metadata, answers 409. A mirror answers 405. With strict mode on (the default) the
 // crate name must be covered by one of the registry's reservations, or the publish is a
 // 403. The first publish of a name the tenant's hosted registries have not recorded is
 // checked against the tenant's Cargo mirrors: when one serves the crate the publish is a
@@ -19052,8 +19671,7 @@ func (c *Client) PutCargoSlugApiV1CratesCrateOwners(ctx context.Context, slug st
 
 // PutCargoSlugApiV1CratesCrateVersionUnyank cargo unyank
 //
-// Clears a version's yanked flag. Needs the cargo:delete permission and is not
-// gated by the license. A version an administrator removed answers 404.
+// Clears a version's yanked flag. Needs the cargo:delete permission. A version an administrator removed answers 404.
 // https://doc.rust-lang.org/cargo/reference/registry-web-api.html#unyank
 //
 // Corresponds with PUT /cargo/{slug}/api/v1/crates/{crate}/{version}/unyank (the `PutCargoSlugApiV1CratesCrateVersionUnyank` operationId).
@@ -19073,7 +19691,7 @@ func (c *Client) PutCargoSlugApiV1CratesCrateVersionUnyank(ctx context.Context, 
 //
 // Marks a version yanked: it stays downloadable and listed in the index with
 // yanked set, so existing lockfiles keep building and new resolution skips it.
-// Reversible with unyank, never removed or purged, and not gated by the license.
+// Reversible with unyank, never removed or purged.
 // Needs the cargo:delete permission. Yanking a yanked version answers ok. A version
 // an administrator removed answers 404.
 // https://doc.rust-lang.org/cargo/reference/registry-web-api.html#yank
@@ -19215,7 +19833,8 @@ func (c *Client) HeadComposerSlugPath(ctx context.Context, slug string, path str
 // of the organisation, or ever published to one by the tenant, is a 403 on a
 // mirror (not a 404, which would let a GOPROXY list fall through to the next
 // entry), also when a copy is cached; golang.org/toolchain is never denied. A
-// mirror proxies the checksum databases sum.golang.org and
+// mirror proxies the .info of a version query (a branch, a commit id) live and
+// never stores it. A mirror proxies the checksum databases sum.golang.org and
 // sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 // tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 // Basic (netrc, any user name) credentials.
@@ -19249,7 +19868,8 @@ func (c *Client) GetGoSlugModule(ctx context.Context, slug string, module string
 // of the organisation, or ever published to one by the tenant, is a 403 on a
 // mirror (not a 404, which would let a GOPROXY list fall through to the next
 // entry), also when a copy is cached; golang.org/toolchain is never denied. A
-// mirror proxies the checksum databases sum.golang.org and
+// mirror proxies the .info of a version query (a branch, a commit id) live and
+// never stores it. A mirror proxies the checksum databases sum.golang.org and
 // sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 // tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 // Basic (netrc, any user name) credentials.
@@ -19284,7 +19904,7 @@ func (c *Client) GetHealthz(ctx context.Context, reqEditors ...RequestEditorFn) 
 
 // PostHelmSlugApiChartsWithBody Upload a chart to a hosted Helm registry (ChartMuseum API)
 //
-// Requires the `helm:publish` permission and a license that includes hosted registries.
+// Requires the `helm:publish` permission.
 // A multipart form with the chart archive in `chart` and an optional `.prov` file in
 // `prov`. The chart name must be a valid OCI repository name (lowercase), else 422; a
 // chart name lives in one repository of the registry, fixed by its first push. A
@@ -19311,8 +19931,7 @@ func (c *Client) PostHelmSlugApiChartsWithBody(ctx context.Context, slug string,
 //
 // Requires the `helm:delete` permission. Removes the chart version as an administrator's
 // removal does (see the admin API): it answers 404 at once, can be restored within the
-// registry's retention, and cannot be published again until restored. Allowed whatever
-// the license state.
+// registry's retention, and cannot be published again until restored.
 //
 // Corresponds with DELETE /helm/{slug}/api/charts/{name}/{version} (the `DeleteHelmSlugApiChartsNameVersion` operationId).
 func (c *Client) DeleteHelmSlugApiChartsNameVersion(ctx context.Context, slug string, name string, version string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19458,8 +20077,7 @@ func (c *Client) HeadMavenSlugPath(ctx context.Context, slug string, path string
 // decides whether release or snapshot versions are accepted, and its signature
 // policy whether a version needs verified signatures before it becomes available.
 // A request without a valid token gets 401 with a Basic challenge. The token
-// needs the maven:publish permission (403 otherwise) and the hosted-registry
-// license is required; a mirror answers 405. Every attempt is audited: each file
+// needs the maven:publish permission (403 otherwise); a mirror answers 405. Every attempt is audited: each file
 // stored (and one found already stored), the version becoming available, and each
 // refusal with the coordinates it named and the reason given. With strict mode on
 // (the default) the groupId must be covered by one of the registry's reservations,
@@ -19716,8 +20334,8 @@ func (c *Client) GetNugetSlugV3IndexJson(ctx context.Context, slug string, reqEd
 // true duplicate answers 409, because `--skip-duplicate` treats every 409 as
 // success: a version that was removed earlier answers 403, a push of the same
 // version in flight answers 503 with Retry-After. A symbol package (.snupkg) is
-// refused with 501 and nothing is stored. Needs the nuget:publish permission
-// and the hosted-registry license; a mirror answers 405. The token is sent as
+// refused with 501 and nothing is stored. Needs the nuget:publish permission;
+// a mirror answers 405. The token is sent as
 // X-NuGet-ApiKey, as the Basic password after a challenge, or as a Bearer
 // token. Every attempt is audited. With strict mode on (the default) the id
 // must be covered by one of the registry's reservations, or the push is a 403.
@@ -19749,8 +20367,8 @@ func (c *Client) PutNugetSlugV3Push(ctx context.Context, slug string, reqEditors
 // and autocomplete. The id and version are matched as NuGet matches them, so
 // the client's spelling does not matter. Unlisting a version that is unlisted
 // answers 204 and changes nothing. It is not a removal: it is reversible with a
-// relist and nothing is deleted or purged. Needs the nuget:delete permission and
-// is not gated by the license; a mirror answers 405. Every attempt is audited.
+// relist and nothing is deleted or purged. Needs the nuget:delete permission; a
+// mirror answers 405. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/package-publish-resource#delete-a-package
 //
 // Corresponds with DELETE /nuget/{slug}/v3/push/{id}/{version} (the `DeleteNugetSlugV3PushIdVersion` operationId).
@@ -19769,8 +20387,7 @@ func (c *Client) DeleteNugetSlugV3PushIdVersion(ctx context.Context, slug string
 // PostNugetSlugV3PushIdVersion nuget relist
 //
 // Lists a version again. Succeeds when the version is already listed. Needs the
-// nuget:delete permission and is not gated by the license; a mirror answers
-// 405. Every attempt is audited.
+// nuget:delete permission; a mirror answers 405. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/package-publish-resource#relist-a-package
 //
 // Corresponds with POST /nuget/{slug}/v3/push/{id}/{version} (the `PostNugetSlugV3PushIdVersion` operationId).
@@ -20232,10 +20849,13 @@ func (c *Client) PostOauthTerraformTokenWithFormdataBody(ctx context.Context, bo
 //
 // On a mirror registry, a cache-through fetch of an immutable package file (or its
 // `.metadata` core metadata) from the host named in the rewritten index url:
-// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-// host or a host its own index for the project names is served. The file name must
-// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+// writes it. A file not yet cached is fetched only when the project's own index lists
+// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+// project in the path and state a version the name can be read from (404 otherwise),
+// and a name reserved by a hosted registry, or any other project the file name can
+// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 // uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 // a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 // carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -20259,10 +20879,13 @@ func (c *Client) GetPypiSlugFilesNamePath(ctx context.Context, slug string, name
 //
 // On a mirror registry, a cache-through fetch of an immutable package file (or its
 // `.metadata` core metadata) from the host named in the rewritten index url:
-// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-// host or a host its own index for the project names is served. The file name must
-// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+// writes it. A file not yet cached is fetched only when the project's own index lists
+// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+// project in the path and state a version the name can be read from (404 otherwise),
+// and a name reserved by a hosted registry, or any other project the file name can
+// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 // uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 // a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 // carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -20309,7 +20932,7 @@ func (c *Client) GetPypiSlugIntegrityNameVersionFilenameProvenance(ctx context.C
 // blake2_256_digest is required and must match. Uploading the same file again
 // answers 200; a different file with the same name answers 400, a claim held by
 // another upload of the same file 503 with Retry-After, and a removed filename 400.
-// The hosted-registry license is required; a mirror answers 405. With strict mode
+// A mirror answers 405. With strict mode
 // on (the default) the project name must be covered by one of the registry's
 // reservations, or the upload is a 403. The first upload of a name no mirror of the
 // tenant has been told about is checked against the tenant's PyPI mirrors: when one
@@ -20405,6 +21028,23 @@ func (c *Client) GetPypiSlugSimpleName(ctx context.Context, slug string, name st
 // Corresponds with HEAD /pypi/{slug}/simple/{name}/ (the `HeadPypiSlugSimpleName` operationId).
 func (c *Client) HeadPypiSlugSimpleName(ctx context.Context, slug string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHeadPypiSlugSimpleNameRequest(c.Server, slug, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetReadyz Readiness check
+//
+// 200 while the instance accepts traffic; 503 while it is shutting down or its database does not answer.
+//
+// Corresponds with GET /readyz (the `GetReadyz` operationId).
+func (c *Client) GetReadyz(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReadyzRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -20517,8 +21157,8 @@ func (c *Client) PostRubygemsSlugApiV1ApiKey(ctx context.Context, slug string, r
 // rubygems.org accepts (ASCII letters, digits, '-', '_' and '.', at least one
 // letter, at most 255 characters) and the version a gem version; names compare
 // case-insensitively. Pushing a version again, in any spelling that has the same
-// canonical version for the platform (1.0 and 1.0.0), answers 409. The
-// hosted-registry license is required; a mirror answers 405. With strict mode on
+// canonical version for the platform (1.0 and 1.0.0), answers 409. A
+// mirror answers 405. With strict mode on
 // (the default) the gem name must be covered by one of the registry's reservations,
 // or the push is a 403. The first push of a name the tenant's hosted registries have
 // not recorded is checked against the tenant's RubyGems mirrors: when one serves the
@@ -20544,7 +21184,7 @@ func (c *Client) PostRubygemsSlugApiV1Gems(ctx context.Context, slug string, req
 // Removes a version, as yank does on rubygems.org: it leaves the info document,
 // is marked with a "-" in versions and its .gem answers 404 at once. There is no
 // unyank, and the version can never be pushed again. Needs the rubygems:delete
-// permission and is not gated by the license. Parameters come from the query or a
+// permission. Parameters come from the query or a
 // form body; a second yank of the version answers 422.
 // https://guides.rubygems.org/rubygems-org-api/
 //
@@ -20568,7 +21208,7 @@ func (c *Client) DeleteRubygemsSlugApiV1GemsYankWithBody(ctx context.Context, sl
 // Removes a version, as yank does on rubygems.org: it leaves the info document,
 // is marked with a "-" in versions and its .gem answers 404 at once. There is no
 // unyank, and the version can never be pushed again. Needs the rubygems:delete
-// permission and is not gated by the license. Parameters come from the query or a
+// permission. Parameters come from the query or a
 // form body; a second yank of the version answers 422.
 // https://guides.rubygems.org/rubygems-org-api/
 //
@@ -20991,8 +21631,7 @@ func (c *Client) PutV2NameBlobsUploadsUuid(ctx context.Context, name string, uui
 // Served on a hosted Docker or Helm registry hostname, never on kurra's own primary host.
 // Removes the repository's link to the blob; other repositories keep theirs. Refused
 // with 409 `DENIED` while a manifest of the repository still names the blob, so delete
-// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm) but not the
-// hosted-registry license.
+// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm).
 //
 // Corresponds with DELETE /v2/{name}/blobs/{digest} (the `DeleteV2NameBlobsDigest` operationId).
 func (c *Client) DeleteV2NameBlobsDigest(ctx context.Context, name string, digest string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21036,8 +21675,7 @@ func (c *Client) GetV2NameBlobsDigest(ctx context.Context, name string, digest s
 // registry a tag removes only the tag; on a Helm registry a tag removes the chart version
 // (Helm has no other way to remove), with every manifest it was pushed as, and the version
 // cannot be published again until an administrator restores it. Needs `oci:delete` (Docker)
-// or `helm:delete` (Helm) but not the hosted-registry license. A mirror answers 405
-// `UNSUPPORTED`.
+// or `helm:delete` (Helm). A mirror answers 405 `UNSUPPORTED`.
 //
 // Corresponds with DELETE /v2/{name}/manifests/{reference} (the `DeleteV2NameManifestsReference` operationId).
 func (c *Client) DeleteV2NameManifestsReference(ctx context.Context, name string, reference string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21074,9 +21712,8 @@ func (c *Client) GetV2NameManifestsReference(ctx context.Context, name string, r
 // PutV2NameManifestsReferenceWithBody Push a manifest or image index
 //
 // Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-// and the hosted-registry license; every blob and child manifest the manifest names
-// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 // the chart name must be the last component of the repository, the tag must be the
 // chart version (`+` written as `_`), a published version is immutable (the same chart
 // again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -21101,9 +21738,8 @@ func (c *Client) PutV2NameManifestsReferenceWithBody(ctx context.Context, name s
 // PutV2NameManifestsReference Push a manifest or image index
 //
 // Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-// and the hosted-registry license; every blob and child manifest the manifest names
-// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 // the chart name must be the last component of the repository, the tag must be the
 // chart version (`+` written as `_`), a published version is immutable (the same chart
 // again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -32534,6 +33170,70 @@ func NewGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesRequest(server stri
 	return req, nil
 }
 
+// NewDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameRequest constructs an http.Request for the DeleteApiV1TenantsTenantIdRegistryHostnamesHostname method
+func NewDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameRequest(server string, tenantId string, hostname string, params *DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "hostname", hostname, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/registry-hostnames/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "confirm", params.Confirm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiV1TenantsTenantIdRolesRequest constructs an http.Request for the GetApiV1TenantsTenantIdRoles method
 func NewGetApiV1TenantsTenantIdRolesRequest(server string, tenantId string) (*http.Request, error) {
 	var err error
@@ -36665,32 +37365,22 @@ func NewGetOauthGithubOnboardingRequest(server string, params *GetOauthGithubOnb
 		return nil, err
 	}
 
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "token", params.Token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Kurra-Token", params.XKurraToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("X-Kurra-Token", headerParam0)
+
 	}
 
 	return req, nil
@@ -36795,32 +37485,22 @@ func NewGetOauthGithubSelectOrganizationRequest(server string, params *GetOauthG
 		return nil, err
 	}
 
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "token", params.Token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Kurra-Token", params.XKurraToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("X-Kurra-Token", headerParam0)
+
 	}
 
 	return req, nil
@@ -37416,6 +38096,33 @@ func NewHeadPypiSlugSimpleNameRequest(server string, slug string, name string) (
 	}
 
 	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetReadyzRequest constructs an http.Request for the GetReadyz method
+func NewGetReadyzRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/readyz")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -38929,7 +39636,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 	// registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
-	// are created under (empty when the deployment has none), and the scheme clients use to reach those.
+	// are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
+	// custom hostname outside that domain is verified (`cname` or `off`).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -38952,7 +39660,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiV1MeActivityWithResponse List my own recent activity
 	//
-	// Available to any authenticated principal, any role: never anyone
+	// Browser session only, any role (403 for a bearer token): never anyone
 	// else's activity, regardless of whether the caller separately holds the
 	// `audit:read` permission. Aggregates across every tenant of the caller's
 	// own organization where they have an account. Newest first. Events carry no
@@ -38967,8 +39675,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Live (unconsumed, unexpired) invites addressed to the GitHub login linked to
 	// the caller's account, across organizations, minus tenants the caller already
-	// belongs to. Empty when the account has no GitHub identity. Available to any
-	// authenticated principal, any role.
+	// belongs to. Empty when the account has no GitHub identity. Browser session
+	// only, any role.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39012,7 +39720,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1MeSessionsWithResponse Log out my other sessions
 	//
-	// Available to any authenticated principal, any role. Never ends the
+	// Browser session only, any role (403 for a bearer token). Never ends the
 	// session making this very request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -39022,7 +39730,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiV1MeSessionsWithResponse List my active sessions
 	//
-	// Available to any authenticated principal, any role.
+	// Browser session only, any role (403 for a bearer token).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39031,7 +39739,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1MeSessionsSessionIdWithResponse Log out one of my other sessions
 	//
-	// Available to any authenticated principal, any role. 403s for the
+	// Browser session only, any role (403 for a bearer token). 403s for the
 	// caller's own current session. Use the ordinary sign-out flow for that.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -39041,7 +39749,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiV1MeTokensWithResponse List my personal API tokens
 	//
-	// Available to any authenticated principal, any role: never any other
+	// A browser session of any role, or a bearer token holding
+	// `tokens:self` (403 otherwise): never any other
 	// user's tokens, whatever the caller's role. Aggregates across
 	// every tenant of the caller's own organization where they have an
 	// account, not just their current tenant.
@@ -39068,6 +39777,7 @@ type ClientWithResponsesInterface interface {
 	// 90 days, or the effective token_max_lifetime_days when that is shorter;
 	// expires_in_days sets it, up to that maximum when one is set (422 above it);
 	// never_expires gives a token that does not expire, only while no maximum is set.
+	// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39091,6 +39801,7 @@ type ClientWithResponsesInterface interface {
 	// 90 days, or the effective token_max_lifetime_days when that is shorter;
 	// expires_in_days sets it, up to that maximum when one is set (422 above it);
 	// never_expires gives a token that does not expire, only while no maximum is set.
+	// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39099,7 +39810,9 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1MeTokensTokenIdWithResponse Revoke one of my personal API tokens
 	//
-	// Available to any authenticated principal, any role: 404s for a
+	// A browser session of any role, or a bearer token holding
+	// `tokens:self`; any bearer token may revoke the token it is
+	// using (403 otherwise). 404s for a
 	// `token_id` that isn't one of the caller's own, in any tenant of their
 	// own organization.
 	//
@@ -39111,10 +39824,9 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1OrganizationsWithResponse List my organizations
 	//
 	// Returns every organization the caller belongs to, via any of their tenant
-	// memberships. Available to any authenticated caller, no specific permission
-	// required. An API token that isn't tied to a specific user account (for
-	// example, the initial bootstrap admin token) has no memberships to
-	// enumerate, so this returns just its own organization instead of an empty list.
+	// memberships. For the signed-in person only: a browser session, no specific
+	// permission required, and a bearer token is refused.
+	// Organization `settings` are never included: read them with `org_settings:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39124,6 +39836,7 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1OrganizationsOrgIdWithResponse Get an organization
 	//
 	// Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39134,6 +39847,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 	// The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39144,6 +39858,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 	// The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39257,8 +39972,9 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1OrganizationsOrgIdEntitlementsWithResponse Get an organization's entitlements
 	//
 	// Requires the `entitlements:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
-	// `max_members` is the effective member (seat) limit, 0 meaning unlimited, and `member_count` the seats in use
-	// (members plus live invites).
+	// `max_tenants`, `max_mirrors`, `max_hosted_registries`, `max_registry_hostnames` and `max_members` are the effective
+	// limits: the license's value when it sets one, else the open-source ceiling, 0 meaning unlimited. `member_count` is
+	// the seats in use (members plus live invites).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39398,8 +40114,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `network_allowlist:read` permission on `org_id`, held by the owner and auditor organization roles.
 	// Entries are oldest first (ties by id). An organization holds at most `meta.limit` entries, so the list is
-	// returned whole: `meta.total` is the number of entries. Readable whether or not the plan is licensed, so
-	// entries added earlier stay visible; they are only enforced while licensed.
+	// returned whole: `meta.total` is the number of entries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39408,8 +40123,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1OrganizationsOrgIdNetworkAllowlistWithBodyWithResponse Add a private-network allowlist entry
 	//
-	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-	// organization to be licensed for the private network allowlist (403 otherwise).
+	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 	// `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 	// (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 	// private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -39423,8 +40137,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1OrganizationsOrgIdNetworkAllowlistWithResponse Add a private-network allowlist entry
 	//
-	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-	// organization to be licensed for the private network allowlist (403 otherwise).
+	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 	// `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 	// (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 	// private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -39438,8 +40151,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryIdWithResponse Remove a private-network allowlist entry
 	//
-	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-	// organization to be licensed for the private network allowlist (403 otherwise).
+	// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39588,7 +40300,7 @@ type ClientWithResponsesInterface interface {
 
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBodyWithResponse Update an SSO connection
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -39598,7 +40310,7 @@ type ClientWithResponsesInterface interface {
 
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse Update an SSO connection
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -39609,6 +40321,7 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBodyWithResponse Preview what a sign-in would receive
 	//
 	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39618,6 +40331,7 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse Preview what a sign-in would receive
 	//
 	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39683,6 +40397,7 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1OrganizationsOrgIdTenantsWithResponse List an organization's tenants
 	//
 	// Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+	// Each tenant's `settings` is included only for a caller holding `org_settings:read`.
 	// Each tenant carries `member_count` (distinct people with an account in it), `registry_count` (registries that are not removed) and `token_count` (tokens that are neither revoked nor expired), computed in one grouped query. `meta.total` is the number of tenants the request lists across all pages. Older servers omit the counts and `meta.total`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -39694,6 +40409,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Creating an organization itself isn't self-serve.
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
@@ -39706,6 +40422,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Creating an organization itself isn't self-serve.
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
@@ -39719,6 +40436,8 @@ type ClientWithResponsesInterface interface {
 	// Returns every tenant of `org_id` (any organization, not only the caller's
 	// current one) where the caller's own email has an account: the set they
 	// can switch their session into via POST /api/v1/tenants/{tenant_id}/sessions.
+	// For the signed-in person only: a bearer token is refused.
+	// Tenant `settings` are never included: read them with `settings:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39740,6 +40459,7 @@ type ClientWithResponsesInterface interface {
 	// PutApiV1OrganizationsOrgIdTenantsTenantIdWithBodyWithResponse Rename a tenant within an organization
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39749,6 +40469,7 @@ type ClientWithResponsesInterface interface {
 	// PutApiV1OrganizationsOrgIdTenantsTenantIdWithResponse Rename a tenant within an organization
 	//
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+	// `settings` is included only for a caller holding `org_settings:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39794,6 +40515,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 	// Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -39806,6 +40528,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 	// Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 	// Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -39824,8 +40547,11 @@ type ClientWithResponsesInterface interface {
 	// live role and stops working when the principal is disabled or deleted. The lifetime is
 	// the organization's workload-identity token TTL. Refused (403, audited) when the
 	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+	// endpoint is rate limited per client address and per organization.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39843,8 +40569,11 @@ type ClientWithResponsesInterface interface {
 	// live role and stops working when the principal is disabled or deleted. The lifetime is
 	// the organization's workload-identity token TTL. Refused (403, audited) when the
 	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+	// endpoint is rate limited per client address and per organization.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40000,6 +40729,7 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1TenantsTenantIdWithResponse Get a tenant
 	//
 	// Requires the `tenants:read` permission on `tenant_id`.
+	// `settings` is included only for a caller holding `settings:read`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -40009,6 +40739,7 @@ type ClientWithResponsesInterface interface {
 	// PutApiV1TenantsTenantIdWithBodyWithResponse Rename a tenant
 	//
 	// Requires the `admin` role.
+	// `settings` is included only for a caller holding `settings:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40018,6 +40749,7 @@ type ClientWithResponsesInterface interface {
 	// PutApiV1TenantsTenantIdWithResponse Rename a tenant
 	//
 	// Requires the `admin` role.
+	// `settings` is included only for a caller holding `settings:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40068,7 +40800,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceWithBodyWithResponse Denylist, isolate, or allow an artifact
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40077,7 +40809,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceWithResponse Denylist, isolate, or allow an artifact
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40086,7 +40818,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithBodyWithResponse Set or clear many artifact governance overrides atomically
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40095,7 +40827,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithResponse Set or clear many artifact governance overrides atomically
 	//
-	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40199,8 +40931,8 @@ type ClientWithResponsesInterface interface {
 	// anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 	// returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 	// requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-	// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+	// `network_allowlist:write` permission, held by the owner organization role.
 	//
 	// public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 	// address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -40223,8 +40955,8 @@ type ClientWithResponsesInterface interface {
 	// anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 	// returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 	// requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-	// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+	// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+	// `network_allowlist:write` permission, held by the owner organization role.
 	//
 	// public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 	// address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -40246,10 +40978,9 @@ type ClientWithResponsesInterface interface {
 	// Requires the `bucket:test` permission on `tenant_id`. Checks the saved config, never client-supplied values.
 	// The endpoint check (ok, reason) reaches the bucket through its endpoint (assuming the role first for
 	// assume_role), reads it, and checks the bucket's ownership marker, writing it on the first success. The
-	// public-endpoint check presigns a GET of that marker for the public endpoint and fetches it from kurra,
-	// reporting the S3 error (signature_mismatch, access_denied) or network failure (tls_error, dns_error, timeout,
-	// unreachable). unreachable is normal when the public address is only reachable from client networks: run the
-	// returned curl command from one. Failures are reported in the body, not as an HTTP error status.
+	// public-endpoint check presigns a GET of that marker for the public endpoint (status signed) but never fetches
+	// it: the network between clients and storage is not kurra's to judge. Run the returned curl command from a
+	// client network to check it. Failures are reported in the body, not as an HTTP error status.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -40273,7 +41004,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `tenants:read` permission on `tenant_id`, held by every system role, so a tenant
 	// member without an organization role can still see what the plan locks. Returns the plan's
-	// feature flags (the same as GET /organizations/{org_id}/entitlements) and `max_upstreams` only.
+	// feature flags (the same as GET /organizations/{org_id}/entitlements), `max_mirrors` and `max_hosted_registries` only.
 	// Seats (`max_members`, `member_count`) and `max_tenants` are organization concerns, returned
 	// only by the organization route to holders of an organization role.
 	//
@@ -40329,8 +41060,10 @@ type ClientWithResponsesInterface interface {
 	// Behaviour changes: the role may not include permissions the caller does not hold
 	// (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 	// 403 `quota_exceeded` once members plus live invites reach the organization's member
-	// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-	// further check. The response carries `invited_by_email` and `expired`.
+	// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+	// further check. The response carries `invited_by_email` and `expired`. A pending
+	// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+	// that no longer covers the invite's role.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40346,8 +41079,10 @@ type ClientWithResponsesInterface interface {
 	// Behaviour changes: the role may not include permissions the caller does not hold
 	// (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 	// 403 `quota_exceeded` once members plus live invites reach the organization's member
-	// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-	// further check. The response carries `invited_by_email` and `expired`.
+	// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+	// further check. The response carries `invited_by_email` and `expired`. A pending
+	// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+	// that no longer covers the invite's role.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40383,7 +41118,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdLicensePolicyWithBodyWithResponse Set the tenant's SPDX license allow/deny policy
 	//
-	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40392,7 +41127,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdLicensePolicyWithResponse Set the tenant's SPDX license allow/deny policy
 	//
-	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+	// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40449,11 +41184,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 	// `upstream_url` (checked against the private-network rules) and may reference an
-	// `upstream_credential_id`; a hosted registry has neither and needs a license that
-	// includes hosted registries. The slug is immutable and never reused, even after
-	// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+	// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+	// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+	// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 	// stays restorable after removal. `strict_mode` (hosted only, default true) is
 	// whether only names a reservation of the registry covers can be published.
+	// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// deployment can turn verification off.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40464,11 +41206,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 	// `upstream_url` (checked against the private-network rules) and may reference an
-	// `upstream_credential_id`; a hosted registry has neither and needs a license that
-	// includes hosted registries. The slug is immutable and never reused, even after
-	// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+	// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+	// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+	// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 	// stays restorable after removal. `strict_mode` (hosted only, default true) is
 	// whether only names a reservation of the registry covers can be published.
+	// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// deployment can turn verification off.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40479,8 +41228,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Soft delete: the registry
 	// stops serving at once but the row is kept, so its slug is never reused.
-	// Removing an already removed registry is a no-op. Allowed for hosted registries
-	// whatever the license state.
+	// Removing an already removed registry is a no-op.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -40500,8 +41248,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 	// change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-	// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-	// a license that includes hosted registries.
+	// A removed registry is a 404. `strict_mode` is for hosted registries only.
+	// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+	// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+	// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+	// hostname. The previous primary keeps serving; release it with
+	// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+	// only field of its request. A 409 means another registry holds the name; adding one past the
+	// registry's custom hostname limit is a 403 `quota_exceeded`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40512,8 +41266,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 	// change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-	// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-	// a license that includes hosted registries.
+	// A removed registry is a 404. `strict_mode` is for hosted registries only.
+	// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+	// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+	// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+	// hostname. The previous primary keeps serving; release it with
+	// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+	// only field of its request. A 409 means another registry holds the name; adding one past the
+	// registry's custom hostname limit is a 403 `quota_exceeded`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40558,8 +41318,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesWithBodyWithResponse Upload an .apk package to a hosted apk registry
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Either a multipart form with the file in the
+	// Requires the `admin` role on `tenant_id`. Either a multipart form with the file in the
 	// "apk" part, or the raw .apk as the request body with an optional `filename` query
 	// parameter. `branch` (required, for example `v3.20` or `edge`) and `repositories`
 	// (comma separated, default `main`) are form fields or query parameters; every other
@@ -40592,7 +41351,7 @@ type ClientWithResponsesInterface interface {
 	// tombstone stays, so the same name and version can never be uploaded again, and a
 	// purged package cannot be restored. The package must be removed first (a published
 	// package is a 409). Purging a purged package repeats the delete, so a purge that
-	// failed part-way can be retried. Allowed whatever the license state, and on a removed
+	// failed part-way can be retried. Allowed on a removed
 	// registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -40608,7 +41367,7 @@ type ClientWithResponsesInterface interface {
 	// tombstone stays, so the same name and version can never be uploaded again, and a
 	// purged package cannot be restored. The package must be removed first (a published
 	// package is a 409). Purging a purged package repeats the delete, so a purge that
-	// failed part-way can be retried. Allowed whatever the license state, and on a removed
+	// failed part-way can be retried. Allowed on a removed
 	// registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -40624,8 +41383,7 @@ type ClientWithResponsesInterface interface {
 	// has an index without them, and their `.apk` files answer 404 at once. A removed
 	// package never reaches a mirror, and the same name and version is tombstoned for good,
 	// so it cannot be uploaded again. The files are kept until purged, so the package can
-	// be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A client that fetched the index before the removal gets a 404 for the file
+	// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 	// until it runs `apk update`. A registry with tenant signing keeps serving its last
 	// signed `APKINDEX`, which still lists the package, until the tenant signs the new
 	// snapshot.
@@ -40643,8 +41401,7 @@ type ClientWithResponsesInterface interface {
 	// has an index without them, and their `.apk` files answer 404 at once. A removed
 	// package never reaches a mirror, and the same name and version is tombstoned for good,
 	// so it cannot be uploaded again. The files are kept until purged, so the package can
-	// be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A client that fetched the index before the removal gets a 404 for the file
+	// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 	// until it runs `apk update`. A registry with tenant signing keeps serving its last
 	// signed `APKINDEX`, which still lists the package, until the tenant signs the new
 	// snapshot.
@@ -40656,12 +41413,14 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAddWithBodyWithResponse List a published apk package in more repositories
 	//
-	// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-	// registries. Lists the already published package (name, version and `arch`, which
+	// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 	// is `noarch` or the architecture it is built for) in each named repository of
 	// `branch`: a promotion. A noarch package goes into the repository of every accepted
 	// architecture unless `architectures` narrows it. A package already listed in one of
-	// them is a 409. kurra regenerates the index of each repository.
+	// them is a 409. The package passes the checks of an upload first: a name no
+	// reservation covers in strict mode is a 403, governance can refuse it, and its
+	// signature must still verify against the registry's current keys (a 422). kurra
+	// regenerates the index of each repository.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40670,12 +41429,14 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAddWithResponse List a published apk package in more repositories
 	//
-	// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-	// registries. Lists the already published package (name, version and `arch`, which
+	// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 	// is `noarch` or the architecture it is built for) in each named repository of
 	// `branch`: a promotion. A noarch package goes into the repository of every accepted
 	// architecture unless `architectures` narrows it. A package already listed in one of
-	// them is a 409. kurra regenerates the index of each repository.
+	// them is a 409. The package passes the checks of an upload first: a name no
+	// reservation covers in strict mode is a 403, governance can refuse it, and its
+	// signature must still verify against the registry's current keys (a 422). kurra
+	// regenerates the index of each repository.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40688,7 +41449,7 @@ type ClientWithResponsesInterface interface {
 	// and `arch`) in each named repository of `branch`, so the next index lacks it and its
 	// file answers 404 there. The package and its file stay, and it stays listed in the
 	// other repositories; use the remove call to take it out of the registry. A package
-	// not listed in one of the repositories is a 404. Allowed whatever the license state.
+	// not listed in one of the repositories is a 404.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40701,7 +41462,7 @@ type ClientWithResponsesInterface interface {
 	// and `arch`) in each named repository of `branch`, so the next index lacks it and its
 	// file answers 404 there. The package and its file stay, and it stays listed in the
 	// other repositories; use the remove call to take it out of the registry. A package
-	// not listed in one of the repositories is a 404. Allowed whatever the license state.
+	// not listed in one of the repositories is a 404.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40714,7 +41475,7 @@ type ClientWithResponsesInterface interface {
 	// packages back within the registry's `retention_days` of their removal: the `.apk`
 	// files are served again, the repositories that listed them list them again in a new
 	// snapshot, and the removal tombstone is cleared. A package past its retention, or
-	// purged, is a 409. Allowed whatever the license state. With tenant signing the
+	// purged, is a 409. With tenant signing the
 	// repositories list it again only once the tenant signs the new snapshot.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -40728,7 +41489,7 @@ type ClientWithResponsesInterface interface {
 	// packages back within the registry's `retention_days` of their removal: the `.apk`
 	// files are served again, the repositories that listed them list them again in a new
 	// snapshot, and the removal tombstone is cleared. A package past its retention, or
-	// purged, is a 409. Allowed whatever the license state. With tenant signing the
+	// purged, is a 409. With tenant signing the
 	// repositories list it again only once the tenant signs the new snapshot.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -40773,8 +41534,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPendingIndexSignatureWithResponse Upload the signature of a repository's pending index
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. The body is the raw signature of the pending index
+	// Requires the `admin` role on `tenant_id`. The body is the raw signature of the pending index
 	// content segment (the bytes the pending-index call returns); `key_name` is the name
 	// clients know the key by, such as `corp@example.rsa.pub`, and `hash` is `sha256`
 	// (default) or `sha1`. kurra verifies the signature against the RSA public keys
@@ -40792,8 +41552,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesWithBodyWithResponse Upload a .deb package to a hosted apt registry
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Multipart form: "deb" (the .deb file itself:
+	// Requires the `admin` role on `tenant_id`. Multipart form: "deb" (the .deb file itself:
 	// every field is read from its own control file), "suite" (required, for example
 	// `stable` or `bookworm`) and "component" (default `main`). A file that is not a
 	// binary .deb is a 422: source packages, `.udeb` and `.ddeb` files are not hosted.
@@ -40828,7 +41587,7 @@ type ClientWithResponsesInterface interface {
 	// tombstone stays, so the same name, version and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first
 	// (a published package is a 409). Purging a purged package repeats the delete, so a
-	// purge that failed part-way can be retried. Allowed whatever the license state, and
+	// purge that failed part-way can be retried. Allowed
 	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -40844,7 +41603,7 @@ type ClientWithResponsesInterface interface {
 	// tombstone stays, so the same name, version and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first
 	// (a published package is a 409). Purging a purged package repeats the delete, so a
-	// purge that failed part-way can be retried. Allowed whatever the license state, and
+	// purge that failed part-way can be retried. Allowed
 	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -40862,7 +41621,7 @@ type ClientWithResponsesInterface interface {
 	// good, so it cannot be uploaded again. The file is kept until it is purged, so the
 	// package can be restored within the registry's `retention_days`. A package that a
 	// newer version superseded is not removed by that, and removing the newest version
-	// does not list the older ones again. Allowed whatever the license state. A client
+	// does not list the older ones again. A client
 	// that fetched the index before the removal gets a 404 for the file until it runs
 	// `apt update`. A registry with tenant signing keeps serving its last signed
 	// `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -40882,7 +41641,7 @@ type ClientWithResponsesInterface interface {
 	// good, so it cannot be uploaded again. The file is kept until it is purged, so the
 	// package can be restored within the registry's `retention_days`. A package that a
 	// newer version superseded is not removed by that, and removing the newest version
-	// does not list the older ones again. Allowed whatever the license state. A client
+	// does not list the older ones again. A client
 	// that fetched the index before the removal gets a 404 for the file until it runs
 	// `apt update`. A registry with tenant signing keeps serving its last signed
 	// `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -40900,8 +41659,7 @@ type ClientWithResponsesInterface interface {
 	// `Date` is later than the one before, and its removal tombstone is cleared. If a
 	// suite lists a newer version of the package by then, the restored version is
 	// served but not listed there, and an older listed version is superseded by it. A
-	// package past its retention, or purged, is a 409. Allowed whatever the license
-	// state. With tenant signing the suite lists it again only once the tenant signs
+	// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 	// the new snapshot.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -40917,8 +41675,7 @@ type ClientWithResponsesInterface interface {
 	// `Date` is later than the one before, and its removal tombstone is cleared. If a
 	// suite lists a newer version of the package by then, the restored version is
 	// served but not listed there, and an older listed version is superseded by it. A
-	// package past its retention, or purged, is a 409. Allowed whatever the license
-	// state. With tenant signing the suite lists it again only once the tenant signs
+	// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 	// the new snapshot.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -40956,8 +41713,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSignatureWithBodyWithResponse Upload the signatures of a suite's pending Release file
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Multipart form: "release_gpg" (the armored
+	// Requires the `admin` role on `tenant_id`. Multipart form: "release_gpg" (the armored
 	// detached signature of the pending Release file, which apt reads as
 	// Release.gpg) and/or "in_release" (the cleartext signed InRelease, which must
 	// contain exactly the pending Release file). kurra verifies every document it is
@@ -40992,7 +41748,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `cargo:delete` permission on `tenant_id`. Soft-removes every published
 	// version of the crate as removing each one would. The crate keeps its name in the
 	// registry, so new versions can be published at once; the removed versions can never be
-	// published again. Not gated on the hosted-registry license.
+	// published again.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41003,7 +41759,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 	// version of the crate as purging each one would. Every version must be removed first: a
-	// crate with a published version is a 409. Allowed whatever the license state.
+	// crate with a published version is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41020,7 +41776,6 @@ type ClientWithResponsesInterface interface {
 	// `retention_days`. Cargo's own protocol has no removal (`cargo yank` only flags a
 	// version and keeps it downloadable), so this is the only way to remove one. Builds
 	// that already have the crate in their cargo cache keep working.
-	// Not gated on the hosted-registry license.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41034,8 +41789,7 @@ type ClientWithResponsesInterface interface {
 	// version still references the same content. A permanent purged tombstone stays, so the
 	// version can never be published again, and its index line stays marked yanked. The
 	// version must be removed first (a published version is a 409). Purging a purged version
-	// repeats the delete, so a purge that failed part-way can be retried. Allowed whatever
-	// the license state.
+	// repeats the delete, so a purge that failed part-way can be retried.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41047,7 +41801,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version back
 	// within the registry's `retention_days` of its removal: it downloads again, its removal
 	// tombstone is cleared and its index line shows the author's own yank flag again. A
-	// version past its retention, or purged, is a 409. Allowed whatever the license state.
+	// version past its retention, or purged, is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41056,9 +41810,8 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesWithBodyWithResponse Upload a Composer package to a hosted registry
 	//
-	// Requires the `composer:publish` permission on `tenant_id`, and a license
-	// that includes hosted registries for the organization. Every attempt, refused
-	// ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
+	// Requires the `composer:publish` permission on `tenant_id`. Every attempt,
+	// refused ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
 	// "v1.2.3-beta1" or "dev-main"), "zip" (the package source, a zip with
 	// composer.json at its root or exactly one directory deep, the layout a GitHub
 	// archive download or `composer archive` produces). The composer.json must name
@@ -41091,7 +41844,7 @@ type ClientWithResponsesInterface interface {
 	// the package and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41107,7 +41860,7 @@ type ClientWithResponsesInterface interface {
 	// the package and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41127,7 +41880,7 @@ type ClientWithResponsesInterface interface {
 	// zip is kept until it is purged, so the version can be restored within the
 	// registry's `retention_days`. Removing every version leaves the package with the
 	// registry: its p2 document is an empty list, not a 404, so Composer does not look
-	// for the name in another repository. Allowed whatever the license state. A client
+	// for the name in another repository. A client
 	// that already has the zip in its own Composer cache keeps installing it.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -41148,7 +41901,7 @@ type ClientWithResponsesInterface interface {
 	// zip is kept until it is purged, so the version can be restored within the
 	// registry's `retention_days`. Removing every version leaves the package with the
 	// registry: its p2 document is an empty list, not a 404, so Composer does not look
-	// for the name in another repository. Allowed whatever the license state. A client
+	// for the name in another repository. A client
 	// that already has the zip in its own Composer cache keeps installing it.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -41163,8 +41916,7 @@ type ClientWithResponsesInterface interface {
 	// again and a release's removal tombstone is cleared. Restoring a dev version brings
 	// back its newest removed upload, and the uploads removed with it are superseded
 	// again, with a new retention window. A version past its retention, or purged, is a
-	// 409, and so is a dev version that was uploaded again after its removal. Allowed
-	// whatever the license state.
+	// 409, and so is a dev version that was uploaded again after its removal.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41178,8 +41930,7 @@ type ClientWithResponsesInterface interface {
 	// again and a release's removal tombstone is cleared. Restoring a dev version brings
 	// back its newest removed upload, and the uploads removed with it are superseded
 	// again, with a new retention window. A version past its retention, or purged, is a
-	// 409, and so is a dev version that was uploaded again after its removal. Allowed
-	// whatever the license state.
+	// 409, and so is a dev version that was uploaded again after its removal.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41190,7 +41941,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `composer:publish` permission on `tenant_id`. Clears
 	// Composer's abandoned flag and its replacement; clearing a flag that is not set
-	// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+	// changes nothing. Every attempt is audited.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41205,7 +41956,7 @@ type ClientWithResponsesInterface interface {
 	// installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 	// It is not a removal: the versions stay listed and downloadable, nothing is
 	// tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-	// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+	// changes nothing. Every attempt is audited.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41220,7 +41971,7 @@ type ClientWithResponsesInterface interface {
 	// installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 	// It is not a removal: the versions stay listed and downloadable, nothing is
 	// tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-	// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+	// changes nothing. Every attempt is audited.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41236,7 +41987,7 @@ type ClientWithResponsesInterface interface {
 	// the registry's garbage collection once their grace period has passed. A permanent
 	// purged tombstone stays, so the digest can never be pushed again, and a purged image
 	// cannot be restored. The image must be removed first (a live one is a 409). Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41252,7 +42003,7 @@ type ClientWithResponsesInterface interface {
 	// the registry's garbage collection once their grace period has passed. A permanent
 	// purged tombstone stays, so the digest can never be pushed again, and a purged image
 	// cannot be restored. The image must be removed first (a live one is a 409). Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41268,7 +42019,7 @@ type ClientWithResponsesInterface interface {
 	// can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 	// be pushed to the repository again until it is restored; a tag can be pushed to a
 	// different image. The content is kept until it is purged, so the image can be restored
-	// within the registry's `retention_days`. Allowed whatever the license state. Clients
+	// within the registry's `retention_days`. Clients
 	// that already pulled the image keep their copy.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -41285,7 +42036,7 @@ type ClientWithResponsesInterface interface {
 	// can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 	// be pushed to the repository again until it is restored; a tag can be pushed to a
 	// different image. The content is kept until it is purged, so the image can be restored
-	// within the registry's `retention_days`. Allowed whatever the license state. Clients
+	// within the registry's `retention_days`. Clients
 	// that already pulled the image keep their copy.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -41299,7 +42050,7 @@ type ClientWithResponsesInterface interface {
 	// back within the registry's `retention_days` of its removal: it is served again with
 	// the tags its removal took, and its digest tombstone is cleared so the image can be
 	// pushed again. An image past its retention, a purged one, or one whose layers were
-	// deleted since is a 409. Allowed whatever the license state.
+	// deleted since is a 409.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41312,7 +42063,7 @@ type ClientWithResponsesInterface interface {
 	// back within the registry's `retention_days` of its removal: it is served again with
 	// the tags its removal took, and its digest tombstone is cleared so the image can be
 	// pushed again. An image past its retention, a purged one, or one whose layers were
-	// deleted since is a 409. Allowed whatever the license state.
+	// deleted since is a 409.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41321,9 +42072,8 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesWithBodyWithResponse Upload a Go module to a hosted registry
 	//
-	// Requires the `go:publish` permission on `tenant_id`, and a license that
-	// includes hosted registries for the organization. Every attempt, refused ones
-	// included, is audited. Multipart form: "module" (the module path,
+	// Requires the `go:publish` permission on `tenant_id`. Every attempt, refused
+	// ones included, is audited. Multipart form: "module" (the module path,
 	// unescaped, e.g. "example.com/acme/foo"), "version" (canonical, e.g. "v1.0.0" or
 	// "v2.0.0+incompatible"), "zip" (the module source zip, following the standard Go
 	// module zip layout: files rooted under "<module>@<version>/"), and optionally
@@ -41357,7 +42107,7 @@ type ClientWithResponsesInterface interface {
 	// path and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can
-	// be retried. Allowed whatever the license state, and on a removed registry.
+	// be retried. Allowed on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41373,7 +42123,7 @@ type ClientWithResponsesInterface interface {
 	// path and version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can
-	// be retried. Allowed whatever the license state, and on a removed registry.
+	// be retried. Allowed on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41391,8 +42141,7 @@ type ClientWithResponsesInterface interface {
 	// clients), so this is the only way to take a version away. The zip is kept until it is
 	// purged, so the version can be restored within the registry's `retention_days`.
 	// Removing a module leaves its path with the registry, so new versions can be uploaded
-	// at once. Entries in the public checksum database are not affected. Allowed
-	// whatever the license state.
+	// at once. Entries in the public checksum database are not affected.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41410,8 +42159,7 @@ type ClientWithResponsesInterface interface {
 	// clients), so this is the only way to take a version away. The zip is kept until it is
 	// purged, so the version can be restored within the registry's `retention_days`.
 	// Removing a module leaves its path with the registry, so new versions can be uploaded
-	// at once. Entries in the public checksum database are not affected. Allowed
-	// whatever the license state.
+	// at once. Entries in the public checksum database are not affected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41423,7 +42171,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41435,7 +42183,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41455,8 +42203,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsWithBodyWithResponse Upload a chart to a hosted Helm registry
 	//
-	// Requires the `helm:publish` permission on `tenant_id` and a license that includes hosted
-	// registries. A multipart form with the chart archive in `chart` and an optional
+	// Requires the `helm:publish` permission on `tenant_id`. A multipart form with the chart archive in `chart` and an optional
 	// provenance file in `prov`. The chart name must be a valid OCI repository name
 	// (lowercase, else 422); a chart name lives in one repository of the registry, fixed by
 	// its first push, and a new name goes in the repository of its own name. In strict mode a
@@ -41480,7 +42227,7 @@ type ClientWithResponsesInterface interface {
 	// chart layer is deleted by the registry's garbage collection once nothing refers to it
 	// and its grace period has passed. A permanent purged tombstone stays, so the version can
 	// never be published again, and a purged version cannot be restored. The version must be
-	// removed first (a live one is a 409). Allowed whatever the license state, and on a
+	// removed first (a live one is a 409). Allowed on a
 	// removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -41495,7 +42242,7 @@ type ClientWithResponsesInterface interface {
 	// chart layer is deleted by the registry's garbage collection once nothing refers to it
 	// and its grace period has passed. A permanent purged tombstone stays, so the version can
 	// never be published again, and a purged version cannot be restored. The version must be
-	// removed first (a live one is a 409). Allowed whatever the license state, and on a
+	// removed first (a live one is a 409). Allowed on a
 	// removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -41510,8 +42257,7 @@ type ClientWithResponsesInterface interface {
 	// `helm pull oci://`, with every manifest the version was pushed as. The version is
 	// tombstoned for good, so it cannot be published again (not under another repository
 	// either) until it is restored. The content is kept until it is purged, so the version
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. Clients that already pulled the chart keep their copy, and Helm caches
+	// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 	// downloaded charts, so a removal does not reach a client's cache.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -41526,8 +42272,7 @@ type ClientWithResponsesInterface interface {
 	// `helm pull oci://`, with every manifest the version was pushed as. The version is
 	// tombstoned for good, so it cannot be published again (not under another repository
 	// either) until it is restored. The content is kept until it is purged, so the version
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. Clients that already pulled the chart keep their copy, and Helm caches
+	// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 	// downloaded charts, so a removal does not reach a client's cache.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -41541,7 +42286,7 @@ type ClientWithResponsesInterface interface {
 	// version back within the registry's `retention_days` of its removal: it is served again
 	// by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 	// the same chart can be pushed again. A version past its retention, a purged one, or one
-	// whose content was deleted since is a 409. Allowed whatever the license state.
+	// whose content was deleted since is a 409.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41554,7 +42299,7 @@ type ClientWithResponsesInterface interface {
 	// version back within the registry's `retention_days` of its removal: it is served again
 	// by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 	// the same chart can be pushed again. A version past its retention, a purged one, or one
-	// whose content was deleted since is a 409. Allowed whatever the license state.
+	// whose content was deleted since is a 409.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41573,8 +42318,7 @@ type ClientWithResponsesInterface interface {
 	// other file uses. `mvn deploy`'s own protocol has no delete operation, so this is
 	// the only way to remove a deployed version. Clients that already downloaded the
 	// version keep their copy, and a client that cached the 404 keeps it until its
-	// update interval passes or it runs with `-U`. Not gated on the hosted-registry
-	// license, so a lapsed organization can still remove its versions. Every
+	// update interval passes or it runs with `-U`. Every
 	// attempt is audited, a refused one included.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -41585,8 +42329,7 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGroupIdArtifactIdVersionWithResponse Promote, restore or purge a version of a hosted Maven registry
 	//
 	// The last path segment is the version followed by the action, for example
-	// `1.0.0:promote`. None of the actions is gated on the hosted-registry license,
-	// and every attempt is audited, a refused one included.
+	// `1.0.0:promote`. Every attempt is audited, a refused one included.
 	//
 	// `:promote` requires the `registries:admin` permission on `tenant_id`. Makes a
 	// staged version available to readers, whatever principal deployed it, for
@@ -41714,7 +42457,7 @@ type ClientWithResponsesInterface interface {
 	// and version can never be pushed again, and a purged version cannot be restored. The
 	// content must be removed first (a published version is a 409). Purging purged
 	// content repeats the delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41730,7 +42473,7 @@ type ClientWithResponsesInterface interface {
 	// and version can never be pushed again, and a purged version cannot be restored. The
 	// content must be removed first (a published version is a 409). Purging purged
 	// content repeats the delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state, and on a removed registry.
+	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41747,8 +42490,8 @@ type ClientWithResponsesInterface interface {
 	// removal: the id and version are tombstoned for good under their canonical form, so
 	// the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 	// is purged, so the version can be restored within the registry's `retention_days`.
-	// Removing every version keeps the package with the registry. Allowed whatever the
-	// license state. A client that already holds the package in its global packages
+	// Removing every version keeps the package with the registry. A client that
+	// already holds the package in its global packages
 	// folder keeps using it, and one that cached the version list may see the version for
 	// up to the client's own HTTP cache lifetime.
 	//
@@ -41767,8 +42510,8 @@ type ClientWithResponsesInterface interface {
 	// removal: the id and version are tombstoned for good under their canonical form, so
 	// the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 	// is purged, so the version can be restored within the registry's `retention_days`.
-	// Removing every version keeps the package with the registry. Allowed whatever the
-	// license state. A client that already holds the package in its global packages
+	// Removing every version keeps the package with the registry. A client that
+	// already holds the package in its global packages
 	// folder keeps using it, and one that cached the version list may see the version for
 	// up to the client's own HTTP cache lifetime.
 	//
@@ -41782,7 +42525,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41794,7 +42537,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41805,7 +42548,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `nuget:publish` permission on `tenant_id`. Clears the version's
 	// deprecation; clearing one that is not set changes nothing. Every attempt is
-	// audited. Not gated on the hosted-registry license.
+	// audited.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41820,8 +42563,7 @@ type ClientWithResponsesInterface interface {
 	// show it. The id and version are matched as NuGet matches them. It is not a
 	// removal: the version stays listed and downloadable, nothing is tombstoned and
 	// the flag is reversible (DELETE). Setting the deprecation the version already
-	// has changes nothing. Every attempt is audited. Not gated on the
-	// hosted-registry license.
+	// has changes nothing. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -41837,8 +42579,7 @@ type ClientWithResponsesInterface interface {
 	// show it. The id and version are matched as NuGet matches them. It is not a
 	// removal: the version stays listed and downloadable, nothing is tombstoned and
 	// the flag is reversible (DELETE). Setting the deprecation the version already
-	// has changes nothing. Every attempt is audited. Not gated on the
-	// hosted-registry license.
+	// has changes nothing. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -41851,9 +42592,8 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Irreversible: deletes
 	// every object under the registry's storage prefix and marks it purged. The registry
 	// must be removed first (an active one is a 409). Purging an already purged registry
-	// repeats the content delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state. Fails with 501 when the tenant's storage backend cannot
-	// delete by prefix.
+	// repeats the content delete, so a purge that failed part-way can be retried. Fails
+	// with 501 when the tenant's storage backend cannot delete by prefix.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41866,7 +42606,6 @@ type ClientWithResponsesInterface interface {
 	// release of the project as removing each one would: the files leave the index at once,
 	// the file routes answer 404 and each version is tombstoned. The index still answers
 	// 200 with no files, so the name stays with the registry. Content is kept until purged.
-	// Not gated on the hosted-registry license.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41879,7 +42618,7 @@ type ClientWithResponsesInterface interface {
 	// it leaves the index at once and its file, `.metadata` and provenance routes answer 404.
 	// The release and its other files stay. The filename is recorded for good: PyPI never
 	// reuses a filename, so uploading it again is refused, even with identical content.
-	// Content is kept until purged. Not gated on the hosted-registry license.
+	// Content is kept until purged.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41892,7 +42631,7 @@ type ClientWithResponsesInterface interface {
 	// the removed file purged and deletes its content, except objects another file still
 	// references. The filename stays recorded and can never be uploaded again. The file
 	// must be removed first (a ready file is a 409). Purging a purged file repeats the
-	// delete. Allowed whatever the license state.
+	// delete.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41905,7 +42644,7 @@ type ClientWithResponsesInterface interface {
 	// removed on its own back within the registry's `retention_days` of its removal. A file
 	// removed with its release is restored by restoring the release (409 here). A file past
 	// its retention, or purged, is a 409, as is one whose release has another source
-	// distribution now. Allowed whatever the license state.
+	// distribution now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41916,8 +42655,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Purges every
 	// removed release of the project as purging each one would. Every release must be
-	// removed first: a project with an active release is a 409. Allowed whatever the
-	// license state.
+	// removed first: a project with an active release is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41932,7 +42670,6 @@ type ClientWithResponsesInterface interface {
 	// The content is kept in storage. twine upload's own protocol has no delete operation,
 	// so this is the only way to remove an uploaded release. To keep a release downloadable
 	// but steer resolvers away from it, yank it instead.
-	// Not gated on the hosted-registry license, so a lapsed organization can still remove its releases.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41947,7 +42684,7 @@ type ClientWithResponsesInterface interface {
 	// identical bytes). A permanent purged tombstone stays, so the version can never be
 	// uploaded again, and the filenames stay recorded. The release must be removed first
 	// (an active release is a 409). Purging a purged release repeats the delete, so a purge
-	// that failed part-way can be retried. Allowed whatever the license state.
+	// that failed part-way can be retried.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41960,7 +42697,7 @@ type ClientWithResponsesInterface interface {
 	// (any spelling of the version) back within the registry's `retention_days` of its
 	// removal, with the files its removal took: they are listed and served again and the
 	// removal tombstone is cleared. Files removed on their own stay removed. A release past
-	// its retention, or purged, is a 409. Allowed whatever the license state.
+	// its retention, or purged, is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41971,7 +42708,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `pypi:delete` permission on `tenant_id`. Clears PEP 592's yank flag
 	// and its reason; unyanking a release that is not yanked changes nothing.
-	// Not gated on the hosted-registry license.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41986,7 +42722,7 @@ type ClientWithResponsesInterface interface {
 	// and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 	// It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 	// Yanking a yanked release with a new reason changes the reason; with the same
-	// reason it changes nothing. Not gated on the hosted-registry license.
+	// reason it changes nothing.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42001,7 +42737,7 @@ type ClientWithResponsesInterface interface {
 	// and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 	// It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 	// Yanking a yanked release with a new reason changes the reason; with the same
-	// reason it changes nothing. Not gated on the hosted-registry license.
+	// reason it changes nothing.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42020,14 +42756,18 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithBodyWithResponse Reserve a name on a hosted registry
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Reservations are unique across the organization: a pattern that
-	// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-	// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+	// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+	// organization-wide: every mirror of every tenant of the organization refuses what it
+	// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+	// ignored by the other tenants. A pattern that overlaps another reservation of the same
+	// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+	// example `@acme` and `@acme/foo`, or `com.acme` and
 	// `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 	// conflicting reservation only when it belongs to this tenant. Only hosted registries
-	// have reservations. A pattern that covers a package another hosted registry of the
-	// organization already holds is a 409 as well. A reservation of one exact name is
+	// have reservations. A pattern that covers a package another hosted registry of this
+	// tenant already holds is a 409 as well. For an organization-wide reservation the check
+	// also covers the other tenants of the organization, and that 409 does not say which
+	// tenant, registry or package. A reservation of one exact name is
 	// checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 	// the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 	// (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -42040,14 +42780,18 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithResponse Reserve a name on a hosted registry
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Reservations are unique across the organization: a pattern that
-	// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-	// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+	// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+	// organization-wide: every mirror of every tenant of the organization refuses what it
+	// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+	// ignored by the other tenants. A pattern that overlaps another reservation of the same
+	// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+	// example `@acme` and `@acme/foo`, or `com.acme` and
 	// `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 	// conflicting reservation only when it belongs to this tenant. Only hosted registries
-	// have reservations. A pattern that covers a package another hosted registry of the
-	// organization already holds is a 409 as well. A reservation of one exact name is
+	// have reservations. A pattern that covers a package another hosted registry of this
+	// tenant already holds is a 409 as well. For an organization-wide reservation the check
+	// also covers the other tenants of the organization, and that 409 does not say which
+	// tenant, registry or package. A reservation of one exact name is
 	// checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 	// the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 	// (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -42060,9 +42804,9 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReservationIdWithResponse Remove a reservation
 	//
-	// Requires the `registries:admin` permission on `tenant_id`. Works whatever the
-	// license state and the registry's state, so a removed registry's names can be
-	// released. Removing a reservation does not delete anything already published; the
+	// Requires the `registries:admin` permission on `tenant_id`, and `org_settings:write`
+	// for an organization-wide reservation. Works whatever the
+	// registry's state, so a removed registry's names can be released. Removing a reservation does not delete anything already published; the
 	// ever-hosted record keeps blocking mirrors for names that were published.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -42074,7 +42818,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Only a removed registry
 	// within its retention period can be restored; an active one is a 409, and so is one
-	// whose retention has ended or that was purged. Allowed whatever the license state.
+	// whose retention has ended or that was purged.
+	// Restoring counts against the tenant's mirror limit or, for a hosted registry, its hosted
+	// registry limit (403 quota_exceeded); the state and retention checks come first, so a
+	// registry past its retention is a 409 even when the tenant is full.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42083,8 +42830,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesWithBodyWithResponse Upload an RPM package to a hosted registry
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. Multipart form: "rpm" (the .rpm file itself:
+	// Requires the `admin` role on `tenant_id`. Multipart form: "rpm" (the .rpm file itself:
 	// every field is read from its own header, nothing else is taken from the
 	// request). A file that is not a valid rpm, or whose signature does not verify
 	// against a key registered on the registry, is a 422; an unsigned package is
@@ -42115,7 +42861,7 @@ type ClientWithResponsesInterface interface {
 	// stays, so the same name, version, release and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first (a
 	// published package is a 409). Purging a purged package repeats the delete, so a purge
-	// that failed part-way can be retried. Allowed whatever the license state, and on a
+	// that failed part-way can be retried. Allowed on a
 	// removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -42131,7 +42877,7 @@ type ClientWithResponsesInterface interface {
 	// stays, so the same name, version, release and architecture can never be uploaded
 	// again, and a purged package cannot be restored. The package must be removed first (a
 	// published package is a 409). Purging a purged package repeats the delete, so a purge
-	// that failed part-way can be retried. Allowed whatever the license state, and on a
+	// that failed part-way can be retried. Allowed on a
 	// removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -42147,8 +42893,7 @@ type ClientWithResponsesInterface interface {
 	// leaves the package out, a removed package never reaches a mirror, and the same
 	// name, version, release and architecture is tombstoned for good, whatever its epoch,
 	// so it cannot be uploaded again. The file is kept until it is purged, so the package
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A registry with tenant signing keeps serving its last signed repodata, which
+	// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 	// still lists the package, until the tenant signs the new snapshot (see
 	// `rpm/pending-repomd`); installing the package fails in between because its file is
 	// gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -42167,8 +42912,7 @@ type ClientWithResponsesInterface interface {
 	// leaves the package out, a removed package never reaches a mirror, and the same
 	// name, version, release and architecture is tombstoned for good, whatever its epoch,
 	// so it cannot be uploaded again. The file is kept until it is purged, so the package
-	// can be restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A registry with tenant signing keeps serving its last signed repodata, which
+	// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 	// still lists the package, until the tenant signs the new snapshot (see
 	// `rpm/pending-repomd`); installing the package fails in between because its file is
 	// gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -42184,8 +42928,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 	// package back within the registry's `retention_days` of its removal: the `.rpm` is
 	// served again, the next repodata snapshot lists it and its removal tombstone is
-	// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-	// license state. With tenant signing the repodata lists it again only once the
+	// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 	// tenant signs the new snapshot.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -42198,8 +42941,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 	// package back within the registry's `retention_days` of its removal: the `.rpm` is
 	// served again, the next repodata snapshot lists it and its removal tombstone is
-	// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-	// license state. With tenant signing the repodata lists it again only once the
+	// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 	// tenant signs the new snapshot.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -42222,8 +42964,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureWithResponse Upload the signature of a hosted RPM registry's pending repomd.xml
 	//
-	// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-	// registries for the organization. The body is the detached OpenPGP signature
+	// Requires the `admin` role on `tenant_id`. The body is the detached OpenPGP signature
 	// (armored or binary) of the pending repomd.xml. kurra verifies it against the
 	// public keys registered on the registry, never signs, and on success serves the
 	// repomd.xml with this signature, byte for byte, as repodata/repomd.xml.asc.
@@ -42242,7 +42983,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `rubygems:delete` permission on `tenant_id`. Soft-removes every
 	// published version of the gem, on every platform, as removing each one would. The gem
 	// keeps its name in the registry, so new versions can be pushed at once; the removed
-	// versions can never be pushed again. Not gated on the hosted-registry license.
+	// versions can never be pushed again.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42253,8 +42994,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 	// version of the gem, on every platform, as purging each one would. Every version must
-	// be removed first: a gem with a published version is a 409. Allowed whatever the
-	// license state.
+	// be removed first: a gem with a published version is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42270,7 +43010,7 @@ type ClientWithResponsesInterface interface {
 	// pushed again. The content is kept until it is purged, so the version can be restored
 	// within the registry's `retention_days`, which `gem yank` cannot do. A
 	// platform-specific gem is removed with the `platform` query parameter and leaves the
-	// other platforms of the version alone. Not gated on the hosted-registry license.
+	// other platforms of the version alone.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42284,8 +43024,7 @@ type ClientWithResponsesInterface interface {
 	// version still references the same content. A permanent purged tombstone stays, so the
 	// version can never be pushed again, and the version stays marked "-" in `versions`.
 	// The version must be removed first (a published version is a 409). Purging a purged
-	// version repeats the delete, so a purge that failed part-way can be retried. Allowed
-	// whatever the license state.
+	// version repeats the delete, so a purge that failed part-way can be retried.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42298,7 +43037,7 @@ type ClientWithResponsesInterface interface {
 	// back within the registry's `retention_days` of its removal, whether `gem yank` or an
 	// administrator removed it: it downloads again, appears in the info document and
 	// loses its "-" in `versions`, and its removal tombstone is cleared. A version past its
-	// retention, or purged, is a 409. Allowed whatever the license state.
+	// retention, or purged, is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42308,7 +43047,7 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithResponse List a registry's signing keys
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. Revoked keys are included
-	// with `revoked_at` set. Works whatever the license state.
+	// with `revoked_at` set.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42318,9 +43057,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithBodyWithResponse Register signing keys on a registry
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-	// verify what is uploaded to it, and a license that includes hosted registries is required; on
-	// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-	// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+	// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+	// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 	// form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 	// signatures against these keys and never holds private keys: a keyring containing private key
 	// material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -42328,6 +43066,17 @@ type ClientWithResponsesInterface interface {
 	// registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 	// With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 	// bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+	// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+	// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+	// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+	// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+	// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+	// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+	// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+	// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+	// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+	// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+	// `warnings` entry saying so.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42337,9 +43086,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithResponse Register signing keys on a registry
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-	// verify what is uploaded to it, and a license that includes hosted registries is required; on
-	// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-	// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+	// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+	// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 	// form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 	// signatures against these keys and never holds private keys: a keyring containing private key
 	// material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -42347,6 +43095,17 @@ type ClientWithResponsesInterface interface {
 	// registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 	// With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 	// bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+	// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+	// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+	// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+	// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+	// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+	// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+	// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+	// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+	// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+	// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+	// `warnings` entry saying so.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42356,8 +43115,8 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevokeWithResponse Revoke a signing key
 	//
 	// Requires the `registries:admin` permission on `tenant_id`. The key stays listed with
-	// `revoked_at` set and is no longer used to verify signatures. Works whatever the license
-	// state and the registry's state. Revoking twice is a 409.
+	// `revoked_at` set and is no longer used to verify signatures. Works whatever the
+	// registry's state. Revoking twice is a 409.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42366,8 +43125,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesWithBodyWithResponse Upload a Terraform module to a hosted registry
 	//
-	// Requires the `terraform:publish` permission on `tenant_id`, and a license
-	// that includes hosted registries for the organization. Every attempt, refused
+	// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 	// ones included, is audited. Multipart form: "namespace", "name", "system"
 	// (the module's target provider, such as "aws"), "version" (a semantic version, with
 	// or without a leading "v"; build metadata such as 1.0.0+build is kept for display
@@ -42393,8 +43151,8 @@ type ClientWithResponsesInterface interface {
 	// references the same content. A permanent purged tombstone stays, so the version can
 	// never be uploaded again, and a purged version cannot be restored. The content must
 	// be removed first (a published version is a 409). Purging purged content repeats the
-	// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-	// state, and on a removed registry.
+	// delete, so a purge that failed part-way can be retried. Allowed
+	// on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42409,8 +43167,8 @@ type ClientWithResponsesInterface interface {
 	// references the same content. A permanent purged tombstone stays, so the version can
 	// never be uploaded again, and a purged version cannot be restored. The content must
 	// be removed first (a published version is a 409). Purging purged content repeats the
-	// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-	// state, and on a removed registry.
+	// delete, so a purge that failed part-way can be retried. Allowed
+	// on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42427,7 +43185,7 @@ type ClientWithResponsesInterface interface {
 	// version cannot be uploaded again, with or without build metadata. The archive is
 	// kept until it is purged, so the version can be restored within the registry's
 	// `retention_days`. Removing every version keeps the module with the registry.
-	// Allowed whatever the license state. A configuration that already installed the
+	// A configuration that already installed the
 	// module keeps its `.terraform` copy and a lock file pins no module, so the next
 	// `terraform init` fails for a pinned version.
 	//
@@ -42446,7 +43204,7 @@ type ClientWithResponsesInterface interface {
 	// version cannot be uploaded again, with or without build metadata. The archive is
 	// kept until it is purged, so the version can be restored within the registry's
 	// `retention_days`. Removing every version keeps the module with the registry.
-	// Allowed whatever the license state. A configuration that already installed the
+	// A configuration that already installed the
 	// module keeps its `.terraform` copy and a lock file pins no module, so the next
 	// `terraform init` fails for a pinned version.
 	//
@@ -42460,7 +43218,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42472,7 +43230,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again and its removal tombstone is cleared. A version past its retention, or purged,
-	// is a 409. Allowed whatever the license state.
+	// is a 409.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42481,8 +43239,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersWithBodyWithResponse Upload a Terraform provider version to a hosted registry
 	//
-	// Requires the `terraform:publish` permission on `tenant_id`, and a license
-	// that includes hosted registries for the organization. Every attempt, refused
+	// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 	// ones included, is audited. Multipart form: "namespace", "type" (for example
 	// "random" for terraform-provider-random), "version" (a semantic version, with or
 	// without a leading "v"), "protocols" (optional, comma separated plugin protocol
@@ -42513,7 +43270,7 @@ type ClientWithResponsesInterface interface {
 	// stays, so the version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42529,7 +43286,7 @@ type ClientWithResponsesInterface interface {
 	// stays, so the version can never be uploaded again, and a purged version cannot be
 	// restored. The content must be removed first (a published version is a 409).
 	// Purging purged content repeats the delete, so a purge that failed part-way can be
-	// retried. Allowed whatever the license state, and on a removed registry.
+	// retried. Allowed on a removed registry.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42545,8 +43302,7 @@ type ClientWithResponsesInterface interface {
 	// including links already issued; a removed version never reaches a mirror. The
 	// provider and canonical version are tombstoned for good, so the same version cannot
 	// be uploaded again. The content is kept until it is purged, so the version can be
-	// restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A lock file that pins the version fails its next `terraform init` unless the
+	// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 	// provider is already in the plugin cache.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -42563,8 +43319,7 @@ type ClientWithResponsesInterface interface {
 	// including links already issued; a removed version never reaches a mirror. The
 	// provider and canonical version are tombstoned for good, so the same version cannot
 	// be uploaded again. The content is kept until it is purged, so the version can be
-	// restored within the registry's `retention_days`. Allowed whatever the license
-	// state. A lock file that pins the version fails its next `terraform init` unless the
+	// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 	// provider is already in the plugin cache.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -42577,7 +43332,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again with every platform and its removal tombstone is cleared. A version past its
-	// retention, or purged, is a 409. Allowed whatever the license state.
+	// retention, or purged, is a 409.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42589,7 +43344,7 @@ type ClientWithResponsesInterface interface {
 	// Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 	// back within the registry's `retention_days` of its removal: it is listed and served
 	// again with every platform and its removal tombstone is cleared. A version past its
-	// retention, or purged, is a 409. Allowed whatever the license state.
+	// retention, or purged, is a 409.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -42611,9 +43366,25 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/tombstones (the `GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesWithResponse(ctx context.Context, tenantId string, registryId string, params *GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse, error)
 
+	// DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse Release a registry hostname
+	//
+	// Requires the `registries:admin` permission on `tenant_id`. Stops a custom hostname of
+	// one of the tenant's registries serving, and frees its place against the registry's
+	// hostname limit. Clients still using it will fail to connect, pull, push or log in, so
+	// `confirm` must repeat the hostname or the request is a 422. The registry's primary
+	// hostname and its platform hostname (`<slug>.<registry base domain>`) cannot be released
+	// (409): make another hostname the primary first. A released hostname outside the registry
+	// base domain can be claimed by anyone who passes verification; one under it stays
+	// reserved to the tenant.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname} (the `DeleteApiV1TenantsTenantIdRegistryHostnamesHostname` operationId).
+	DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse(ctx context.Context, tenantId string, hostname string, params *DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse, error)
+
 	// GetApiV1TenantsTenantIdRolesWithResponse List a tenant's roles
 	//
-	// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission.
+	// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission. Available at every license tier; creating custom roles is an enterprise feature.
 	// Each role carries `member_count` and `token_count` (this tenant's users and tokens holding it).
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -42959,8 +43730,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1TenantsTenantIdShadowOverridesWithResponse Remove a guardrail override
 	//
-	// Requires the `registries:admin` permission on `tenant_id`. Allowed whatever the license
-	// state. The name is probed again at its next publish or reservation; names already
+	// Requires the `registries:admin` permission on `tenant_id`. The name is probed again at its next publish or reservation; names already
 	// published stay published.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -42979,8 +43749,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdShadowOverridesWithBodyWithResponse Override the public-name guardrail for a name
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+	// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 	// with a 409 when one of the tenant's mirrors already serves a public package of that
 	// name, because every mirror of the tenant would refuse it from then on. Recording an
 	// override for the exact name accepts that: later publishes and reservations of the name
@@ -42994,8 +43763,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutApiV1TenantsTenantIdShadowOverridesWithResponse Override the public-name guardrail for a name
 	//
-	// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-	// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+	// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 	// with a 409 when one of the tenant's mirrors already serves a public package of that
 	// name, because every mirror of the tenant would refuse it from then on. Recording an
 	// override for the exact name accepts that: later publishes and reservations of the name
@@ -43024,7 +43792,9 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1TenantsTenantIdUpstreamCredentialsWithBodyWithResponse Create an upstream credential
 	//
 	// Requires the `credentials:write` permission on `tenant_id`. The secret is
-	// write-only: never echoed back, here or by any other endpoint.
+	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43034,7 +43804,9 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1TenantsTenantIdUpstreamCredentialsWithResponse Create an upstream credential
 	//
 	// Requires the `credentials:write` permission on `tenant_id`. The secret is
-	// write-only: never echoed back, here or by any other endpoint.
+	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43068,7 +43840,10 @@ type ClientWithResponsesInterface interface {
 	// Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 	// change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 	// edit does not). Registries referencing the credential pick up the new secret on their
-	// next upstream fetch.
+	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+	// in any state would be left outside the new list.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43080,7 +43855,10 @@ type ClientWithResponsesInterface interface {
 	// Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 	// change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 	// edit does not). Registries referencing the credential pick up the new secret on their
-	// next upstream fetch.
+	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+	// in any state would be left outside the new list.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43160,7 +43938,7 @@ type ClientWithResponsesInterface interface {
 	// include permissions the caller does not hold (403 `permission_escalation`; holders
 	// of the system admin role may grant any role). A person who is not yet a member of
 	// any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-	// organization's member limit (`max_members`, unlimited when unset) is reached.
+	// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43177,7 +43955,7 @@ type ClientWithResponsesInterface interface {
 	// include permissions the caller does not hold (403 `permission_escalation`; holders
 	// of the system admin role may grant any role). A person who is not yet a member of
 	// any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-	// organization's member limit (`max_members`, unlimited when unset) is reached.
+	// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43195,7 +43973,8 @@ type ClientWithResponsesInterface interface {
 	// role has permissions the caller lacks cannot be removed (403 `permission_escalation`,
 	// system admin exempt). The removal now also revokes, in the same transaction, the
 	// member's browser sessions and API tokens in this tenant (never another tenant's);
-	// the audit event records how many of each.
+	// the audit event records how many of each. Pending invites the user issued in this
+	// tenant are withdrawn as well.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -43214,6 +43993,8 @@ type ClientWithResponsesInterface interface {
 	// effect immediately: sessions resolve the role from the membership on every request,
 	// and the member's API tokens in this tenant that carry permissions the new role does
 	// not grant are revoked in the same transaction (the count is in the audit event).
+	// A pending invite the member issued is withdrawn when it is moved to a role that no
+	// longer covers the invite's role.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43232,6 +44013,8 @@ type ClientWithResponsesInterface interface {
 	// effect immediately: sessions resolve the role from the membership on every request,
 	// and the member's API tokens in this tenant that carry permissions the new role does
 	// not grant are revoked in the same transaction (the count is in the audit event).
+	// A pending invite the member issued is withdrawn when it is moved to a role that no
+	// longer covers the invite's role.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43378,8 +44161,7 @@ type ClientWithResponsesInterface interface {
 	// '_', a letter first, at most 64 characters, not reserved) and the version a
 	// semantic version. '-' and '_' are the same character and case is folded when
 	// comparing names, so Foo_Bar and foo-bar are one crate. Publishing a version again,
-	// in any spelling that differs only by build metadata, answers 409. The hosted-registry
-	// license is required; a mirror answers 405. With strict mode on (the default) the
+	// in any spelling that differs only by build metadata, answers 409. A mirror answers 405. With strict mode on (the default) the
 	// crate name must be covered by one of the registry's reservations, or the publish is a
 	// 403. The first publish of a name the tenant's hosted registries have not recorded is
 	// checked against the tenant's Cargo mirrors: when one serves the crate the publish is a
@@ -43414,8 +44196,7 @@ type ClientWithResponsesInterface interface {
 
 	// PutCargoSlugApiV1CratesCrateVersionUnyankWithResponse cargo unyank
 	//
-	// Clears a version's yanked flag. Needs the cargo:delete permission and is not
-	// gated by the license. A version an administrator removed answers 404.
+	// Clears a version's yanked flag. Needs the cargo:delete permission. A version an administrator removed answers 404.
 	// https://doc.rust-lang.org/cargo/reference/registry-web-api.html#unyank
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -43427,7 +44208,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Marks a version yanked: it stays downloadable and listed in the index with
 	// yanked set, so existing lockfiles keep building and new resolution skips it.
-	// Reversible with unyank, never removed or purged, and not gated by the license.
+	// Reversible with unyank, never removed or purged.
 	// Needs the cargo:delete permission. Yanking a yanked version answers ok. A version
 	// an administrator removed answers 404.
 	// https://doc.rust-lang.org/cargo/reference/registry-web-api.html#yank
@@ -43537,7 +44318,8 @@ type ClientWithResponsesInterface interface {
 	// of the organisation, or ever published to one by the tenant, is a 403 on a
 	// mirror (not a 404, which would let a GOPROXY list fall through to the next
 	// entry), also when a copy is cached; golang.org/toolchain is never denied. A
-	// mirror proxies the checksum databases sum.golang.org and
+	// mirror proxies the .info of a version query (a branch, a commit id) live and
+	// never stores it. A mirror proxies the checksum databases sum.golang.org and
 	// sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 	// tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 	// Basic (netrc, any user name) credentials.
@@ -43563,7 +44345,8 @@ type ClientWithResponsesInterface interface {
 	// of the organisation, or ever published to one by the tenant, is a 403 on a
 	// mirror (not a 404, which would let a GOPROXY list fall through to the next
 	// entry), also when a copy is cached; golang.org/toolchain is never denied. A
-	// mirror proxies the checksum databases sum.golang.org and
+	// mirror proxies the .info of a version query (a branch, a commit id) live and
+	// never stores it. A mirror proxies the checksum databases sum.golang.org and
 	// sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 	// tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 	// Basic (netrc, any user name) credentials.
@@ -43582,7 +44365,7 @@ type ClientWithResponsesInterface interface {
 
 	// PostHelmSlugApiChartsWithBodyWithResponse Upload a chart to a hosted Helm registry (ChartMuseum API)
 	//
-	// Requires the `helm:publish` permission and a license that includes hosted registries.
+	// Requires the `helm:publish` permission.
 	// A multipart form with the chart archive in `chart` and an optional `.prov` file in
 	// `prov`. The chart name must be a valid OCI repository name (lowercase), else 422; a
 	// chart name lives in one repository of the registry, fixed by its first push. A
@@ -43599,8 +44382,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `helm:delete` permission. Removes the chart version as an administrator's
 	// removal does (see the admin API): it answers 404 at once, can be restored within the
-	// registry's retention, and cannot be published again until restored. Allowed whatever
-	// the license state.
+	// registry's retention, and cannot be published again until restored.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -43706,8 +44488,7 @@ type ClientWithResponsesInterface interface {
 	// decides whether release or snapshot versions are accepted, and its signature
 	// policy whether a version needs verified signatures before it becomes available.
 	// A request without a valid token gets 401 with a Basic challenge. The token
-	// needs the maven:publish permission (403 otherwise) and the hosted-registry
-	// license is required; a mirror answers 405. Every attempt is audited: each file
+	// needs the maven:publish permission (403 otherwise); a mirror answers 405. Every attempt is audited: each file
 	// stored (and one found already stored), the version becoming available, and each
 	// refusal with the coordinates it named and the reason given. With strict mode on
 	// (the default) the groupId must be covered by one of the registry's reservations,
@@ -43884,8 +44665,8 @@ type ClientWithResponsesInterface interface {
 	// true duplicate answers 409, because `--skip-duplicate` treats every 409 as
 	// success: a version that was removed earlier answers 403, a push of the same
 	// version in flight answers 503 with Retry-After. A symbol package (.snupkg) is
-	// refused with 501 and nothing is stored. Needs the nuget:publish permission
-	// and the hosted-registry license; a mirror answers 405. The token is sent as
+	// refused with 501 and nothing is stored. Needs the nuget:publish permission;
+	// a mirror answers 405. The token is sent as
 	// X-NuGet-ApiKey, as the Basic password after a challenge, or as a Bearer
 	// token. Every attempt is audited. With strict mode on (the default) the id
 	// must be covered by one of the registry's reservations, or the push is a 403.
@@ -43909,8 +44690,8 @@ type ClientWithResponsesInterface interface {
 	// and autocomplete. The id and version are matched as NuGet matches them, so
 	// the client's spelling does not matter. Unlisting a version that is unlisted
 	// answers 204 and changes nothing. It is not a removal: it is reversible with a
-	// relist and nothing is deleted or purged. Needs the nuget:delete permission and
-	// is not gated by the license; a mirror answers 405. Every attempt is audited.
+	// relist and nothing is deleted or purged. Needs the nuget:delete permission; a
+	// mirror answers 405. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/package-publish-resource#delete-a-package
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -43921,8 +44702,7 @@ type ClientWithResponsesInterface interface {
 	// PostNugetSlugV3PushIdVersionWithResponse nuget relist
 	//
 	// Lists a version again. Succeeds when the version is already listed. Needs the
-	// nuget:delete permission and is not gated by the license; a mirror answers
-	// 405. Every attempt is audited.
+	// nuget:delete permission; a mirror answers 405. Every attempt is audited.
 	// https://learn.microsoft.com/nuget/api/package-publish-resource#relist-a-package
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -44184,10 +44964,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// On a mirror registry, a cache-through fetch of an immutable package file (or its
 	// `.metadata` core metadata) from the host named in the rewritten index url:
-	// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-	// host or a host its own index for the project names is served. The file name must
-	// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-	// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+	// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+	// writes it. A file not yet cached is fetched only when the project's own index lists
+	// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+	// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+	// project in the path and state a version the name can be read from (404 otherwise),
+	// and a name reserved by a hosted registry, or any other project the file name can
+	// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 	// uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 	// a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 	// carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -44203,10 +44986,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// On a mirror registry, a cache-through fetch of an immutable package file (or its
 	// `.metadata` core metadata) from the host named in the rewritten index url:
-	// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-	// host or a host its own index for the project names is served. The file name must
-	// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-	// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+	// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+	// writes it. A file not yet cached is fetched only when the project's own index lists
+	// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+	// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+	// project in the path and state a version the name can be read from (404 otherwise),
+	// and a name reserved by a hosted registry, or any other project the file name can
+	// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 	// uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 	// a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 	// carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -44237,7 +45023,7 @@ type ClientWithResponsesInterface interface {
 	// blake2_256_digest is required and must match. Uploading the same file again
 	// answers 200; a different file with the same name answers 400, a claim held by
 	// another upload of the same file 503 with Retry-After, and a removed filename 400.
-	// The hosted-registry license is required; a mirror answers 405. With strict mode
+	// A mirror answers 405. With strict mode
 	// on (the default) the project name must be covered by one of the registry's
 	// reservations, or the upload is a 403. The first upload of a name no mirror of the
 	// tenant has been told about is checked against the tenant's PyPI mirrors: when one
@@ -44310,6 +45096,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with HEAD /pypi/{slug}/simple/{name}/ (the `HeadPypiSlugSimpleName` operationId).
 	HeadPypiSlugSimpleNameWithResponse(ctx context.Context, slug string, name string, reqEditors ...RequestEditorFn) (*HeadPypiSlugSimpleNameResponse, error)
+
+	// GetReadyzWithResponse Readiness check
+	//
+	// 200 while the instance accepts traffic; 503 while it is shutting down or its database does not answer.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /readyz (the `GetReadyz` operationId).
+	GetReadyzWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetReadyzResponse, error)
 
 	// GetRpmSlugPathWithResponse yum/dnf repository protocol
 	//
@@ -44389,8 +45184,8 @@ type ClientWithResponsesInterface interface {
 	// rubygems.org accepts (ASCII letters, digits, '-', '_' and '.', at least one
 	// letter, at most 255 characters) and the version a gem version; names compare
 	// case-insensitively. Pushing a version again, in any spelling that has the same
-	// canonical version for the platform (1.0 and 1.0.0), answers 409. The
-	// hosted-registry license is required; a mirror answers 405. With strict mode on
+	// canonical version for the platform (1.0 and 1.0.0), answers 409. A
+	// mirror answers 405. With strict mode on
 	// (the default) the gem name must be covered by one of the registry's reservations,
 	// or the push is a 403. The first push of a name the tenant's hosted registries have
 	// not recorded is checked against the tenant's RubyGems mirrors: when one serves the
@@ -44408,7 +45203,7 @@ type ClientWithResponsesInterface interface {
 	// Removes a version, as yank does on rubygems.org: it leaves the info document,
 	// is marked with a "-" in versions and its .gem answers 404 at once. There is no
 	// unyank, and the version can never be pushed again. Needs the rubygems:delete
-	// permission and is not gated by the license. Parameters come from the query or a
+	// permission. Parameters come from the query or a
 	// form body; a second yank of the version answers 422.
 	// https://guides.rubygems.org/rubygems-org-api/
 	//
@@ -44422,7 +45217,7 @@ type ClientWithResponsesInterface interface {
 	// Removes a version, as yank does on rubygems.org: it leaves the info document,
 	// is marked with a "-" in versions and its .gem answers 404 at once. There is no
 	// unyank, and the version can never be pushed again. Needs the rubygems:delete
-	// permission and is not gated by the license. Parameters come from the query or a
+	// permission. Parameters come from the query or a
 	// form body; a second yank of the version answers 422.
 	// https://guides.rubygems.org/rubygems-org-api/
 	//
@@ -44675,8 +45470,7 @@ type ClientWithResponsesInterface interface {
 	// Served on a hosted Docker or Helm registry hostname, never on kurra's own primary host.
 	// Removes the repository's link to the blob; other repositories keep theirs. Refused
 	// with 409 `DENIED` while a manifest of the repository still names the blob, so delete
-	// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm) but not the
-	// hosted-registry license.
+	// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -44704,8 +45498,7 @@ type ClientWithResponsesInterface interface {
 	// registry a tag removes only the tag; on a Helm registry a tag removes the chart version
 	// (Helm has no other way to remove), with every manifest it was pushed as, and the version
 	// cannot be published again until an administrator restores it. Needs `oci:delete` (Docker)
-	// or `helm:delete` (Helm) but not the hosted-registry license. A mirror answers 405
-	// `UNSUPPORTED`.
+	// or `helm:delete` (Helm). A mirror answers 405 `UNSUPPORTED`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -44726,9 +45519,8 @@ type ClientWithResponsesInterface interface {
 	// PutV2NameManifestsReferenceWithBodyWithResponse Push a manifest or image index
 	//
 	// Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-	// and the hosted-registry license; every blob and child manifest the manifest names
-	// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+	// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 	// the chart name must be the last component of the repository, the tag must be the
 	// chart version (`+` written as `_`), a published version is immutable (the same chart
 	// again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -44743,9 +45535,8 @@ type ClientWithResponsesInterface interface {
 	// PutV2NameManifestsReferenceWithResponse Push a manifest or image index
 	//
 	// Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-	// and the hosted-registry license; every blob and child manifest the manifest names
-	// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+	// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+	// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 	// the chart name must be the last component of the repository, the tag must be the
 	// chart version (`+` written as `_`), a published version is immutable (the same chart
 	// again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -44995,6 +45786,8 @@ type GetApiV1MeActivityResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
 }
@@ -45010,6 +45803,11 @@ func (r GetApiV1MeActivityResponse) GetJSON200() *struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetApiV1MeActivityResponse) GetJSON400() *ApiErrorResponse {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1MeActivityResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -45422,6 +46220,8 @@ type GetApiV1MeTokensResponse struct {
 	JSON200 *struct {
 		Data *[]MyToken `json:"data,omitempty"`
 	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
 }
@@ -45431,6 +46231,11 @@ func (r GetApiV1MeTokensResponse) GetJSON200() *struct {
 	Data *[]MyToken `json:"data,omitempty"`
 } {
 	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1MeTokensResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -45539,10 +46344,17 @@ func (r PostApiV1MeTokensResponse) ContentType() string {
 type DeleteApiV1MeTokensTokenIdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteApiV1MeTokensTokenIdResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -45594,6 +46406,8 @@ type GetApiV1OrganizationsResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
 }
@@ -45609,6 +46423,11 @@ func (r GetApiV1OrganizationsResponse) GetJSON200() *struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetApiV1OrganizationsResponse) GetJSON400() *ApiErrorResponse {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1OrganizationsResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -48250,6 +49069,8 @@ type PostApiV1OrganizationsOrgIdTenantsResponse struct {
 	JSON422 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ApiErrorResponse
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -48280,6 +49101,11 @@ func (r PostApiV1OrganizationsOrgIdTenantsResponse) GetJSON422() *ApiErrorRespon
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r PostApiV1OrganizationsOrgIdTenantsResponse) GetJSON500() *ApiErrorResponse {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostApiV1OrganizationsOrgIdTenantsResponse) GetJSON503() *ApiErrorResponse {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -48321,6 +49147,8 @@ type GetApiV1OrganizationsOrgIdTenantsMineResponse struct {
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
 }
@@ -48336,6 +49164,11 @@ func (r GetApiV1OrganizationsOrgIdTenantsMineResponse) GetJSON200() *struct {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r GetApiV1OrganizationsOrgIdTenantsMineResponse) GetJSON400() *ApiErrorResponse {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1OrganizationsOrgIdTenantsMineResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -48677,6 +49510,8 @@ type PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse struct {
 	JSON422 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ApiErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -48707,6 +49542,11 @@ func (r PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse) GetJSON422() 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse) GetJSON500() *ApiErrorResponse {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse) GetJSON503() *ApiErrorResponse {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -48749,6 +49589,10 @@ type PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse struct {
 	JSON401 *ApiErrorResponse
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *ApiErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ApiErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
 }
@@ -48771,6 +49615,16 @@ func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON401(
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
 func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON403() *ApiErrorResponse {
 	return r.JSON403
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON413() *ApiErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON429() *ApiErrorResponse {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -51301,8 +52155,12 @@ type PostApiV1TenantsTenantIdRegistriesResponse struct {
 	JSON409 *ApiErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ApiErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ApiErrorResponse
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -51330,9 +52188,19 @@ func (r PostApiV1TenantsTenantIdRegistriesResponse) GetJSON422() *ApiErrorRespon
 	return r.JSON422
 }
 
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PostApiV1TenantsTenantIdRegistriesResponse) GetJSON429() *ApiErrorResponse {
+	return r.JSON429
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r PostApiV1TenantsTenantIdRegistriesResponse) GetJSON500() *ApiErrorResponse {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostApiV1TenantsTenantIdRegistriesResponse) GetJSON503() *ApiErrorResponse {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -51494,6 +52362,8 @@ type PatchApiV1TenantsTenantIdRegistriesRegistryIdResponse struct {
 	JSON404 *ApiErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ApiErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
 }
@@ -51521,6 +52391,11 @@ func (r PatchApiV1TenantsTenantIdRegistriesRegistryIdResponse) GetJSON404() *Api
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r PatchApiV1TenantsTenantIdRegistriesRegistryIdResponse) GetJSON422() *ApiErrorResponse {
 	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PatchApiV1TenantsTenantIdRegistriesRegistryIdResponse) GetJSON429() *ApiErrorResponse {
+	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -52368,8 +53243,6 @@ type PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPen
 	JSON200 *map[string]interface{}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *ApiErrorResponse
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -52388,11 +53261,6 @@ func (r PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArch
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPendingIndexSignatureResponse) GetJSON400() *ApiErrorResponse {
 	return r.JSON400
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPendingIndexSignatureResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -52872,8 +53740,6 @@ type PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSign
 	JSON200 *map[string]interface{}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *ApiErrorResponse
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -52892,11 +53758,6 @@ func (r PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseS
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSignatureResponse) GetJSON400() *ApiErrorResponse {
 	return r.JSON400
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSignatureResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -56556,6 +57417,8 @@ type PostApiV1TenantsTenantIdRegistriesRegistryIdRestoreResponse struct {
 	JSON409 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ApiErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ApiErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -56581,6 +57444,11 @@ func (r PostApiV1TenantsTenantIdRegistriesRegistryIdRestoreResponse) GetJSON409(
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r PostApiV1TenantsTenantIdRegistriesRegistryIdRestoreResponse) GetJSON500() *ApiErrorResponse {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostApiV1TenantsTenantIdRegistriesRegistryIdRestoreResponse) GetJSON503() *ApiErrorResponse {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -57004,8 +57872,6 @@ type PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureRespons
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *map[string]interface{}
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *ApiErrorResponse
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -57019,11 +57885,6 @@ type PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureRespons
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureResponse) GetJSON200() *map[string]interface{} {
 	return r.JSON200
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -57498,7 +58359,8 @@ type PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *struct {
-		Data *[]RegistrySigningKey `json:"data,omitempty"`
+		Data     *[]RegistrySigningKey `json:"data,omitempty"`
+		Warnings *[]string             `json:"warnings,omitempty"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ApiErrorResponse
@@ -57516,7 +58378,8 @@ type PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysResponse struct {
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysResponse) GetJSON201() *struct {
-	Data *[]RegistrySigningKey `json:"data,omitempty"`
+	Data     *[]RegistrySigningKey `json:"data,omitempty"`
+	Warnings *[]string             `json:"warnings,omitempty"`
 } {
 	return r.JSON201
 }
@@ -58375,6 +59238,40 @@ func (r GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse) StatusCod
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -62550,6 +63447,7 @@ type GetOauthGithubOnboardingResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
 		AvatarUrl             *string            `json:"avatar_url,omitempty"`
+		CanCreateOrganization *bool              `json:"can_create_organization,omitempty"`
 		HasExistingMembership *bool              `json:"has_existing_membership,omitempty"`
 		Login                 *string            `json:"login,omitempty"`
 		Name                  *string            `json:"name,omitempty"`
@@ -62562,6 +63460,7 @@ type GetOauthGithubOnboardingResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetOauthGithubOnboardingResponse) GetJSON200() *struct {
 	AvatarUrl             *string            `json:"avatar_url,omitempty"`
+	CanCreateOrganization *bool              `json:"can_create_organization,omitempty"`
 	HasExistingMembership *bool              `json:"has_existing_membership,omitempty"`
 	Login                 *string            `json:"login,omitempty"`
 	Name                  *string            `json:"name,omitempty"`
@@ -62685,6 +63584,8 @@ type PostOauthGithubOnboardingAcceptInviteResponse struct {
 	JSON404 *ApiErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -62712,6 +63613,11 @@ func (r PostOauthGithubOnboardingAcceptInviteResponse) GetJSON404() *ApiErrorRes
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r PostOauthGithubOnboardingAcceptInviteResponse) GetJSON422() *ApiErrorResponse {
 	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostOauthGithubOnboardingAcceptInviteResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -62890,6 +63796,8 @@ type PostOauthGithubSelectOrganizationNewOrganizationResponse struct {
 	}
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -62902,6 +63810,11 @@ func (r PostOauthGithubSelectOrganizationNewOrganizationResponse) GetJSON200() *
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r PostOauthGithubSelectOrganizationNewOrganizationResponse) GetJSON422() *ApiErrorResponse {
 	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostOauthGithubSelectOrganizationNewOrganizationResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -63398,6 +64311,54 @@ func (r HeadPypiSlugSimpleNameResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HeadPypiSlugSimpleNameResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetReadyzResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]interface{}
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *map[string]interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReadyzResponse) GetJSON200() *map[string]interface{} {
+	return r.JSON200
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetReadyzResponse) GetJSON503() *map[string]interface{} {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReadyzResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReadyzResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReadyzResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReadyzResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -64549,7 +65510,8 @@ func (c *ClientWithResponses) GetApiV1DeliveryCapabilitiesWithResponse(ctx conte
 //
 // Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 // registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
-// are created under (empty when the deployment has none), and the scheme clients use to reach those.
+// are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
+// custom hostname outside that domain is verified (`cname` or `off`).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -64584,7 +65546,7 @@ func (c *ClientWithResponses) GetApiV1MeWithResponse(ctx context.Context, reqEdi
 
 // GetApiV1MeActivityWithResponse List my own recent activity
 //
-// Available to any authenticated principal, any role: never anyone
+// Browser session only, any role (403 for a bearer token): never anyone
 // else's activity, regardless of whether the caller separately holds the
 // `audit:read` permission. Aggregates across every tenant of the caller's
 // own organization where they have an account. Newest first. Events carry no
@@ -64605,8 +65567,8 @@ func (c *ClientWithResponses) GetApiV1MeActivityWithResponse(ctx context.Context
 //
 // Live (unconsumed, unexpired) invites addressed to the GitHub login linked to
 // the caller's account, across organizations, minus tenants the caller already
-// belongs to. Empty when the account has no GitHub identity. Available to any
-// authenticated principal, any role.
+// belongs to. Empty when the account has no GitHub identity. Browser session
+// only, any role.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -64674,7 +65636,7 @@ func (c *ClientWithResponses) PostApiV1MeOrganizationsOnboardingTokenWithRespons
 
 // DeleteApiV1MeSessionsWithResponse Log out my other sessions
 //
-// Available to any authenticated principal, any role. Never ends the
+// Browser session only, any role (403 for a bearer token). Never ends the
 // session making this very request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -64690,7 +65652,7 @@ func (c *ClientWithResponses) DeleteApiV1MeSessionsWithResponse(ctx context.Cont
 
 // GetApiV1MeSessionsWithResponse List my active sessions
 //
-// Available to any authenticated principal, any role.
+// Browser session only, any role (403 for a bearer token).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -64705,7 +65667,7 @@ func (c *ClientWithResponses) GetApiV1MeSessionsWithResponse(ctx context.Context
 
 // DeleteApiV1MeSessionsSessionIdWithResponse Log out one of my other sessions
 //
-// Available to any authenticated principal, any role. 403s for the
+// Browser session only, any role (403 for a bearer token). 403s for the
 // caller's own current session. Use the ordinary sign-out flow for that.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -64721,7 +65683,8 @@ func (c *ClientWithResponses) DeleteApiV1MeSessionsSessionIdWithResponse(ctx con
 
 // GetApiV1MeTokensWithResponse List my personal API tokens
 //
-// Available to any authenticated principal, any role: never any other
+// A browser session of any role, or a bearer token holding
+// `tokens:self` (403 otherwise): never any other
 // user's tokens, whatever the caller's role. Aggregates across
 // every tenant of the caller's own organization where they have an
 // account, not just their current tenant.
@@ -64754,6 +65717,7 @@ func (c *ClientWithResponses) GetApiV1MeTokensWithResponse(ctx context.Context, 
 // 90 days, or the effective token_max_lifetime_days when that is shorter;
 // expires_in_days sets it, up to that maximum when one is set (422 above it);
 // never_expires gives a token that does not expire, only while no maximum is set.
+// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -64783,6 +65747,7 @@ func (c *ClientWithResponses) PostApiV1MeTokensWithBodyWithResponse(ctx context.
 // 90 days, or the effective token_max_lifetime_days when that is shorter;
 // expires_in_days sets it, up to that maximum when one is set (422 above it);
 // never_expires gives a token that does not expire, only while no maximum is set.
+// `name` is required and may not be `bootstrap-admin`, which is reserved (any case).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -64797,7 +65762,9 @@ func (c *ClientWithResponses) PostApiV1MeTokensWithResponse(ctx context.Context,
 
 // DeleteApiV1MeTokensTokenIdWithResponse Revoke one of my personal API tokens
 //
-// Available to any authenticated principal, any role: 404s for a
+// A browser session of any role, or a bearer token holding
+// `tokens:self`; any bearer token may revoke the token it is
+// using (403 otherwise). 404s for a
 // `token_id` that isn't one of the caller's own, in any tenant of their
 // own organization.
 //
@@ -64815,10 +65782,9 @@ func (c *ClientWithResponses) DeleteApiV1MeTokensTokenIdWithResponse(ctx context
 // GetApiV1OrganizationsWithResponse List my organizations
 //
 // Returns every organization the caller belongs to, via any of their tenant
-// memberships. Available to any authenticated caller, no specific permission
-// required. An API token that isn't tied to a specific user account (for
-// example, the initial bootstrap admin token) has no memberships to
-// enumerate, so this returns just its own organization instead of an empty list.
+// memberships. For the signed-in person only: a browser session, no specific
+// permission required, and a bearer token is refused.
+// Organization `settings` are never included: read them with `org_settings:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -64834,6 +65800,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsWithResponse(ctx context.Cont
 // GetApiV1OrganizationsOrgIdWithResponse Get an organization
 //
 // Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -64850,6 +65817,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdWithResponse(ctx context
 //
 // Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 // The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -64866,6 +65834,7 @@ func (c *ClientWithResponses) PutApiV1OrganizationsOrgIdWithBodyWithResponse(ctx
 //
 // Requires the `organizations:write` permission on `org_id`, held by the owner organization role.
 // The name is trimmed and must be 1 to 80 characters. The change is audited with the old and new name.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65033,8 +66002,9 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdBillingSubscriptionWithR
 // GetApiV1OrganizationsOrgIdEntitlementsWithResponse Get an organization's entitlements
 //
 // Requires the `entitlements:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
-// `max_members` is the effective member (seat) limit, 0 meaning unlimited, and `member_count` the seats in use
-// (members plus live invites).
+// `max_tenants`, `max_mirrors`, `max_hosted_registries`, `max_registry_hostnames` and `max_members` are the effective
+// limits: the license's value when it sets one, else the open-source ceiling, 0 meaning unlimited. `member_count` is
+// the seats in use (members plus live invites).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65258,8 +66228,7 @@ func (c *ClientWithResponses) DeleteApiV1OrganizationsOrgIdMembershipsUserIdWith
 //
 // Requires the `network_allowlist:read` permission on `org_id`, held by the owner and auditor organization roles.
 // Entries are oldest first (ties by id). An organization holds at most `meta.limit` entries, so the list is
-// returned whole: `meta.total` is the number of entries. Readable whether or not the plan is licensed, so
-// entries added earlier stay visible; they are only enforced while licensed.
+// returned whole: `meta.total` is the number of entries.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65274,8 +66243,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdNetworkAllowlistWithResp
 
 // PostApiV1OrganizationsOrgIdNetworkAllowlistWithBodyWithResponse Add a private-network allowlist entry
 //
-// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-// organization to be licensed for the private network allowlist (403 otherwise).
+// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 // `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 // (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 // private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -65295,8 +66263,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdNetworkAllowlistWithBod
 
 // PostApiV1OrganizationsOrgIdNetworkAllowlistWithResponse Add a private-network allowlist entry
 //
-// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-// organization to be licensed for the private network allowlist (403 otherwise).
+// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 // `prefix` is a CIDR (e.g. "10.20.0.0/16", a bare IP becoming /32 or /128) or a hostname pattern
 // (e.g. "artifactory.internal.corp" or "*.internal.corp"). A CIDR must be entirely within a
 // private or link-local range (so "0.0.0.0/0" is refused) and can never include a
@@ -65316,8 +66283,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdNetworkAllowlistWithRes
 
 // DeleteApiV1OrganizationsOrgIdNetworkAllowlistEntryIdWithResponse Remove a private-network allowlist entry
 //
-// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role, and the
-// organization to be licensed for the private network allowlist (403 otherwise).
+// Requires the `network_allowlist:write` permission on `org_id`, held by the owner organization role.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65550,7 +66516,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnection
 
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBodyWithResponse Update an SSO connection
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 // Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -65566,7 +66532,7 @@ func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdSsoConnectionsConnecti
 
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse Update an SSO connection
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
 // Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -65583,6 +66549,7 @@ func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdSsoConnectionsConnecti
 // PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBodyWithResponse Preview what a sign-in would receive
 //
 // Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65598,6 +66565,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectio
 // PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse Preview what a sign-in would receive
 //
 // Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
+// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65705,6 +66673,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectio
 // GetApiV1OrganizationsOrgIdTenantsWithResponse List an organization's tenants
 //
 // Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+// Each tenant's `settings` is included only for a caller holding `org_settings:read`.
 // Each tenant carries `member_count` (distinct people with an account in it), `registry_count` (registries that are not removed) and `token_count` (tokens that are neither revoked nor expired), computed in one grouped query. `meta.total` is the number of tenants the request lists across all pages. Older servers omit the counts and `meta.total`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -65722,6 +66691,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdTenantsWithResponse(ctx 
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Creating an organization itself isn't self-serve.
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 // `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
@@ -65740,6 +66710,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsWithBodyWithResp
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Creating an organization itself isn't self-serve.
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
 // `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
@@ -65759,6 +66730,8 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsWithResponse(ctx
 // Returns every tenant of `org_id` (any organization, not only the caller's
 // current one) where the caller's own email has an account: the set they
 // can switch their session into via POST /api/v1/tenants/{tenant_id}/sessions.
+// For the signed-in person only: a bearer token is refused.
+// Tenant `settings` are never included: read them with `settings:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65792,6 +66765,7 @@ func (c *ClientWithResponses) DeleteApiV1OrganizationsOrgIdTenantsTenantIdWithRe
 // PutApiV1OrganizationsOrgIdTenantsTenantIdWithBodyWithResponse Rename a tenant within an organization
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65807,6 +66781,7 @@ func (c *ClientWithResponses) PutApiV1OrganizationsOrgIdTenantsTenantIdWithBodyW
 // PutApiV1OrganizationsOrgIdTenantsTenantIdWithResponse Rename a tenant within an organization
 //
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
+// `settings` is included only for a caller holding `org_settings:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65876,6 +66851,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsTenantIdPurgeWit
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 // Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -65894,6 +66870,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreW
 // Requires the `org_tenants:write` permission on `org_id`, held by the owner organization role.
 // Brings a soft-deleted tenant back with its registries, artifacts and settings. Deleted tenants are kept until they are purged, however long that is, and a deleted tenant keeps its slug, so a restore never fails on it.
 // Access is not restored: every token and session of the tenant is revoked and every membership and pending invite removed, so access must be granted again (optionally to the caller with `grant_creator`, which follows the create rules; on failure the tenant stays deleted).
+// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // Restoring counts against the organization's tenant limit (403 quota_exceeded). 404 for a tenant that does not exist, belongs to another organization or is not deleted; 409 conflict when a purge of the tenant has started: it can no longer be restored, repeat the purge to finish it.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -65918,8 +66895,11 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreW
 // live role and stops working when the principal is disabled or deleted. The lifetime is
 // the organization's workload-identity token TTL. Refused (403, audited) when the
 // principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+// endpoint is rate limited per client address and per organization.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -65943,8 +66923,11 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityExchang
 // live role and stops working when the principal is disabled or deleted. The lifetime is
 // the organization's workload-identity token TTL. Refused (403, audited) when the
 // principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization.
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
+// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
+// endpoint is rate limited per client address and per organization.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66166,6 +67149,7 @@ func (c *ClientWithResponses) GetApiV1PermissionsWithResponse(ctx context.Contex
 // GetApiV1TenantsTenantIdWithResponse Get a tenant
 //
 // Requires the `tenants:read` permission on `tenant_id`.
+// `settings` is included only for a caller holding `settings:read`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66181,6 +67165,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdWithResponse(ctx context.Co
 // PutApiV1TenantsTenantIdWithBodyWithResponse Rename a tenant
 //
 // Requires the `admin` role.
+// `settings` is included only for a caller holding `settings:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66196,6 +67181,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdWithBodyWithResponse(ctx co
 // PutApiV1TenantsTenantIdWithResponse Rename a tenant
 //
 // Requires the `admin` role.
+// `settings` is included only for a caller holding `settings:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66276,7 +67262,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdArtifactsGovernanceWithResp
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceWithBodyWithResponse Denylist, isolate, or allow an artifact
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66291,7 +67277,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdArtifactsGovernanceWithBod
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceWithResponse Denylist, isolate, or allow an artifact
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`. decision is "block" (refuse every pull) or "allow" (an exception that lets the artifact through despite an automated block, optionally scoped and expiring); re-setting an existing override replaces it. An allow needs a reason. When the organization requires a check (minimum release age, registry signature, build attestation or advisory blocking) and its `floor_exceptions` setting is not `allow`, an allow that covers that check is refused with a 422 and, if one is stored anyway, waives nothing there (`status` is `ineffective`); scope it to a check the organization does not require.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66306,7 +67292,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdArtifactsGovernanceWithRes
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithBodyWithResponse Set or clear many artifact governance overrides atomically
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66321,7 +67307,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdArtifactsGovernanceBatchWi
 
 // PostApiV1TenantsTenantIdArtifactsGovernanceBatchWithResponse Set or clear many artifact governance overrides atomically
 //
-// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision. Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
+// Requires the `security_manager` role (or the `admin` role) on `tenant_id`, like the single POST and DELETE. Release is action "clear", Isolate/Denylist/Escalate is action "set" with a decision; a set takes the same fields and is held to the same rules as the single POST (scope, accepted_advisory_ids, expires_at, a reason for an allow, the organization's floors). Every entry is validated first; if any is invalid nothing is applied and a 422 lists each fault under details (field "entries[i].field"). Otherwise all entries are applied in one transaction (all or nothing; clearing a row that is not there is not an error). One audit event is recorded per entry. Between 1 and 200 entries.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66485,8 +67471,8 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdBucketWithResponse(ctx cont
 // anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 // returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 // requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+// `network_allowlist:write` permission, held by the owner organization role.
 //
 // public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 // address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -66515,8 +67501,8 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdBucketWithBodyWithResponse(
 // anything can be fetched, published or downloaded. auth_mode "assume_role" (real AWS, cross-account STS)
 // returns the IAM trust policy and bucket policy documents the tenant pastes into their own AWS account, and
 // requires this deployment to have an AWS role it can assume. auth_mode "static" reaches any S3-compatible
-// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the private-network
-// allowlist feature and the `network_allowlist:write` permission, held by the owner organization role.
+// endpoint (RustFS, AWS) with a long-lived access key. `allow_private_endpoint` also needs the
+// `network_allowlist:write` permission, held by the owner organization role.
 //
 // public_endpoint is the address presigned URLs are signed for, when clients reach storage at a different
 // address than kurra does. It must be https (unless the deployment allows http), have no path, query or
@@ -66544,10 +67530,9 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdBucketWithResponse(ctx cont
 // Requires the `bucket:test` permission on `tenant_id`. Checks the saved config, never client-supplied values.
 // The endpoint check (ok, reason) reaches the bucket through its endpoint (assuming the role first for
 // assume_role), reads it, and checks the bucket's ownership marker, writing it on the first success. The
-// public-endpoint check presigns a GET of that marker for the public endpoint and fetches it from kurra,
-// reporting the S3 error (signature_mismatch, access_denied) or network failure (tls_error, dns_error, timeout,
-// unreachable). unreachable is normal when the public address is only reachable from client networks: run the
-// returned curl command from one. Failures are reported in the body, not as an HTTP error status.
+// public-endpoint check presigns a GET of that marker for the public endpoint (status signed) but never fetches
+// it: the network between clients and storage is not kurra's to judge. Run the returned curl command from a
+// client network to check it. Failures are reported in the body, not as an HTTP error status.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66583,7 +67568,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdCountsWithResponse(ctx cont
 //
 // Requires the `tenants:read` permission on `tenant_id`, held by every system role, so a tenant
 // member without an organization role can still see what the plan locks. Returns the plan's
-// feature flags (the same as GET /organizations/{org_id}/entitlements) and `max_upstreams` only.
+// feature flags (the same as GET /organizations/{org_id}/entitlements), `max_mirrors` and `max_hosted_registries` only.
 // Seats (`max_members`, `member_count`) and `max_tenants` are organization concerns, returned
 // only by the organization route to holders of an organization role.
 //
@@ -66663,8 +67648,10 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdInvitesWithResponse(ctx con
 // Behaviour changes: the role may not include permissions the caller does not hold
 // (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 // 403 `quota_exceeded` once members plus live invites reach the organization's member
-// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-// further check. The response carries `invited_by_email` and `expired`.
+// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+// further check. The response carries `invited_by_email` and `expired`. A pending
+// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+// that no longer covers the invite's role.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66686,8 +67673,10 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdInvitesWithBodyWithRespons
 // Behaviour changes: the role may not include permissions the caller does not hold
 // (403 `permission_escalation`, system admin exempt). A live invite holds a seat:
 // 403 `quota_exceeded` once members plus live invites reach the organization's member
-// limit (`max_members`, unlimited when unset); consuming the invite then needs no
-// further check. The response carries `invited_by_email` and `expired`.
+// limit (`max_members`, unlimited without a license limit); consuming the invite then needs no
+// further check. The response carries `invited_by_email` and `expired`. A pending
+// invite is withdrawn when its inviter is removed from the tenant or moved to a role
+// that no longer covers the invite's role.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66747,7 +67736,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdLicensePolicyWithResponse(c
 
 // PutApiV1TenantsTenantIdLicensePolicyWithBodyWithResponse Set the tenant's SPDX license allow/deny policy
 //
-// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66762,7 +67751,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdLicensePolicyWithBodyWithRe
 
 // PutApiV1TenantsTenantIdLicensePolicyWithResponse Set the tenant's SPDX license allow/deny policy
 //
-// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package's declared license may satisfy) or "deny" (expressions is a blocklist); re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
+// Requires license_policy:write (the `security_manager` role or the `admin` role) on `tenant_id`. mode is "allow" (expressions is the only set of licenses a package may be used under) or "deny" (expressions is a blocklist). expressions lists one license per item, optionally with an exception (`GPL-2.0-only WITH Classpath-exception-2.0`); an item with AND or OR is refused, and items are trimmed and de-duplicated (at most 200, each at most 128 bytes). A package's declared license is read as an SPDX expression: AND needs every license to be acceptable, OR only one. unknown_action is what happens to a package whose license cannot be read: "block" (the default) or "allow". With "allow" a deny-list can be evaded by declaring a license kurra cannot read. Re-setting an existing policy replaces it wholesale. updated_by/updated_at are always server-set, ignoring any client-supplied values.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66855,11 +67844,18 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesWithResponse(ctx 
 //
 // Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 // `upstream_url` (checked against the private-network rules) and may reference an
-// `upstream_credential_id`; a hosted registry has neither and needs a license that
-// includes hosted registries. The slug is immutable and never reused, even after
-// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 // stays restorable after removal. `strict_mode` (hosted only, default true) is
 // whether only names a reservation of the registry covers can be published.
+// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// deployment can turn verification off.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66876,11 +67872,18 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesWithBodyWithResp
 //
 // Requires the `registries:admin` permission on `tenant_id`. A mirror needs an
 // `upstream_url` (checked against the private-network rules) and may reference an
-// `upstream_credential_id`; a hosted registry has neither and needs a license that
-// includes hosted registries. The slug is immutable and never reused, even after
-// the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
+// `upstream_credential_id`; a hosted registry has neither. A tenant holds a limited number of
+// active mirrors and of active hosted registries (403 `quota_exceeded`); a license can raise
+// either. The slug is immutable and never reused, even after the registry is removed. `retention_days` (1 to 3650, default 30) is how long it
 // stays restorable after removal. `strict_mode` (hosted only, default true) is
 // whether only names a reservation of the registry covers can be published.
+// A docker, terraform or OCI helm registry is reached on a hostname: `<slug>.<registry
+// base domain>` always, and `hostname` as well when given, which becomes the primary one.
+// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
+// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
+// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
+// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// deployment can turn verification off.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66897,8 +67900,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesWithResponse(ctx
 //
 // Requires the `registries:admin` permission on `tenant_id`. Soft delete: the registry
 // stops serving at once but the row is kept, so its slug is never reused.
-// Removing an already removed registry is a no-op. Allowed for hosted registries
-// whatever the license state.
+// Removing an already removed registry is a no-op.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66930,8 +67932,14 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdWithRes
 //
 // Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 // change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-// a license that includes hosted registries.
+// A removed registry is a 404. `strict_mode` is for hosted registries only.
+// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+// hostname. The previous primary keeps serving; release it with
+// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+// only field of its request. A 409 means another registry holds the name; adding one past the
+// registry's custom hostname limit is a 403 `quota_exceeded`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66948,8 +67956,14 @@ func (c *ClientWithResponses) PatchApiV1TenantsTenantIdRegistriesRegistryIdWithB
 //
 // Requires the `registries:admin` permission on `tenant_id`. Only the fields present
 // change. `slug`, `ecosystem`, `kind` and `addressing` are immutable and a 422 if sent.
-// A removed registry is a 404. `strict_mode` is for hosted registries only and needs
-// a license that includes hosted registries.
+// A removed registry is a 404. `strict_mode` is for hosted registries only.
+// `hostname` makes another host the primary hostname of a docker, terraform or OCI helm
+// registry, adding it first when the registry does not hold it. Clients and lockfiles record
+// the address, so the request is a 422 until `confirm_hostname_change` repeats the new
+// hostname. The previous primary keeps serving; release it with
+// `DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname}`. `hostname` must be the
+// only field of its request. A 409 means another registry holds the name; adding one past the
+// registry's custom hostname limit is a 403 `quota_exceeded`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67024,8 +68038,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAccess
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesWithBodyWithResponse Upload an .apk package to a hosted apk registry
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Either a multipart form with the file in the
+// Requires the `admin` role on `tenant_id`. Either a multipart form with the file in the
 // "apk" part, or the raw .apk as the request body with an optional `filename` query
 // parameter. `branch` (required, for example `v3.20` or `edge`) and `repositories`
 // (comma separated, default `main`) are form fields or query parameters; every other
@@ -67064,7 +68077,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // tombstone stays, so the same name and version can never be uploaded again, and a
 // purged package cannot be restored. The package must be removed first (a published
 // package is a 409). Purging a purged package repeats the delete, so a purge that
-// failed part-way can be retried. Allowed whatever the license state, and on a removed
+// failed part-way can be retried. Allowed on a removed
 // registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -67086,7 +68099,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // tombstone stays, so the same name and version can never be uploaded again, and a
 // purged package cannot be restored. The package must be removed first (a published
 // package is a 409). Purging a purged package repeats the delete, so a purge that
-// failed part-way can be retried. Allowed whatever the license state, and on a removed
+// failed part-way can be retried. Allowed on a removed
 // registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -67108,8 +68121,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // has an index without them, and their `.apk` files answer 404 at once. A removed
 // package never reaches a mirror, and the same name and version is tombstoned for good,
 // so it cannot be uploaded again. The files are kept until purged, so the package can
-// be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A client that fetched the index before the removal gets a 404 for the file
+// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 // until it runs `apk update`. A registry with tenant signing keeps serving its last
 // signed `APKINDEX`, which still lists the package, until the tenant signs the new
 // snapshot.
@@ -67133,8 +68145,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // has an index without them, and their `.apk` files answer 404 at once. A removed
 // package never reaches a mirror, and the same name and version is tombstoned for good,
 // so it cannot be uploaded again. The files are kept until purged, so the package can
-// be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A client that fetched the index before the removal gets a 404 for the file
+// be restored within the registry's `retention_days`. A client that fetched the index before the removal gets a 404 for the file
 // until it runs `apk update`. A registry with tenant signing keeps serving its last
 // signed `APKINDEX`, which still lists the package, until the tenant signs the new
 // snapshot.
@@ -67152,12 +68163,14 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAddWithBodyWithResponse List a published apk package in more repositories
 //
-// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-// registries. Lists the already published package (name, version and `arch`, which
+// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 // is `noarch` or the architecture it is built for) in each named repository of
 // `branch`: a promotion. A noarch package goes into the repository of every accepted
 // architecture unless `architectures` narrows it. A package already listed in one of
-// them is a 409. kurra regenerates the index of each repository.
+// them is a 409. The package passes the checks of an upload first: a name no
+// reservation covers in strict mode is a 403, governance can refuse it, and its
+// signature must still verify against the registry's current keys (a 422). kurra
+// regenerates the index of each repository.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67172,12 +68185,14 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdApkPackagesRepositoriesAddWithResponse List a published apk package in more repositories
 //
-// Requires the `apk:publish` permission on `tenant_id`, and a license that includes hosted
-// registries. Lists the already published package (name, version and `arch`, which
+// Requires the `apk:publish` permission on `tenant_id`. Lists the already published package (name, version and `arch`, which
 // is `noarch` or the architecture it is built for) in each named repository of
 // `branch`: a promotion. A noarch package goes into the repository of every accepted
 // architecture unless `architectures` narrows it. A package already listed in one of
-// them is a 409. kurra regenerates the index of each repository.
+// them is a 409. The package passes the checks of an upload first: a name no
+// reservation covers in strict mode is a 403, governance can refuse it, and its
+// signature must still verify against the registry's current keys (a 422). kurra
+// regenerates the index of each repository.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67196,7 +68211,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // and `arch`) in each named repository of `branch`, so the next index lacks it and its
 // file answers 404 there. The package and its file stay, and it stays listed in the
 // other repositories; use the remove call to take it out of the registry. A package
-// not listed in one of the repositories is a 404. Allowed whatever the license state.
+// not listed in one of the repositories is a 404.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67215,7 +68230,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // and `arch`) in each named repository of `branch`, so the next index lacks it and its
 // file answers 404 there. The package and its file stay, and it stays listed in the
 // other repositories; use the remove call to take it out of the registry. A package
-// not listed in one of the repositories is a 404. Allowed whatever the license state.
+// not listed in one of the repositories is a 404.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67234,7 +68249,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // packages back within the registry's `retention_days` of their removal: the `.apk`
 // files are served again, the repositories that listed them list them again in a new
 // snapshot, and the removal tombstone is cleared. A package past its retention, or
-// purged, is a 409. Allowed whatever the license state. With tenant signing the
+// purged, is a 409. With tenant signing the
 // repositories list it again only once the tenant signs the new snapshot.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -67254,7 +68269,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdApkPac
 // packages back within the registry's `retention_days` of their removal: the `.apk`
 // files are served again, the repositories that listed them list them again in a new
 // snapshot, and the removal tombstone is cleared. A package past its retention, or
-// purged, is a 409. Allowed whatever the license state. With tenant signing the
+// purged, is a 409. With tenant signing the
 // repositories list it again only once the tenant signs the new snapshot.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -67323,8 +68338,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdApkRepo
 
 // PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoArchPendingIndexSignatureWithResponse Upload the signature of a repository's pending index
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. The body is the raw signature of the pending index
+// Requires the `admin` role on `tenant_id`. The body is the raw signature of the pending index
 // content segment (the bytes the pending-index call returns); `key_name` is the name
 // clients know the key by, such as `corp@example.rsa.pub`, and `hash` is `sha256`
 // (default) or `sha1`. kurra verifies the signature against the RSA public keys
@@ -67348,8 +68362,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRegistriesRegistryIdApkRepo
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdAptPackagesWithBodyWithResponse Upload a .deb package to a hosted apt registry
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Multipart form: "deb" (the .deb file itself:
+// Requires the `admin` role on `tenant_id`. Multipart form: "deb" (the .deb file itself:
 // every field is read from its own control file), "suite" (required, for example
 // `stable` or `bookworm`) and "component" (default `main`). A file that is not a
 // binary .deb is a 422: source packages, `.udeb` and `.ddeb` files are not hosted.
@@ -67390,7 +68403,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPac
 // tombstone stays, so the same name, version and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first
 // (a published package is a 409). Purging a purged package repeats the delete, so a
-// purge that failed part-way can be retried. Allowed whatever the license state, and
+// purge that failed part-way can be retried. Allowed
 // on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -67412,7 +68425,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPac
 // tombstone stays, so the same name, version and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first
 // (a published package is a 409). Purging a purged package repeats the delete, so a
-// purge that failed part-way can be retried. Allowed whatever the license state, and
+// purge that failed part-way can be retried. Allowed
 // on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -67436,7 +68449,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPac
 // good, so it cannot be uploaded again. The file is kept until it is purged, so the
 // package can be restored within the registry's `retention_days`. A package that a
 // newer version superseded is not removed by that, and removing the newest version
-// does not list the older ones again. Allowed whatever the license state. A client
+// does not list the older ones again. A client
 // that fetched the index before the removal gets a 404 for the file until it runs
 // `apt update`. A registry with tenant signing keeps serving its last signed
 // `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -67462,7 +68475,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPac
 // good, so it cannot be uploaded again. The file is kept until it is purged, so the
 // package can be restored within the registry's `retention_days`. A package that a
 // newer version superseded is not removed by that, and removing the newest version
-// does not list the older ones again. Allowed whatever the license state. A client
+// does not list the older ones again. A client
 // that fetched the index before the removal gets a 404 for the file until it runs
 // `apt update`. A registry with tenant signing keeps serving its last signed
 // `Release`, which still lists the package, until the tenant signs the new snapshot.
@@ -67486,8 +68499,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPac
 // `Date` is later than the one before, and its removal tombstone is cleared. If a
 // suite lists a newer version of the package by then, the restored version is
 // served but not listed there, and an older listed version is superseded by it. A
-// package past its retention, or purged, is a 409. Allowed whatever the license
-// state. With tenant signing the suite lists it again only once the tenant signs
+// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 // the new snapshot.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -67509,8 +68521,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAptPac
 // `Date` is later than the one before, and its removal tombstone is cleared. If a
 // suite lists a newer version of the package by then, the restored version is
 // served but not listed there, and an older listed version is superseded by it. A
-// package past its retention, or purged, is a 409. Allowed whatever the license
-// state. With tenant signing the suite lists it again only once the tenant signs
+// package past its retention, or purged, is a 409. With tenant signing the suite lists it again only once the tenant signs
 // the new snapshot.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -67566,8 +68577,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdAptSuit
 
 // PutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleaseSignatureWithBodyWithResponse Upload the signatures of a suite's pending Release file
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Multipart form: "release_gpg" (the armored
+// Requires the `admin` role on `tenant_id`. Multipart form: "release_gpg" (the armored
 // detached signature of the pending Release file, which apt reads as
 // Release.gpg) and/or "in_release" (the cleartext signed InRelease, which must
 // contain exactly the pending Release file). kurra verifies every document it is
@@ -67614,7 +68624,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCacheP
 // Requires the `cargo:delete` permission on `tenant_id`. Soft-removes every published
 // version of the crate as removing each one would. The crate keeps its name in the
 // registry, so new versions can be published at once; the removed versions can never be
-// published again. Not gated on the hosted-registry license.
+// published again.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67631,7 +68641,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdCarg
 //
 // Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 // version of the crate as purging each one would. Every version must be removed first: a
-// crate with a published version is a 409. Allowed whatever the license state.
+// crate with a published version is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67654,7 +68664,6 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoC
 // `retention_days`. Cargo's own protocol has no removal (`cargo yank` only flags a
 // version and keeps it downloadable), so this is the only way to remove one. Builds
 // that already have the crate in their cargo cache keep working.
-// Not gated on the hosted-registry license.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67674,8 +68683,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdCarg
 // version still references the same content. A permanent purged tombstone stays, so the
 // version can never be published again, and its index line stays marked yanked. The
 // version must be removed first (a published version is a 409). Purging a purged version
-// repeats the delete, so a purge that failed part-way can be retried. Allowed whatever
-// the license state.
+// repeats the delete, so a purge that failed part-way can be retried.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67693,7 +68701,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoC
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version back
 // within the registry's `retention_days` of its removal: it downloads again, its removal
 // tombstone is cleared and its index line shows the author's own yank flag again. A
-// version past its retention, or purged, is a 409. Allowed whatever the license state.
+// version past its retention, or purged, is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67708,9 +68716,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCargoC
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdComposerPackagesWithBodyWithResponse Upload a Composer package to a hosted registry
 //
-// Requires the `composer:publish` permission on `tenant_id`, and a license
-// that includes hosted registries for the organization. Every attempt, refused
-// ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
+// Requires the `composer:publish` permission on `tenant_id`. Every attempt,
+// refused ones included, is audited. Multipart form: "version" (e.g. "1.2.3",
 // "v1.2.3-beta1" or "dev-main"), "zip" (the package source, a zip with
 // composer.json at its root or exactly one directory deep, the layout a GitHub
 // archive download or `composer archive` produces). The composer.json must name
@@ -67749,7 +68756,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 // the package and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67771,7 +68778,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 // the package and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67797,7 +68804,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 // zip is kept until it is purged, so the version can be restored within the
 // registry's `retention_days`. Removing every version leaves the package with the
 // registry: its p2 document is an empty list, not a 404, so Composer does not look
-// for the name in another repository. Allowed whatever the license state. A client
+// for the name in another repository. A client
 // that already has the zip in its own Composer cache keeps installing it.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -67824,7 +68831,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 // zip is kept until it is purged, so the version can be restored within the
 // registry's `retention_days`. Removing every version leaves the package with the
 // registry: its p2 document is an empty list, not a 404, so Composer does not look
-// for the name in another repository. Allowed whatever the license state. A client
+// for the name in another repository. A client
 // that already has the zip in its own Composer cache keeps installing it.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -67845,8 +68852,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 // again and a release's removal tombstone is cleared. Restoring a dev version brings
 // back its newest removed upload, and the uploads removed with it are superseded
 // again, with a new retention window. A version past its retention, or purged, is a
-// 409, and so is a dev version that was uploaded again after its removal. Allowed
-// whatever the license state.
+// 409, and so is a dev version that was uploaded again after its removal.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67866,8 +68872,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 // again and a release's removal tombstone is cleared. Restoring a dev version brings
 // back its newest removed upload, and the uploads removed with it are superseded
 // again, with a new retention window. A version past its retention, or purged, is a
-// 409, and so is a dev version that was uploaded again after its removal. Allowed
-// whatever the license state.
+// 409, and so is a dev version that was uploaded again after its removal.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67884,7 +68889,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdCompos
 //
 // Requires the `composer:publish` permission on `tenant_id`. Clears
 // Composer's abandoned flag and its replacement; clearing a flag that is not set
-// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+// changes nothing. Every attempt is audited.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67905,7 +68910,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdComp
 // installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 // It is not a removal: the versions stay listed and downloadable, nothing is
 // tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+// changes nothing. Every attempt is audited.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67926,7 +68931,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRegistriesRegistryIdCompose
 // installs it. https://getcomposer.org/doc/04-schema.md#abandoned
 // It is not a removal: the versions stay listed and downloadable, nothing is
 // tombstoned and the flag is reversible (DELETE). Setting the flag it already has
-// changes nothing. Every attempt is audited. Not gated on the hosted-registry license.
+// changes nothing. Every attempt is audited.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67948,7 +68953,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRegistriesRegistryIdCompose
 // the registry's garbage collection once their grace period has passed. A permanent
 // purged tombstone stays, so the digest can never be pushed again, and a purged image
 // cannot be restored. The image must be removed first (a live one is a 409). Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67970,7 +68975,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdDocker
 // the registry's garbage collection once their grace period has passed. A permanent
 // purged tombstone stays, so the digest can never be pushed again, and a purged image
 // cannot be restored. The image must be removed first (a live one is a 409). Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67992,7 +68997,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdDocker
 // can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 // be pushed to the repository again until it is restored; a tag can be pushed to a
 // different image. The content is kept until it is purged, so the image can be restored
-// within the registry's `retention_days`. Allowed whatever the license state. Clients
+// within the registry's `retention_days`. Clients
 // that already pulled the image keep their copy.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -68015,7 +69020,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdDocker
 // can no longer be read. The digest is tombstoned for good, so the same manifest cannot
 // be pushed to the repository again until it is restored; a tag can be pushed to a
 // different image. The content is kept until it is purged, so the image can be restored
-// within the registry's `retention_days`. Allowed whatever the license state. Clients
+// within the registry's `retention_days`. Clients
 // that already pulled the image keep their copy.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -68035,7 +69040,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdDocker
 // back within the registry's `retention_days` of its removal: it is served again with
 // the tags its removal took, and its digest tombstone is cleared so the image can be
 // pushed again. An image past its retention, a purged one, or one whose layers were
-// deleted since is a 409. Allowed whatever the license state.
+// deleted since is a 409.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68054,7 +69059,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdDocker
 // back within the registry's `retention_days` of its removal: it is served again with
 // the tags its removal took, and its digest tombstone is cleared so the image can be
 // pushed again. An image past its retention, a purged one, or one whose layers were
-// deleted since is a 409. Allowed whatever the license state.
+// deleted since is a 409.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68069,9 +69074,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdDocker
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdGoModulesWithBodyWithResponse Upload a Go module to a hosted registry
 //
-// Requires the `go:publish` permission on `tenant_id`, and a license that
-// includes hosted registries for the organization. Every attempt, refused ones
-// included, is audited. Multipart form: "module" (the module path,
+// Requires the `go:publish` permission on `tenant_id`. Every attempt, refused
+// ones included, is audited. Multipart form: "module" (the module path,
 // unescaped, e.g. "example.com/acme/foo"), "version" (canonical, e.g. "v1.0.0" or
 // "v2.0.0+incompatible"), "zip" (the module source zip, following the standard Go
 // module zip layout: files rooted under "<module>@<version>/"), and optionally
@@ -68111,7 +69115,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModu
 // path and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can
-// be retried. Allowed whatever the license state, and on a removed registry.
+// be retried. Allowed on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68133,7 +69137,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModu
 // path and version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can
-// be retried. Allowed whatever the license state, and on a removed registry.
+// be retried. Allowed on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68157,8 +69161,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModu
 // clients), so this is the only way to take a version away. The zip is kept until it is
 // purged, so the version can be restored within the registry's `retention_days`.
 // Removing a module leaves its path with the registry, so new versions can be uploaded
-// at once. Entries in the public checksum database are not affected. Allowed
-// whatever the license state.
+// at once. Entries in the public checksum database are not affected.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68182,8 +69185,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModu
 // clients), so this is the only way to take a version away. The zip is kept until it is
 // purged, so the version can be restored within the registry's `retention_days`.
 // Removing a module leaves its path with the registry, so new versions can be uploaded
-// at once. Entries in the public checksum database are not affected. Allowed
-// whatever the license state.
+// at once. Entries in the public checksum database are not affected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68201,7 +69203,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModu
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68219,7 +69221,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdGoModu
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68251,8 +69253,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdHelmCha
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdHelmChartsWithBodyWithResponse Upload a chart to a hosted Helm registry
 //
-// Requires the `helm:publish` permission on `tenant_id` and a license that includes hosted
-// registries. A multipart form with the chart archive in `chart` and an optional
+// Requires the `helm:publish` permission on `tenant_id`. A multipart form with the chart archive in `chart` and an optional
 // provenance file in `prov`. The chart name must be a valid OCI repository name
 // (lowercase, else 422); a chart name lives in one repository of the registry, fixed by
 // its first push, and a new name goes in the repository of its own name. In strict mode a
@@ -68282,7 +69283,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // chart layer is deleted by the registry's garbage collection once nothing refers to it
 // and its grace period has passed. A permanent purged tombstone stays, so the version can
 // never be published again, and a purged version cannot be restored. The version must be
-// removed first (a live one is a 409). Allowed whatever the license state, and on a
+// removed first (a live one is a 409). Allowed on a
 // removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -68303,7 +69304,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // chart layer is deleted by the registry's garbage collection once nothing refers to it
 // and its grace period has passed. A permanent purged tombstone stays, so the version can
 // never be published again, and a purged version cannot be restored. The version must be
-// removed first (a live one is a 409). Allowed whatever the license state, and on a
+// removed first (a live one is a 409). Allowed on a
 // removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -68324,8 +69325,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // `helm pull oci://`, with every manifest the version was pushed as. The version is
 // tombstoned for good, so it cannot be published again (not under another repository
 // either) until it is restored. The content is kept until it is purged, so the version
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. Clients that already pulled the chart keep their copy, and Helm caches
+// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 // downloaded charts, so a removal does not reach a client's cache.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -68346,8 +69346,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // `helm pull oci://`, with every manifest the version was pushed as. The version is
 // tombstoned for good, so it cannot be published again (not under another repository
 // either) until it is restored. The content is kept until it is purged, so the version
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. Clients that already pulled the chart keep their copy, and Helm caches
+// can be restored within the registry's `retention_days`. Clients that already pulled the chart keep their copy, and Helm caches
 // downloaded charts, so a removal does not reach a client's cache.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -68367,7 +69366,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // version back within the registry's `retention_days` of its removal: it is served again
 // by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 // the same chart can be pushed again. A version past its retention, a purged one, or one
-// whose content was deleted since is a 409. Allowed whatever the license state.
+// whose content was deleted since is a 409.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68386,7 +69385,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // version back within the registry's `retention_days` of its removal: it is served again
 // by index.yaml, download and `helm pull oci://`, and its version tombstone is cleared so
 // the same chart can be pushed again. A version past its retention, a purged one, or one
-// whose content was deleted since is a 409. Allowed whatever the license state.
+// whose content was deleted since is a 409.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68411,8 +69410,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdHelmCh
 // other file uses. `mvn deploy`'s own protocol has no delete operation, so this is
 // the only way to remove a deployed version. Clients that already downloaded the
 // version keep their copy, and a client that cached the 404 keeps it until its
-// update interval passes or it runs with `-U`. Not gated on the hosted-registry
-// license, so a lapsed organization can still remove its versions. Every
+// update interval passes or it runs with `-U`. Every
 // attempt is audited, a refused one included.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -68429,8 +69427,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdMave
 // PostApiV1TenantsTenantIdRegistriesRegistryIdMavenPackagesGroupIdArtifactIdVersionWithResponse Promote, restore or purge a version of a hosted Maven registry
 //
 // The last path segment is the version followed by the action, for example
-// `1.0.0:promote`. None of the actions is gated on the hosted-registry license,
-// and every attempt is audited, a refused one included.
+// `1.0.0:promote`. Every attempt is audited, a refused one included.
 //
 // `:promote` requires the `registries:admin` permission on `tenant_id`. Makes a
 // staged version available to readers, whatever principal deployed it, for
@@ -68600,7 +69597,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNpmRes
 // and version can never be pushed again, and a purged version cannot be restored. The
 // content must be removed first (a published version is a 409). Purging purged
 // content repeats the delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68622,7 +69619,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetP
 // and version can never be pushed again, and a purged version cannot be restored. The
 // content must be removed first (a published version is a 409). Purging purged
 // content repeats the delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state, and on a removed registry.
+// on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68645,8 +69642,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetP
 // removal: the id and version are tombstoned for good under their canonical form, so
 // the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 // is purged, so the version can be restored within the registry's `retention_days`.
-// Removing every version keeps the package with the registry. Allowed whatever the
-// license state. A client that already holds the package in its global packages
+// Removing every version keeps the package with the registry. A client that
+// already holds the package in its global packages
 // folder keeps using it, and one that cached the version list may see the version for
 // up to the client's own HTTP cache lifetime.
 //
@@ -68671,8 +69668,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetP
 // removal: the id and version are tombstoned for good under their canonical form, so
 // the same version cannot be pushed again in any spelling. The .nupkg is kept until it
 // is purged, so the version can be restored within the registry's `retention_days`.
-// Removing every version keeps the package with the registry. Allowed whatever the
-// license state. A client that already holds the package in its global packages
+// Removing every version keeps the package with the registry. A client that
+// already holds the package in its global packages
 // folder keeps using it, and one that cached the version list may see the version for
 // up to the client's own HTTP cache lifetime.
 //
@@ -68692,7 +69689,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetP
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68710,7 +69707,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetP
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68727,7 +69724,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdNugetP
 //
 // Requires the `nuget:publish` permission on `tenant_id`. Clears the version's
 // deprecation; clearing one that is not set changes nothing. Every attempt is
-// audited. Not gated on the hosted-registry license.
+// audited.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68748,8 +69745,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdNuge
 // show it. The id and version are matched as NuGet matches them. It is not a
 // removal: the version stays listed and downloadable, nothing is tombstoned and
 // the flag is reversible (DELETE). Setting the deprecation the version already
-// has changes nothing. Every attempt is audited. Not gated on the
-// hosted-registry license.
+// has changes nothing. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -68771,8 +69767,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRegistriesRegistryIdNugetPa
 // show it. The id and version are matched as NuGet matches them. It is not a
 // removal: the version stays listed and downloadable, nothing is tombstoned and
 // the flag is reversible (DELETE). Setting the deprecation the version already
-// has changes nothing. Every attempt is audited. Not gated on the
-// hosted-registry license.
+// has changes nothing. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/registration-base-url-resource#package-deprecation
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -68791,9 +69786,8 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRegistriesRegistryIdNugetPa
 // Requires the `registries:hard_delete` permission on `tenant_id`. Irreversible: deletes
 // every object under the registry's storage prefix and marks it purged. The registry
 // must be removed first (an active one is a 409). Purging an already purged registry
-// repeats the content delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state. Fails with 501 when the tenant's storage backend cannot
-// delete by prefix.
+// repeats the content delete, so a purge that failed part-way can be retried. Fails
+// with 501 when the tenant's storage backend cannot delete by prefix.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68812,7 +69806,6 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPurgeW
 // release of the project as removing each one would: the files leave the index at once,
 // the file routes answer 404 and each version is tombstoned. The index still answers
 // 200 with no files, so the name stays with the registry. Content is kept until purged.
-// Not gated on the hosted-registry license.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68831,7 +69824,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypi
 // it leaves the index at once and its file, `.metadata` and provenance routes answer 404.
 // The release and its other files stay. The filename is recorded for good: PyPI never
 // reuses a filename, so uploading it again is refused, even with identical content.
-// Content is kept until purged. Not gated on the hosted-registry license.
+// Content is kept until purged.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68850,7 +69843,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypi
 // the removed file purged and deletes its content, except objects another file still
 // references. The filename stays recorded and can never be uploaded again. The file
 // must be removed first (a ready file is a 409). Purging a purged file repeats the
-// delete. Allowed whatever the license state.
+// delete.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68869,7 +69862,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 // removed on its own back within the registry's `retention_days` of its removal. A file
 // removed with its release is restored by restoring the release (409 here). A file past
 // its retention, or purged, is a 409, as is one whose release has another source
-// distribution now. Allowed whatever the license state.
+// distribution now.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68886,8 +69879,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 //
 // Requires the `registries:hard_delete` permission on `tenant_id`. Purges every
 // removed release of the project as purging each one would. Every release must be
-// removed first: a project with an active release is a 409. Allowed whatever the
-// license state.
+// removed first: a project with an active release is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68908,7 +69900,6 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 // The content is kept in storage. twine upload's own protocol has no delete operation,
 // so this is the only way to remove an uploaded release. To keep a release downloadable
 // but steer resolvers away from it, yank it instead.
-// Not gated on the hosted-registry license, so a lapsed organization can still remove its releases.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68929,7 +69920,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdPypi
 // identical bytes). A permanent purged tombstone stays, so the version can never be
 // uploaded again, and the filenames stay recorded. The release must be removed first
 // (an active release is a 409). Purging a purged release repeats the delete, so a purge
-// that failed part-way can be retried. Allowed whatever the license state.
+// that failed part-way can be retried.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68948,7 +69939,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 // (any spelling of the version) back within the registry's `retention_days` of its
 // removal, with the files its removal took: they are listed and served again and the
 // removal tombstone is cleared. Files removed on their own stay removed. A release past
-// its retention, or purged, is a 409. Allowed whatever the license state.
+// its retention, or purged, is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68965,7 +69956,6 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 //
 // Requires the `pypi:delete` permission on `tenant_id`. Clears PEP 592's yank flag
 // and its reason; unyanking a release that is not yanked changes nothing.
-// Not gated on the hosted-registry license.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68986,7 +69976,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 // and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 // It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 // Yanking a yanked release with a new reason changes the reason; with the same
-// reason it changes nothing. Not gated on the hosted-registry license.
+// reason it changes nothing.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69007,7 +69997,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdPypiPa
 // and uv skip it unless an exact `==` pin selects it, and the files stay downloadable.
 // It is not a removal: nothing is tombstoned or purged and the flag is reversible.
 // Yanking a yanked release with a new reason changes the reason; with the same
-// reason it changes nothing. Not gated on the hosted-registry license.
+// reason it changes nothing.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69038,14 +70028,18 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdReserva
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithBodyWithResponse Reserve a name on a hosted registry
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Reservations are unique across the organization: a pattern that
-// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+// organization-wide: every mirror of every tenant of the organization refuses what it
+// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+// ignored by the other tenants. A pattern that overlaps another reservation of the same
+// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+// example `@acme` and `@acme/foo`, or `com.acme` and
 // `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 // conflicting reservation only when it belongs to this tenant. Only hosted registries
-// have reservations. A pattern that covers a package another hosted registry of the
-// organization already holds is a 409 as well. A reservation of one exact name is
+// have reservations. A pattern that covers a package another hosted registry of this
+// tenant already holds is a 409 as well. For an organization-wide reservation the check
+// also covers the other tenants of the organization, and that 409 does not say which
+// tenant, registry or package. A reservation of one exact name is
 // checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 // the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 // (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -69064,14 +70058,18 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdReserv
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdReservationsWithResponse Reserve a name on a hosted registry
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Reservations are unique across the organization: a pattern that
-// overlaps another reservation of the same ecosystem, in any registry of any tenant of
-// the organization, is a 409 (for example `@acme` and `@acme/foo`, or `com.acme` and
+// Requires the `registries:admin` permission on `tenant_id`. A reservation made by a caller holding `org_settings:write` is
+// organization-wide: every mirror of every tenant of the organization refuses what it
+// covers. Anyone else's is `tenant_only`: it binds only this tenant's mirrors and is
+// ignored by the other tenants. A pattern that overlaps another reservation of the same
+// ecosystem binding this tenant, organization-wide or this tenant's own, is a 409 (for
+// example `@acme` and `@acme/foo`, or `com.acme` and
 // `com.acme.billing`, but not `com.acme` and `com.acmecorp`). The 409 names the
 // conflicting reservation only when it belongs to this tenant. Only hosted registries
-// have reservations. A pattern that covers a package another hosted registry of the
-// organization already holds is a 409 as well. A reservation of one exact name is
+// have reservations. A pattern that covers a package another hosted registry of this
+// tenant already holds is a 409 as well. For an organization-wide reservation the check
+// also covers the other tenants of the organization, and that 409 does not say which
+// tenant, registry or package. A reservation of one exact name is
 // checked against the public names the tenant's mirrors serve: when a mirror's upstream has
 // the name the request is a 409 naming the mirror, unless `shadow_public_override` is true
 // (which records the override). A scope, a vendor or namespace, or a glob only produces a
@@ -69090,9 +70088,9 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdReserv
 
 // DeleteApiV1TenantsTenantIdRegistriesRegistryIdReservationsReservationIdWithResponse Remove a reservation
 //
-// Requires the `registries:admin` permission on `tenant_id`. Works whatever the
-// license state and the registry's state, so a removed registry's names can be
-// released. Removing a reservation does not delete anything already published; the
+// Requires the `registries:admin` permission on `tenant_id`, and `org_settings:write`
+// for an organization-wide reservation. Works whatever the
+// registry's state, so a removed registry's names can be released. Removing a reservation does not delete anything already published; the
 // ever-hosted record keeps blocking mirrors for names that were published.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -69110,7 +70108,10 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRese
 //
 // Requires the `registries:admin` permission on `tenant_id`. Only a removed registry
 // within its retention period can be restored; an active one is a 409, and so is one
-// whose retention has ended or that was purged. Allowed whatever the license state.
+// whose retention has ended or that was purged.
+// Restoring counts against the tenant's mirror limit or, for a hosted registry, its hosted
+// registry limit (403 quota_exceeded); the state and retention checks come first, so a
+// registry past its retention is a 409 even when the tenant is full.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69125,8 +70126,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRestor
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPackagesWithBodyWithResponse Upload an RPM package to a hosted registry
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. Multipart form: "rpm" (the .rpm file itself:
+// Requires the `admin` role on `tenant_id`. Multipart form: "rpm" (the .rpm file itself:
 // every field is read from its own header, nothing else is taken from the
 // request). A file that is not a valid rpm, or whose signature does not verify
 // against a key registered on the registry, is a 422; an unsigned package is
@@ -69163,7 +70163,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPac
 // stays, so the same name, version, release and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first (a
 // published package is a 409). Purging a purged package repeats the delete, so a purge
-// that failed part-way can be retried. Allowed whatever the license state, and on a
+// that failed part-way can be retried. Allowed on a
 // removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -69185,7 +70185,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPac
 // stays, so the same name, version, release and architecture can never be uploaded
 // again, and a purged package cannot be restored. The package must be removed first (a
 // published package is a 409). Purging a purged package repeats the delete, so a purge
-// that failed part-way can be retried. Allowed whatever the license state, and on a
+// that failed part-way can be retried. Allowed on a
 // removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -69207,8 +70207,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPac
 // leaves the package out, a removed package never reaches a mirror, and the same
 // name, version, release and architecture is tombstoned for good, whatever its epoch,
 // so it cannot be uploaded again. The file is kept until it is purged, so the package
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A registry with tenant signing keeps serving its last signed repodata, which
+// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 // still lists the package, until the tenant signs the new snapshot (see
 // `rpm/pending-repomd`); installing the package fails in between because its file is
 // gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -69233,8 +70232,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPac
 // leaves the package out, a removed package never reaches a mirror, and the same
 // name, version, release and architecture is tombstoned for good, whatever its epoch,
 // so it cannot be uploaded again. The file is kept until it is purged, so the package
-// can be restored within the registry's `retention_days`. Allowed whatever the license
-// state. A registry with tenant signing keeps serving its last signed repodata, which
+// can be restored within the registry's `retention_days`. A registry with tenant signing keeps serving its last signed repodata, which
 // still lists the package, until the tenant signs the new snapshot (see
 // `rpm/pending-repomd`); installing the package fails in between because its file is
 // gone. A client that cached the repodata (dnf keeps it for `metadata_expire`, 48 hours
@@ -69256,8 +70254,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPac
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 // package back within the registry's `retention_days` of its removal: the `.rpm` is
 // served again, the next repodata snapshot lists it and its removal tombstone is
-// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-// license state. With tenant signing the repodata lists it again only once the
+// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 // tenant signs the new snapshot.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -69276,8 +70273,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRpmPac
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed
 // package back within the registry's `retention_days` of its removal: the `.rpm` is
 // served again, the next repodata snapshot lists it and its removal tombstone is
-// cleared. A package past its retention, or purged, is a 409. Allowed whatever the
-// license state. With tenant signing the repodata lists it again only once the
+// cleared. A package past its retention, or purged, is a 409. With tenant signing the repodata lists it again only once the
 // tenant signs the new snapshot.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -69312,8 +70308,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdRpmPend
 
 // PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureWithResponse Upload the signature of a hosted RPM registry's pending repomd.xml
 //
-// Requires the `admin` role on `tenant_id`, and a license that includes hosted
-// registries for the organization. The body is the detached OpenPGP signature
+// Requires the `admin` role on `tenant_id`. The body is the detached OpenPGP signature
 // (armored or binary) of the pending repomd.xml. kurra verifies it against the
 // public keys registered on the registry, never signs, and on success serves the
 // repomd.xml with this signature, byte for byte, as repodata/repomd.xml.asc.
@@ -69338,7 +70333,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRegistriesRegistryIdRpmPend
 // Requires the `rubygems:delete` permission on `tenant_id`. Soft-removes every
 // published version of the gem, on every platform, as removing each one would. The gem
 // keeps its name in the registry, so new versions can be pushed at once; the removed
-// versions can never be pushed again. Not gated on the hosted-registry license.
+// versions can never be pushed again.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69355,8 +70350,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRuby
 //
 // Requires the `registries:hard_delete` permission on `tenant_id`. Purges every removed
 // version of the gem, on every platform, as purging each one would. Every version must
-// be removed first: a gem with a published version is a 409. Allowed whatever the
-// license state.
+// be removed first: a gem with a published version is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69378,7 +70372,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRubyge
 // pushed again. The content is kept until it is purged, so the version can be restored
 // within the registry's `retention_days`, which `gem yank` cannot do. A
 // platform-specific gem is removed with the `platform` query parameter and leaves the
-// other platforms of the version alone. Not gated on the hosted-registry license.
+// other platforms of the version alone.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69398,8 +70392,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdRuby
 // version still references the same content. A permanent purged tombstone stays, so the
 // version can never be pushed again, and the version stays marked "-" in `versions`.
 // The version must be removed first (a published version is a 409). Purging a purged
-// version repeats the delete, so a purge that failed part-way can be retried. Allowed
-// whatever the license state.
+// version repeats the delete, so a purge that failed part-way can be retried.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69418,7 +70411,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRubyge
 // back within the registry's `retention_days` of its removal, whether `gem yank` or an
 // administrator removed it: it downloads again, appears in the info document and
 // loses its "-" in `versions`, and its removal tombstone is cleared. A version past its
-// retention, or purged, is a 409. Allowed whatever the license state.
+// retention, or purged, is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69434,7 +70427,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdRubyge
 // GetApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithResponse List a registry's signing keys
 //
 // Requires the `registries:admin` permission on `tenant_id`. Revoked keys are included
-// with `revoked_at` set. Works whatever the license state.
+// with `revoked_at` set.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69450,9 +70443,8 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdSigning
 // PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithBodyWithResponse Register signing keys on a registry
 //
 // Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-// verify what is uploaded to it, and a license that includes hosted registries is required; on
-// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 // form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 // signatures against these keys and never holds private keys: a keyring containing private key
 // material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -69460,6 +70452,17 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdSigning
 // registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 // With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 // bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+// `warnings` entry saying so.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69475,9 +70478,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdSignin
 // PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysWithResponse Register signing keys on a registry
 //
 // Requires the `registries:admin` permission on `tenant_id`. On a hosted registry the keys
-// verify what is uploaded to it, and a license that includes hosted registries is required; on
-// an apt, rpm, apk, maven or helm mirror they verify what its upstream publishes, and no license is
-// required. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
+// verify what is uploaded to it; on an apt, rpm, apk, maven, helm or docker mirror they
+// verify what its upstream publishes. `public_key` is an OpenPGP public keyring, ASCII-armored or the binary
 // form base64-encoded; every primary key in it is registered, all or none. kurra only verifies
 // signatures against these keys and never holds private keys: a keyring containing private key
 // material, an expired or revoked key, RSA below 2048 bits, DSA, or binding signatures made with
@@ -69485,6 +70487,17 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdSignin
 // registered on the registry (revoked or not) is a 409. Other mirrors publish their own keys or sign nothing, and take none.
 // With `key_type` `rsa`, `public_key` is one RSA public key as PEM (PKIX or PKCS#1), at least 2048
 // bits, used for Alpine apk index signatures; it is stored as PKIX and `label` is its key name.
+// With `key_type` `cosign`, `public_key` is one ECDSA P-256 or RSA (2048 bits or more) public key
+// as PEM (PKIX), the cosign.pub of a key pair, used to check the key-based cosign signatures of
+// images on a docker mirror or an OCI helm mirror; it is stored as PKIX.
+// With `key_type` `notation`, `public_key` is one or more X.509 certificates as PEM, all registered or
+// none, which a Notation signature of an image on a docker mirror or an OCI helm mirror must be trusted
+// from: it is trusted when its certificate chain contains one of them. Each may be a CA, an intermediate
+// or a signing certificate. A certificate that has expired, an RSA key below 2048 bits, a curve other than
+// P-256, P-384 and P-521, or private key material is refused with 422. Revocation is not checked.
+// On a hosted apk registry the first RSA key turns signature checking on: until then a package is accepted unchecked,
+// and from then on every upload must carry a signature one of the keys verifies. The response then carries a
+// `warnings` entry saying so.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69500,8 +70513,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdSignin
 // PostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysKeyIdRevokeWithResponse Revoke a signing key
 //
 // Requires the `registries:admin` permission on `tenant_id`. The key stays listed with
-// `revoked_at` set and is no longer used to verify signatures. Works whatever the license
-// state and the registry's state. Revoking twice is a 409.
+// `revoked_at` set and is no longer used to verify signatures. Works whatever the
+// registry's state. Revoking twice is a 409.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69516,8 +70529,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdSignin
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformModulesWithBodyWithResponse Upload a Terraform module to a hosted registry
 //
-// Requires the `terraform:publish` permission on `tenant_id`, and a license
-// that includes hosted registries for the organization. Every attempt, refused
+// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 // ones included, is audited. Multipart form: "namespace", "name", "system"
 // (the module's target provider, such as "aws"), "version" (a semantic version, with
 // or without a leading "v"; build metadata such as 1.0.0+build is kept for display
@@ -69549,8 +70561,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // references the same content. A permanent purged tombstone stays, so the version can
 // never be uploaded again, and a purged version cannot be restored. The content must
 // be removed first (a published version is a 409). Purging purged content repeats the
-// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-// state, and on a removed registry.
+// delete, so a purge that failed part-way can be retried. Allowed
+// on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69571,8 +70583,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // references the same content. A permanent purged tombstone stays, so the version can
 // never be uploaded again, and a purged version cannot be restored. The content must
 // be removed first (a published version is a 409). Purging purged content repeats the
-// delete, so a purge that failed part-way can be retried. Allowed whatever the license
-// state, and on a removed registry.
+// delete, so a purge that failed part-way can be retried. Allowed
+// on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69595,7 +70607,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // version cannot be uploaded again, with or without build metadata. The archive is
 // kept until it is purged, so the version can be restored within the registry's
 // `retention_days`. Removing every version keeps the module with the registry.
-// Allowed whatever the license state. A configuration that already installed the
+// A configuration that already installed the
 // module keeps its `.terraform` copy and a lock file pins no module, so the next
 // `terraform init` fails for a pinned version.
 //
@@ -69620,7 +70632,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // version cannot be uploaded again, with or without build metadata. The archive is
 // kept until it is purged, so the version can be restored within the registry's
 // `retention_days`. Removing every version keeps the module with the registry.
-// Allowed whatever the license state. A configuration that already installed the
+// A configuration that already installed the
 // module keeps its `.terraform` copy and a lock file pins no module, so the next
 // `terraform init` fails for a pinned version.
 //
@@ -69640,7 +70652,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69658,7 +70670,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again and its removal tombstone is cleared. A version past its retention, or purged,
-// is a 409. Allowed whatever the license state.
+// is a 409.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69673,8 +70685,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 
 // PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersWithBodyWithResponse Upload a Terraform provider version to a hosted registry
 //
-// Requires the `terraform:publish` permission on `tenant_id`, and a license
-// that includes hosted registries for the organization. Every attempt, refused
+// Requires the `terraform:publish` permission on `tenant_id`. Every attempt, refused
 // ones included, is audited. Multipart form: "namespace", "type" (for example
 // "random" for terraform-provider-random), "version" (a semantic version, with or
 // without a leading "v"), "protocols" (optional, comma separated plugin protocol
@@ -69711,7 +70722,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // stays, so the version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69733,7 +70744,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // stays, so the version can never be uploaded again, and a purged version cannot be
 // restored. The content must be removed first (a published version is a 409).
 // Purging purged content repeats the delete, so a purge that failed part-way can be
-// retried. Allowed whatever the license state, and on a removed registry.
+// retried. Allowed on a removed registry.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69755,8 +70766,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // including links already issued; a removed version never reaches a mirror. The
 // provider and canonical version are tombstoned for good, so the same version cannot
 // be uploaded again. The content is kept until it is purged, so the version can be
-// restored within the registry's `retention_days`. Allowed whatever the license
-// state. A lock file that pins the version fails its next `terraform init` unless the
+// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 // provider is already in the plugin cache.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -69779,8 +70789,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // including links already issued; a removed version never reaches a mirror. The
 // provider and canonical version are tombstoned for good, so the same version cannot
 // be uploaded again. The content is kept until it is purged, so the version can be
-// restored within the registry's `retention_days`. Allowed whatever the license
-// state. A lock file that pins the version fails its next `terraform init` unless the
+// restored within the registry's `retention_days`. A lock file that pins the version fails its next `terraform init` unless the
 // provider is already in the plugin cache.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -69799,7 +70808,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again with every platform and its removal tombstone is cleared. A version past its
-// retention, or purged, is a 409. Allowed whatever the license state.
+// retention, or purged, is a 409.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69817,7 +70826,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraf
 // Requires the `registries:admin` permission on `tenant_id`. Brings a removed version
 // back within the registry's `retention_days` of its removal: it is listed and served
 // again with every platform and its removal tombstone is cleared. A version past its
-// retention, or purged, is a 409. Allowed whatever the license state.
+// retention, or purged, is a 409.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69851,9 +70860,31 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdTombsto
 	return ParseGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse(rsp)
 }
 
+// DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse Release a registry hostname
+//
+// Requires the `registries:admin` permission on `tenant_id`. Stops a custom hostname of
+// one of the tenant's registries serving, and frees its place against the registry's
+// hostname limit. Clients still using it will fail to connect, pull, push or log in, so
+// `confirm` must repeat the hostname or the request is a 422. The registry's primary
+// hostname and its platform hostname (`<slug>.<registry base domain>`) cannot be released
+// (409): make another hostname the primary first. A released hostname outside the registry
+// base domain can be claimed by anyone who passes verification; one under it stays
+// reserved to the tenant.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registry-hostnames/{hostname} (the `DeleteApiV1TenantsTenantIdRegistryHostnamesHostname` operationId).
+func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse(ctx context.Context, tenantId string, hostname string, params *DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse, error) {
+	rsp, err := c.DeleteApiV1TenantsTenantIdRegistryHostnamesHostname(ctx, tenantId, hostname, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse(rsp)
+}
+
 // GetApiV1TenantsTenantIdRolesWithResponse List a tenant's roles
 //
-// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission.
+// Every system role plus `tenant_id`'s own custom roles. Requires the `roles:read` permission. Available at every license tier; creating custom roles is an enterprise feature.
 // Each role carries `member_count` and `token_count` (this tenant's users and tokens holding it).
 //
 // Returns a wrapper object for the known response body format(s).
@@ -70379,8 +71410,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdSettingsWithResponse(ctx co
 
 // DeleteApiV1TenantsTenantIdShadowOverridesWithResponse Remove a guardrail override
 //
-// Requires the `registries:admin` permission on `tenant_id`. Allowed whatever the license
-// state. The name is probed again at its next publish or reservation; names already
+// Requires the `registries:admin` permission on `tenant_id`. The name is probed again at its next publish or reservation; names already
 // published stay published.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -70411,8 +71441,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdShadowOverridesWithResponse
 
 // PutApiV1TenantsTenantIdShadowOverridesWithBodyWithResponse Override the public-name guardrail for a name
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 // with a 409 when one of the tenant's mirrors already serves a public package of that
 // name, because every mirror of the tenant would refuse it from then on. Recording an
 // override for the exact name accepts that: later publishes and reservations of the name
@@ -70432,8 +71461,7 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdShadowOverridesWithBodyWith
 
 // PutApiV1TenantsTenantIdShadowOverridesWithResponse Override the public-name guardrail for a name
 //
-// Requires the `registries:admin` permission on `tenant_id` and a license that includes
-// hosted registries. Publishing a name to a hosted registry, or reserving it, is refused
+// Requires the `registries:admin` permission on `tenant_id`. Publishing a name to a hosted registry, or reserving it, is refused
 // with a 409 when one of the tenant's mirrors already serves a public package of that
 // name, because every mirror of the tenant would refuse it from then on. Recording an
 // override for the exact name accepts that: later publishes and reservations of the name
@@ -70474,7 +71502,9 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdUpstreamCredentialsWithResp
 // PostApiV1TenantsTenantIdUpstreamCredentialsWithBodyWithResponse Create an upstream credential
 //
 // Requires the `credentials:write` permission on `tenant_id`. The secret is
-// write-only: never echoed back, here or by any other endpoint.
+// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70490,7 +71520,9 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdUpstreamCredentialsWithBod
 // PostApiV1TenantsTenantIdUpstreamCredentialsWithResponse Create an upstream credential
 //
 // Requires the `credentials:write` permission on `tenant_id`. The secret is
-// write-only: never echoed back, here or by any other endpoint.
+// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
+// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
+// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70542,7 +71574,10 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdUpstreamCredentialsUpstream
 // Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 // change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 // edit does not). Registries referencing the credential pick up the new secret on their
-// next upstream fetch.
+// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+// in any state would be left outside the new list.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70560,7 +71595,10 @@ func (c *ClientWithResponses) PatchApiV1TenantsTenantIdUpstreamCredentialsUpstre
 // Requires the `credentials:write` permission on `tenant_id`. Only the fields present
 // change; send `secret` to rotate it, which sets `secret_rotated_at` (a rename or any other
 // edit does not). Registries referencing the credential pick up the new secret on their
-// next upstream fetch.
+// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
+// may be sent to: removing entries needs nothing more, but adding or replacing one requires
+// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
+// in any state would be left outside the new list.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70670,7 +71708,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdUsersWithResponse(ctx conte
 // include permissions the caller does not hold (403 `permission_escalation`; holders
 // of the system admin role may grant any role). A person who is not yet a member of
 // any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-// organization's member limit (`max_members`, unlimited when unset) is reached.
+// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70693,7 +71731,7 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdUsersWithBodyWithResponse(
 // include permissions the caller does not hold (403 `permission_escalation`; holders
 // of the system admin role may grant any role). A person who is not yet a member of
 // any tenant of the organization takes a seat: 403 `quota_exceeded` once the
-// organization's member limit (`max_members`, unlimited when unset) is reached.
+// organization's member limit (`max_members`, unlimited without a license limit) is reached.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70717,7 +71755,8 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdUsersWithResponse(ctx cont
 // role has permissions the caller lacks cannot be removed (403 `permission_escalation`,
 // system admin exempt). The removal now also revokes, in the same transaction, the
 // member's browser sessions and API tokens in this tenant (never another tenant's);
-// the audit event records how many of each.
+// the audit event records how many of each. Pending invites the user issued in this
+// tenant are withdrawn as well.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -70742,6 +71781,8 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdUsersUserIdWithResponse(
 // effect immediately: sessions resolve the role from the membership on every request,
 // and the member's API tokens in this tenant that carry permissions the new role does
 // not grant are revoked in the same transaction (the count is in the audit event).
+// A pending invite the member issued is withdrawn when it is moved to a role that no
+// longer covers the invite's role.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70766,6 +71807,8 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdUsersUserIdRoleWithBodyWith
 // effect immediately: sessions resolve the role from the membership on every request,
 // and the member's API tokens in this tenant that carry permissions the new role does
 // not grant are revoked in the same transaction (the count is in the audit event).
+// A pending invite the member issued is withdrawn when it is moved to a role that no
+// longer covers the invite's role.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70966,8 +72009,7 @@ func (c *ClientWithResponses) GetCargoSlugApiV1CratesWithResponse(ctx context.Co
 // '_', a letter first, at most 64 characters, not reserved) and the version a
 // semantic version. '-' and '_' are the same character and case is folded when
 // comparing names, so Foo_Bar and foo-bar are one crate. Publishing a version again,
-// in any spelling that differs only by build metadata, answers 409. The hosted-registry
-// license is required; a mirror answers 405. With strict mode on (the default) the
+// in any spelling that differs only by build metadata, answers 409. A mirror answers 405. With strict mode on (the default) the
 // crate name must be covered by one of the registry's reservations, or the publish is a
 // 403. The first publish of a name the tenant's hosted registries have not recorded is
 // checked against the tenant's Cargo mirrors: when one serves the crate the publish is a
@@ -71020,8 +72062,7 @@ func (c *ClientWithResponses) PutCargoSlugApiV1CratesCrateOwnersWithResponse(ctx
 
 // PutCargoSlugApiV1CratesCrateVersionUnyankWithResponse cargo unyank
 //
-// Clears a version's yanked flag. Needs the cargo:delete permission and is not
-// gated by the license. A version an administrator removed answers 404.
+// Clears a version's yanked flag. Needs the cargo:delete permission. A version an administrator removed answers 404.
 // https://doc.rust-lang.org/cargo/reference/registry-web-api.html#unyank
 //
 // Returns a wrapper object for the known response body format(s).
@@ -71039,7 +72080,7 @@ func (c *ClientWithResponses) PutCargoSlugApiV1CratesCrateVersionUnyankWithRespo
 //
 // Marks a version yanked: it stays downloadable and listed in the index with
 // yanked set, so existing lockfiles keep building and new resolution skips it.
-// Reversible with unyank, never removed or purged, and not gated by the license.
+// Reversible with unyank, never removed or purged.
 // Needs the cargo:delete permission. Yanking a yanked version answers ok. A version
 // an administrator removed answers 404.
 // https://doc.rust-lang.org/cargo/reference/registry-web-api.html#yank
@@ -71173,7 +72214,8 @@ func (c *ClientWithResponses) HeadComposerSlugPathWithResponse(ctx context.Conte
 // of the organisation, or ever published to one by the tenant, is a 403 on a
 // mirror (not a 404, which would let a GOPROXY list fall through to the next
 // entry), also when a copy is cached; golang.org/toolchain is never denied. A
-// mirror proxies the checksum databases sum.golang.org and
+// mirror proxies the .info of a version query (a branch, a commit id) live and
+// never stores it. A mirror proxies the checksum databases sum.golang.org and
 // sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 // tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 // Basic (netrc, any user name) credentials.
@@ -71205,7 +72247,8 @@ func (c *ClientWithResponses) GetGoSlugModuleWithResponse(ctx context.Context, s
 // of the organisation, or ever published to one by the tenant, is a 403 on a
 // mirror (not a 404, which would let a GOPROXY list fall through to the next
 // entry), also when a copy is cached; golang.org/toolchain is never denied. A
-// mirror proxies the checksum databases sum.golang.org and
+// mirror proxies the .info of a version query (a branch, a commit id) live and
+// never stores it. A mirror proxies the checksum databases sum.golang.org and
 // sum.golang.google.cn under sumdb/{name}/ (supported, latest, lookup and
 // tile requests) without sending any credential. Accepts Bearer (GOAUTH) and
 // Basic (netrc, any user name) credentials.
@@ -71236,7 +72279,7 @@ func (c *ClientWithResponses) GetHealthzWithResponse(ctx context.Context, reqEdi
 
 // PostHelmSlugApiChartsWithBodyWithResponse Upload a chart to a hosted Helm registry (ChartMuseum API)
 //
-// Requires the `helm:publish` permission and a license that includes hosted registries.
+// Requires the `helm:publish` permission.
 // A multipart form with the chart archive in `chart` and an optional `.prov` file in
 // `prov`. The chart name must be a valid OCI repository name (lowercase), else 422; a
 // chart name lives in one repository of the registry, fixed by its first push. A
@@ -71259,8 +72302,7 @@ func (c *ClientWithResponses) PostHelmSlugApiChartsWithBodyWithResponse(ctx cont
 //
 // Requires the `helm:delete` permission. Removes the chart version as an administrator's
 // removal does (see the admin API): it answers 404 at once, can be restored within the
-// registry's retention, and cannot be published again until restored. Allowed whatever
-// the license state.
+// registry's retention, and cannot be published again until restored.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -71396,8 +72438,7 @@ func (c *ClientWithResponses) HeadMavenSlugPathWithResponse(ctx context.Context,
 // decides whether release or snapshot versions are accepted, and its signature
 // policy whether a version needs verified signatures before it becomes available.
 // A request without a valid token gets 401 with a Basic challenge. The token
-// needs the maven:publish permission (403 otherwise) and the hosted-registry
-// license is required; a mirror answers 405. Every attempt is audited: each file
+// needs the maven:publish permission (403 otherwise); a mirror answers 405. Every attempt is audited: each file
 // stored (and one found already stored), the version becoming available, and each
 // refusal with the coordinates it named and the reason given. With strict mode on
 // (the default) the groupId must be covered by one of the registry's reservations,
@@ -71634,8 +72675,8 @@ func (c *ClientWithResponses) GetNugetSlugV3IndexJsonWithResponse(ctx context.Co
 // true duplicate answers 409, because `--skip-duplicate` treats every 409 as
 // success: a version that was removed earlier answers 403, a push of the same
 // version in flight answers 503 with Retry-After. A symbol package (.snupkg) is
-// refused with 501 and nothing is stored. Needs the nuget:publish permission
-// and the hosted-registry license; a mirror answers 405. The token is sent as
+// refused with 501 and nothing is stored. Needs the nuget:publish permission;
+// a mirror answers 405. The token is sent as
 // X-NuGet-ApiKey, as the Basic password after a challenge, or as a Bearer
 // token. Every attempt is audited. With strict mode on (the default) the id
 // must be covered by one of the registry's reservations, or the push is a 403.
@@ -71665,8 +72706,8 @@ func (c *ClientWithResponses) PutNugetSlugV3PushWithResponse(ctx context.Context
 // and autocomplete. The id and version are matched as NuGet matches them, so
 // the client's spelling does not matter. Unlisting a version that is unlisted
 // answers 204 and changes nothing. It is not a removal: it is reversible with a
-// relist and nothing is deleted or purged. Needs the nuget:delete permission and
-// is not gated by the license; a mirror answers 405. Every attempt is audited.
+// relist and nothing is deleted or purged. Needs the nuget:delete permission; a
+// mirror answers 405. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/package-publish-resource#delete-a-package
 //
 // Returns a wrapper object for the known response body format(s).
@@ -71683,8 +72724,7 @@ func (c *ClientWithResponses) DeleteNugetSlugV3PushIdVersionWithResponse(ctx con
 // PostNugetSlugV3PushIdVersionWithResponse nuget relist
 //
 // Lists a version again. Succeeds when the version is already listed. Needs the
-// nuget:delete permission and is not gated by the license; a mirror answers
-// 405. Every attempt is audited.
+// nuget:delete permission; a mirror answers 405. Every attempt is audited.
 // https://learn.microsoft.com/nuget/api/package-publish-resource#relist-a-package
 //
 // Returns a wrapper object for the known response body format(s).
@@ -72078,10 +73118,13 @@ func (c *ClientWithResponses) PostOauthTerraformTokenWithFormdataBodyWithRespons
 //
 // On a mirror registry, a cache-through fetch of an immutable package file (or its
 // `.metadata` core metadata) from the host named in the rewritten index url:
-// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-// host or a host its own index for the project names is served. The file name must
-// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+// writes it. A file not yet cached is fetched only when the project's own index lists
+// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+// project in the path and state a version the name can be read from (404 otherwise),
+// and a name reserved by a hosted registry, or any other project the file name can
+// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 // uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 // a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 // carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -72103,10 +73146,13 @@ func (c *ClientWithResponses) GetPypiSlugFilesNamePathWithResponse(ctx context.C
 //
 // On a mirror registry, a cache-through fetch of an immutable package file (or its
 // `.metadata` core metadata) from the host named in the rewritten index url:
-// path is "<scheme>/<host>/<path on that host>", and only the registry's upstream
-// host or a host its own index for the project names is served. The file name must
-// belong to the project in the path (404 otherwise), and a name reserved by a hosted
-// registry is a 403 also for cached files. On a hosted registry, serves a ready file
+// path is "<scheme>/<host>/<path on that host>", spelled as the rewritten index
+// writes it. A file not yet cached is fetched only when the project's own index lists
+// that exact url (its `.metadata` when the entry advertises core metadata, its `.asc`
+// when it states gpg-sig); otherwise it is a 404. The file name must belong to the
+// project in the path and state a version the name can be read from (404 otherwise),
+// and a name reserved by a hosted registry, or any other project the file name can
+// mean that is blocked, is refused also for cached files. On a hosted registry, serves a ready file
 // uploaded to it (or its `.metadata` core metadata when it has one), yanked or not;
 // a removed or unknown file is a 404 and never reaches an upstream. Hosted files
 // carry Content-Length, a strong ETag (the sha256) and Accept-Ranges, and support
@@ -72149,7 +73195,7 @@ func (c *ClientWithResponses) GetPypiSlugIntegrityNameVersionFilenameProvenanceW
 // blake2_256_digest is required and must match. Uploading the same file again
 // answers 200; a different file with the same name answers 400, a claim held by
 // another upload of the same file 503 with Retry-After, and a removed filename 400.
-// The hosted-registry license is required; a mirror answers 405. With strict mode
+// A mirror answers 405. With strict mode
 // on (the default) the project name must be covered by one of the registry's
 // reservations, or the upload is a 403. The first upload of a name no mirror of the
 // tenant has been told about is checked against the tenant's PyPI mirrors: when one
@@ -72245,6 +73291,21 @@ func (c *ClientWithResponses) HeadPypiSlugSimpleNameWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseHeadPypiSlugSimpleNameResponse(rsp)
+}
+
+// GetReadyzWithResponse Readiness check
+//
+// 200 while the instance accepts traffic; 503 while it is shutting down or its database does not answer.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /readyz (the `GetReadyz` operationId).
+func (c *ClientWithResponses) GetReadyzWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetReadyzResponse, error) {
+	rsp, err := c.GetReadyz(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReadyzResponse(rsp)
 }
 
 // GetRpmSlugPathWithResponse yum/dnf repository protocol
@@ -72343,8 +73404,8 @@ func (c *ClientWithResponses) PostRubygemsSlugApiV1ApiKeyWithResponse(ctx contex
 // rubygems.org accepts (ASCII letters, digits, '-', '_' and '.', at least one
 // letter, at most 255 characters) and the version a gem version; names compare
 // case-insensitively. Pushing a version again, in any spelling that has the same
-// canonical version for the platform (1.0 and 1.0.0), answers 409. The
-// hosted-registry license is required; a mirror answers 405. With strict mode on
+// canonical version for the platform (1.0 and 1.0.0), answers 409. A
+// mirror answers 405. With strict mode on
 // (the default) the gem name must be covered by one of the registry's reservations,
 // or the push is a 403. The first push of a name the tenant's hosted registries have
 // not recorded is checked against the tenant's RubyGems mirrors: when one serves the
@@ -72368,7 +73429,7 @@ func (c *ClientWithResponses) PostRubygemsSlugApiV1GemsWithResponse(ctx context.
 // Removes a version, as yank does on rubygems.org: it leaves the info document,
 // is marked with a "-" in versions and its .gem answers 404 at once. There is no
 // unyank, and the version can never be pushed again. Needs the rubygems:delete
-// permission and is not gated by the license. Parameters come from the query or a
+// permission. Parameters come from the query or a
 // form body; a second yank of the version answers 422.
 // https://guides.rubygems.org/rubygems-org-api/
 //
@@ -72388,7 +73449,7 @@ func (c *ClientWithResponses) DeleteRubygemsSlugApiV1GemsYankWithBodyWithRespons
 // Removes a version, as yank does on rubygems.org: it leaves the info document,
 // is marked with a "-" in versions and its .gem answers 404 at once. There is no
 // unyank, and the version can never be pushed again. Needs the rubygems:delete
-// permission and is not gated by the license. Parameters come from the query or a
+// permission. Parameters come from the query or a
 // form body; a second yank of the version answers 422.
 // https://guides.rubygems.org/rubygems-org-api/
 //
@@ -72767,8 +73828,7 @@ func (c *ClientWithResponses) PutV2NameBlobsUploadsUuidWithResponse(ctx context.
 // Served on a hosted Docker or Helm registry hostname, never on kurra's own primary host.
 // Removes the repository's link to the blob; other repositories keep theirs. Refused
 // with 409 `DENIED` while a manifest of the repository still names the blob, so delete
-// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm) but not the
-// hosted-registry license.
+// the manifest first. Needs `oci:delete` (Docker) or `helm:delete` (Helm).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -72808,8 +73868,7 @@ func (c *ClientWithResponses) GetV2NameBlobsDigestWithResponse(ctx context.Conte
 // registry a tag removes only the tag; on a Helm registry a tag removes the chart version
 // (Helm has no other way to remove), with every manifest it was pushed as, and the version
 // cannot be published again until an administrator restores it. Needs `oci:delete` (Docker)
-// or `helm:delete` (Helm) but not the hosted-registry license. A mirror answers 405
-// `UNSUPPORTED`.
+// or `helm:delete` (Helm). A mirror answers 405 `UNSUPPORTED`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -72842,9 +73901,8 @@ func (c *ClientWithResponses) GetV2NameManifestsReferenceWithResponse(ctx contex
 // PutV2NameManifestsReferenceWithBodyWithResponse Push a manifest or image index
 //
 // Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-// and the hosted-registry license; every blob and child manifest the manifest names
-// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 // the chart name must be the last component of the repository, the tag must be the
 // chart version (`+` written as `_`), a published version is immutable (the same chart
 // again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -72865,9 +73923,8 @@ func (c *ClientWithResponses) PutV2NameManifestsReferenceWithBodyWithResponse(ct
 // PutV2NameManifestsReferenceWithResponse Push a manifest or image index
 //
 // Served on a hosted Docker or Helm registry hostname, never on kurra's own primary
-// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm)
-// and the hosted-registry license; every blob and child manifest the manifest names
-// must already be in the repository. A hosted Helm registry accepts only Helm charts:
+// host. A hosted registry needs the `oci:publish` permission (Docker) or `helm:publish` (Helm);
+// every blob and child manifest the manifest names must already be in the repository. A hosted Helm registry accepts only Helm charts:
 // the chart name must be the last component of the repository, the tag must be the
 // chart version (`+` written as `_`), a published version is immutable (the same chart
 // again is accepted, other content is a 409 `DENIED`), a removed version cannot be
@@ -73076,6 +74133,13 @@ func ParseGetApiV1MeActivityResponse(rsp *http.Response) (*GetApiV1MeActivityRes
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -73373,6 +74437,13 @@ func ParseGetApiV1MeTokensResponse(rsp *http.Response) (*GetApiV1MeTokensRespons
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -73456,6 +74527,13 @@ func ParseDeleteApiV1MeTokensTokenIdResponse(rsp *http.Response) (*DeleteApiV1Me
 	case rsp.StatusCode == 204:
 		break // No content-type
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest ApiErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -73505,6 +74583,13 @@ func ParseGetApiV1OrganizationsResponse(rsp *http.Response) (*GetApiV1Organizati
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -75516,6 +76601,13 @@ func ParsePostApiV1OrganizationsOrgIdTenantsResponse(rsp *http.Response) (*PostA
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -75551,6 +76643,13 @@ func ParseGetApiV1OrganizationsOrgIdTenantsMineResponse(rsp *http.Response) (*Ge
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -75853,6 +76952,13 @@ func ParsePostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse(rsp *http.Re
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -75899,6 +77005,20 @@ func ParsePostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse(rsp *http.
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -77821,12 +78941,26 @@ func ParsePostApiV1TenantsTenantIdRegistriesResponse(rsp *http.Response) (*PostA
 		}
 		response.JSON422 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -77971,6 +79105,13 @@ func ParsePatchApiV1TenantsTenantIdRegistriesRegistryIdResponse(rsp *http.Respon
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -78634,13 +79775,6 @@ func ParsePutApiV1TenantsTenantIdRegistriesRegistryIdApkRepositoriesBranchRepoAr
 		}
 		response.JSON400 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest ApiErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -79029,13 +80163,6 @@ func ParsePutApiV1TenantsTenantIdRegistriesRegistryIdAptSuitesSuitePendingReleas
 			return nil, err
 		}
 		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest ApiErrorResponse
@@ -81992,6 +83119,13 @@ func ParsePostApiV1TenantsTenantIdRegistriesRegistryIdRestoreResponse(rsp *http.
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -82329,13 +83463,6 @@ func ParsePutApiV1TenantsTenantIdRegistriesRegistryIdRpmPendingRepomdSignatureRe
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest ApiErrorResponse
@@ -82712,7 +83839,8 @@ func ParsePostApiV1TenantsTenantIdRegistriesRegistryIdSigningKeysResponse(rsp *h
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest struct {
-			Data *[]RegistrySigningKey `json:"data,omitempty"`
+			Data     *[]RegistrySigningKey `json:"data,omitempty"`
+			Warnings *[]string             `json:"warnings,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -83409,6 +84537,22 @@ func ParseGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse(rsp *htt
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse parses an HTTP response from a DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse call
+func ParseDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse(rsp *http.Response) (*DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
@@ -86288,6 +87432,7 @@ func ParseGetOauthGithubOnboardingResponse(rsp *http.Response) (*GetOauthGithubO
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			AvatarUrl             *string            `json:"avatar_url,omitempty"`
+			CanCreateOrganization *bool              `json:"can_create_organization,omitempty"`
 			HasExistingMembership *bool              `json:"has_existing_membership,omitempty"`
 			Login                 *string            `json:"login,omitempty"`
 			Name                  *string            `json:"name,omitempty"`
@@ -86409,6 +87554,13 @@ func ParsePostOauthGithubOnboardingAcceptInviteResponse(rsp *http.Response) (*Po
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -86545,6 +87697,13 @@ func ParsePostOauthGithubSelectOrganizationNewOrganizationResponse(rsp *http.Res
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -86816,6 +87975,39 @@ func ParseHeadPypiSlugSimpleNameResponse(rsp *http.Response) (*HeadPypiSlugSimpl
 	response := &HeadPypiSlugSimpleNameResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetReadyzResponse parses an HTTP response from a GetReadyzWithResponse call
+func ParseGetReadyzResponse(rsp *http.Response) (*GetReadyzResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReadyzResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil

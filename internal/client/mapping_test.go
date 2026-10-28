@@ -143,9 +143,9 @@ func TestFromGen_FullBodies(t *testing.T) {
 	}
 
 	t.Run("tenant", func(t *testing.T) {
-		c := serve(t, `{"id":"t1","organization_id":"o1","name":"Staging","slug":"staging","max_upstreams":9,"created_at":"2026-01-01T00:00:00Z"}`)
+		c := serve(t, `{"id":"t1","organization_id":"o1","name":"Staging","slug":"staging","created_at":"2026-01-01T00:00:00Z"}`)
 		got, err := c.CreateTenant(t.Context(), "o1", "Staging", "staging", "")
-		want := &Tenant{ID: "t1", OrganizationID: "o1", Name: "Staging", Slug: "staging", MaxUpstreams: 9, CreatedAt: "2026-01-01T00:00:00Z"}
+		want := &Tenant{ID: "t1", OrganizationID: "o1", Name: "Staging", Slug: "staging", CreatedAt: "2026-01-01T00:00:00Z"}
 		if err != nil || !reflect.DeepEqual(got, want) {
 			t.Errorf("tenant = %+v, %v; want %+v", got, err, want)
 		}

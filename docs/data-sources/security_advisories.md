@@ -60,8 +60,12 @@ Read-Only:
 - `checked_at` (String)
 - `decision` (String)
 - `ecosystem` (String)
+- `kev_count` (Number) How many of the row's advisories are on CISA's Known Exploited Vulnerabilities list; null when the catalogue was unavailable or no advisory resolved to a CVE.
+- `kev_ransomware` (Boolean) Whether any of those entries is linked to ransomware; null under the same conditions as `kev_count`.
 - `name` (String)
 - `version` (String)
+- `worst_epss` (Attributes) The highest-probability EPSS reading among all of the row's advisories, not only the listed ones; null when none is scored. (see [below for nested schema](#nestedatt--advisories--worst_epss))
+- `worst_kev` (Attributes) The most significant Known Exploited Vulnerabilities entry among the row's advisories; null when none. (see [below for nested schema](#nestedatt--advisories--worst_kev))
 - `worst_severity` (String)
 
 <a id="nestedatt--advisories--advisories"></a>
@@ -74,6 +78,7 @@ Read-Only:
 - `cvss_vector` (String)
 - `cvss_version` (String)
 - `cwes` (List of String)
+- `epss` (Attributes) The EPSS exploit-likelihood reading of the advisory's CVE; null when it has no CVE or none is scored. (see [below for nested schema](#nestedatt--advisories--advisories--epss))
 - `id` (String)
 - `modified` (String)
 - `patched_versions` (String)
@@ -82,3 +87,43 @@ Read-Only:
 - `title` (String)
 - `url` (String)
 - `vulnerable_versions` (String)
+
+<a id="nestedatt--advisories--advisories--epss"></a>
+### Nested Schema for `advisories.advisories.epss`
+
+Read-Only:
+
+- `cve` (String)
+- `percentile` (Number)
+- `probability` (Number)
+- `score_date` (String) The feed date of the reading (`YYYY-MM-DD`).
+- `tier` (String) `very_high`, `high`, `moderate`, `low` or `very_low`.
+
+
+
+<a id="nestedatt--advisories--worst_epss"></a>
+### Nested Schema for `advisories.worst_epss`
+
+Read-Only:
+
+- `cve` (String)
+- `percentile` (Number)
+- `probability` (Number)
+- `score_date` (String) The feed date of the reading (`YYYY-MM-DD`).
+- `tier` (String) `very_high`, `high`, `moderate`, `low` or `very_low`.
+
+
+<a id="nestedatt--advisories--worst_kev"></a>
+### Nested Schema for `advisories.worst_kev`
+
+Read-Only:
+
+- `cve` (String)
+- `date_added` (String) When CISA listed the CVE (`YYYY-MM-DD`).
+- `due_date` (String) CISA's remediation due date for US federal civilian agencies; not a deadline for anyone else. Empty when the catalogue gives none.
+- `known_ransomware_use` (Boolean)
+- `product` (String)
+- `reference_urls` (List of String) Links from the catalogue's notes: some are CISA's own, the rest belong to other sites.
+- `required_action` (String) CISA's text, verbatim.
+- `vendor_project` (String)
+- `vulnerability_name` (String)
