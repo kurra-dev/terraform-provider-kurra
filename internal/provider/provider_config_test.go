@@ -17,7 +17,7 @@ import (
 	kurraclient "github.com/kurra-dev/terraform-provider-kurra/internal/client"
 )
 
-var validToken = "cg_" + strings.Repeat("a", 64)
+var validToken = "kurra_" + strings.Repeat("a", 64)
 
 // configure runs KurraProvider.Configure with the given endpoint/token config
 // values (a Go string, nil for null, or tftypes.UnknownValue for unknown).
@@ -93,6 +93,24 @@ func TestConfigure_MissingEndpointAndToken(t *testing.T) {
 	// The errors point at the offending attribute.
 	if p := resp.Diagnostics.Errors()[0]; p.Summary() == "" {
 		t.Error("empty summary")
+	}
+}
+
+func TestConfigure_ValidTokenDoesNotWarn(t *testing.T) {
+	t.Setenv("KURRA_ENDPOINT", "")
+	t.Setenv("KURRA_TOKEN", "")
+	if resp := configure(t, "https://kurra.example.com", validToken); len(resp.Diagnostics) != 0 {
+		t.Errorf("a kurra_<64 hex> token must not warn: %v", diagSummaries(resp.Diagnostics))
+	}
+}
+
+// kurra renamed its token prefix from cg_ to kurra_ and refuses the old one.
+func TestConfigure_LegacyPrefixWarns(t *testing.T) {
+	t.Setenv("KURRA_ENDPOINT", "")
+	t.Setenv("KURRA_TOKEN", "")
+	resp := configure(t, "https://kurra.example.com", "cg_"+strings.Repeat("a", 64))
+	if got := diagSummaries(resp.Diagnostics); len(got) != 1 || got[0] != "Warning: Unexpected kurra token format" {
+		t.Errorf("diagnostics = %v", got)
 	}
 }
 

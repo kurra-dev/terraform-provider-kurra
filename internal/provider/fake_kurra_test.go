@@ -145,7 +145,7 @@ func (f *fakeKurra) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			tok := map[string]any{
 				"id": id, "tenant_id": "tenant_1", "name": body["name"], "role": "admin",
-				"plaintext": "cg_" + strings.Repeat("b", 64), "created_at": "2026-01-01T00:00:00Z", "created_by": "user_1",
+				"plaintext": "kurra_" + strings.Repeat("b", 64), "created_at": "2026-01-01T00:00:00Z", "created_by": "user_1",
 				"scope": map[string]any{"permissions": body["permissions"], "registry_scope": scope, "registry_ids": orEmpty(body["registry_ids"])},
 			}
 			if body["never_expires"] != true {
@@ -233,7 +233,7 @@ func (f *fakeKurra) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				id := f.id("tok")
 				tok := map[string]any{
 					"id": id, "tenant_id": tenant, "name": body["name"], "service_principal_id": spID,
-					"plaintext": "cg_" + strings.Repeat("a", 64), "created_at": "2026-01-01T00:00:00Z",
+					"plaintext": "kurra_" + strings.Repeat("a", 64), "created_at": "2026-01-01T00:00:00Z",
 					"scope": map[string]any{
 						"permissions": body["permissions"], "registry_scope": body["registry_scope"],
 						"registry_ids": orEmpty(body["registry_ids"]),

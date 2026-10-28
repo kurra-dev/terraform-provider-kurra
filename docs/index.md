@@ -42,4 +42,4 @@ variable "kurra_token" {
 ### Optional
 
 - `endpoint` (String) Base URL of the kurra deployment's admin API, e.g. `https://kurra.example.com`. Falls back to the `KURRA_ENDPOINT` environment variable if unset.
-- `token` (String, Sensitive) Bearer token for kurra's admin API (format `cg_<64 hex chars>`, minted via `POST /api/v1/tenants/{tenant_id}/tokens` or printed once by a fresh deployment's bootstrap). Falls back to the `KURRA_TOKEN` environment variable if unset. See this provider's top-level description for which resources a given token's scope can manage.
+- `token` (String, Sensitive) Bearer token for kurra's admin API (format `kurra_<64 hex chars>`, minted via `POST /api/v1/me/tokens` or printed once by a fresh deployment's bootstrap). Falls back to the `KURRA_TOKEN` environment variable if unset. See this provider's top-level description for which resources a given token's scope can manage.

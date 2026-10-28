@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix: the provider warned "Unexpected kurra token format" for every current
+  token. kurra's token prefix is `kurra_` (it was `cg_`); the format check and
+  docs now match.
 - **Tracks kurra `b4bc665c`** (main). Breaking, but this provider is still
   unreleased:
   - `kurra_upstream_credential`: new required `allowed_upstreams` (1 to 25
