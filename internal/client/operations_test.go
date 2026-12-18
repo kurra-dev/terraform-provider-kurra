@@ -145,15 +145,47 @@ func operations() []op {
 			return ignoreResult(c.UpdateSSOConnection(ctx, org, id, SSOConnectionInput{Name: "n", SAMLIdPMetadataXML: "<x/>"}))
 		}},
 		{"RotateSSOClientSecret", "POST", o + "/sso-connections/" + id + "/rotate-secret", 204, ``, func(c *Client, ctx context.Context) error { return c.RotateSSOClientSecret(ctx, org, id, "s") }},
-		{"CreateSSOMappingRule", "POST", o + "/sso-connections/" + id + "/mapping-rules", 201, `{"data":[{"id":"r"}]}`, func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.CreateSSOMappingRule(ctx, org, id, "groups", "v", "exact", ten, "reader"))
+		{"CreateSSOBinding", "POST", o + "/sso-connections/" + id + "/bindings", 201, `{"data":[{"id":"b"}]}`, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.CreateSSOBinding(ctx, org, id, "groups", "v", ten, "reader"))
 		}},
-		{"GetSSOMappingRule", "GET", o + "/sso-connections/" + id + "/mapping-rules", 200, listOf(`{"id":"` + id + `"}`), func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.GetSSOMappingRule(ctx, org, id, id))
+		{"GetSSOBinding", "GET", o + "/sso-connections/" + id + "/bindings", 200, listOf(`{"id":"` + id + `"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.GetSSOBinding(ctx, org, id, id))
 		}},
-		{"DeleteSSOMappingRule", "DELETE", o + "/sso-connections/" + id + "/mapping-rules/" + id, 204, ``, func(c *Client, ctx context.Context) error {
-			return c.DeleteSSOMappingRule(ctx, org, id, id)
+		{"UpdateSSOBinding", "PATCH", o + "/sso-connections/" + id + "/bindings/" + id, 200, ``, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.UpdateSSOBinding(ctx, org, id, id, nil, nil, ptr("reader")))
 		}},
+		{"DeleteSSOBinding", "DELETE", o + "/sso-connections/" + id + "/bindings/" + id, 204, ``, func(c *Client, ctx context.Context) error {
+			return c.DeleteSSOBinding(ctx, org, id, id)
+		}},
+		{"ListSSOBindings", "GET", o + "/sso-connections/" + id + "/bindings", 200, listOf(`{"id":"b"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.ListSSOBindings(ctx, org, id))
+		}},
+		{"SetSSOBindingOrder", "PUT", o + "/sso-connections/" + id + "/tenants/" + ten + "/binding-order", 200, listOf(`{"id":"b"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.SetSSOBindingOrder(ctx, org, id, ten, []string{"b"}))
+		}},
+		{"ListSSOOrgRoleRules", "GET", o + "/sso-connections/" + id + "/org-role-rules", 200, listOf(`{"attribute":"groups"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.ListSSOOrgRoleRules(ctx, org, id))
+		}},
+		{"ListOrgRoles", "GET", o + "/roles", 200, listOf(`{"role":"owner"}`), func(c *Client, ctx context.Context) error { return ignoreResult(c.ListOrgRoles(ctx, org)) }},
+		{"ListOrgTenantRoles", "GET", o + "/tenants/" + ten + "/roles", 200, listOf(`{"id":"a"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.ListOrgTenantRoles(ctx, org, ten))
+		}},
+		{"CreateImageAdvisoryException", "POST", t + "/image-advisories/exceptions", 201, ``, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.CreateImageAdvisoryException(ctx, ten, ImageAdvisoryExceptionInput{VulnerabilityID: "CVE-1", Reason: "r", ExpiresAt: "2027-01-01T00:00:00Z"}))
+		}},
+		{"GetImageAdvisoryException", "GET", t + "/image-advisories/exceptions", 200, `{"exceptions":[{"id":"` + id + `"}]}`, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.GetImageAdvisoryException(ctx, ten, id))
+		}},
+		{"DeleteImageAdvisoryException", "DELETE", t + "/image-advisories/exceptions/" + id, 204, ``, func(c *Client, ctx context.Context) error {
+			return c.DeleteImageAdvisoryException(ctx, ten, id)
+		}},
+		{"GetImageAdvisories", "GET", t + "/image-advisories", 200, ``, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.GetImageAdvisories(ctx, ten, "n", "sha256:x"))
+		}},
+		{"GetOCIBuildInfo", "GET", t + "/oci-images/build-info", 200, listOf(`{"registry_id":"reg_1"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.GetOCIBuildInfo(ctx, ten, "n", "sha256:x", ""))
+		}},
+		{"ListSigningKeys", "GET", t + "/signing-keys", 200, listOf(`{"key_id":"k1"}`), func(c *Client, ctx context.Context) error { return ignoreResult(c.ListSigningKeys(ctx, ten)) }},
 		{"DeleteSSOConnection", "DELETE", o + "/sso-connections/" + id, 204, ``, func(c *Client, ctx context.Context) error { return c.DeleteSSOConnection(ctx, org, id) }},
 
 		{"CreateNetworkAllowlistEntry", "POST", o + "/network-allowlist", 201, ``, func(c *Client, ctx context.Context) error {
@@ -164,17 +196,17 @@ func operations() []op {
 		}},
 		{"DeleteNetworkAllowlistEntry", "DELETE", o + "/network-allowlist/" + id, 204, ``, func(c *Client, ctx context.Context) error { return c.DeleteNetworkAllowlistEntry(ctx, org, id) }},
 
-		{"CreateWorkloadIdentityTrustPolicy", "POST", o + "/workload-identity/trust-policies", 201, ``, func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.CreateWorkloadIdentityTrustPolicy(ctx, org, WorkloadIdentityTrustPolicyInput{Provider: "github_actions", RegistryScope: "selected", RegistryIDs: []string{"r"}, RepositoryID: "1", RepositoryOwnerID: "2"}))
+		{"CreateWorkloadIdentityTrustPolicy", "POST", t + "/workload-identity/trust-policies", 201, ``, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.CreateWorkloadIdentityTrustPolicy(ctx, WorkloadIdentityTrustPolicyInput{TenantID: ten, Provider: "github_actions", RegistryScope: "selected", RegistryIDs: []string{"r"}, RepositoryID: "1", RepositoryOwnerID: "2"}))
 		}},
-		{"GetWorkloadIdentityTrustPolicy", "GET", o + "/workload-identity/trust-policies", 200, listOf(`{"id":"` + id + `"}`), func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.GetWorkloadIdentityTrustPolicy(ctx, org, id))
+		{"GetWorkloadIdentityTrustPolicy", "GET", t + "/workload-identity/trust-policies", 200, listOf(`{"id":"` + id + `"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.GetWorkloadIdentityTrustPolicy(ctx, ten, id))
 		}},
-		{"UpdateWorkloadIdentityTrustPolicy", "PATCH", o + "/workload-identity/trust-policies/" + id, 200, ``, func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.UpdateWorkloadIdentityTrustPolicy(ctx, org, id, WorkloadIdentityTrustPolicyUpdate{Repository: "r", RegistryScope: "all"}))
+		{"UpdateWorkloadIdentityTrustPolicy", "PATCH", t + "/workload-identity/trust-policies/" + id, 200, ``, func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.UpdateWorkloadIdentityTrustPolicy(ctx, ten, id, WorkloadIdentityTrustPolicyUpdate{Repository: "r", RegistryScope: "all"}))
 		}},
-		{"DeleteWorkloadIdentityTrustPolicy", "DELETE", o + "/workload-identity/trust-policies/" + id, 204, ``, func(c *Client, ctx context.Context) error {
-			return c.DeleteWorkloadIdentityTrustPolicy(ctx, org, id)
+		{"DeleteWorkloadIdentityTrustPolicy", "DELETE", t + "/workload-identity/trust-policies/" + id, 204, ``, func(c *Client, ctx context.Context) error {
+			return c.DeleteWorkloadIdentityTrustPolicy(ctx, ten, id)
 		}},
 
 		{"ListPermissions", "GET", "/api/v1/permissions", 200, listOf(`{"key":"k"}`), func(c *Client, ctx context.Context) error { return ignoreResult(c.ListPermissions(ctx)) }},
@@ -182,8 +214,8 @@ func operations() []op {
 		{"ListDeliveryCapabilities", "GET", "/api/v1/delivery-capabilities", 200, listOf(`{"ecosystem":"npm"}`), func(c *Client, ctx context.Context) error {
 			return ignoreResult(c.ListDeliveryCapabilities(ctx))
 		}},
-		{"ListWorkloadIdentityProviders", "GET", o + "/workload-identity/providers", 200, listOf(`{"id":"github_actions"}`), func(c *Client, ctx context.Context) error {
-			return ignoreResult(c.ListWorkloadIdentityProviders(ctx, org))
+		{"ListWorkloadIdentityProviders", "GET", t + "/workload-identity/providers", 200, listOf(`{"id":"github_actions"}`), func(c *Client, ctx context.Context) error {
+			return ignoreResult(c.ListWorkloadIdentityProviders(ctx, ten))
 		}},
 		{"ListBlockedArtifacts", "GET", t + "/security/blocked-artifacts", 200, ``, func(c *Client, ctx context.Context) error {
 			return ignoreResult3(c.ListBlockedArtifacts(ctx, ten, BlockedArtifactFilter{}))
@@ -259,7 +291,8 @@ func TestOperations_NonSuccessIsAPIError(t *testing.T) {
 func TestListScanningGets_ReportNotFoundWhenAbsent(t *testing.T) {
 	scanners := map[string]bool{
 		"GetTenant": true, "GetToken": true, "GetServicePrincipalToken": true, "GetRegistryAllowlistEntry": true,
-		"GetOrgMembership": true, "GetSSOMappingRule": true, "GetNetworkAllowlistEntry": true, "GetWorkloadIdentityTrustPolicy": true,
+		"GetOrgMembership": true, "GetSSOBinding": true, "GetNetworkAllowlistEntry": true, "GetWorkloadIdentityTrustPolicy": true,
+		"GetImageAdvisoryException": true,
 	}
 	for _, o := range operations() {
 		if !scanners[o.name] {

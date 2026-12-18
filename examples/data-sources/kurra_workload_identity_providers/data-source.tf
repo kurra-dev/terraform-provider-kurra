@@ -1,6 +1,6 @@
 # What the server supports, and what each trust-policy field means for it.
 data "kurra_workload_identity_providers" "this" {
-  organization_id = kurra_organization.this.id
+  tenant_id = kurra_tenant.staging.id
 }
 
 locals {
@@ -9,7 +9,6 @@ locals {
 
 # Fail the plan early if the server doesn't know the provider, instead of at apply.
 resource "kurra_workload_identity_trust_policy" "acme_main" {
-  organization_id      = kurra_organization.this.id
   provider_name        = local.github.id
   repository           = "acme/*" # a ${local.github.repository_label}, e.g. ${local.github.repository_example}
   ref                  = "refs/heads/main"

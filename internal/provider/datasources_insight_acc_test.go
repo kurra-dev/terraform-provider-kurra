@@ -13,7 +13,7 @@ import (
 
 func TestAccDataSources_workloadIdentityProviders(t *testing.T) {
 	_, srvURL := newCannedKurra(t, map[string]any{
-		"/api/v1/organizations/org_1/workload-identity/providers": map[string]any{"data": []map[string]any{
+		"/api/v1/tenants/tenant_1/workload-identity/providers": map[string]any{"data": []map[string]any{
 			{
 				"id": "github_actions", "display_name": "GitHub Actions", "issuer": "https://token.actions.githubusercontent.com",
 				"audience": "kurra", "immutable_ids": true, "example_subject": "repo:acme/app:ref:refs/heads/main",
@@ -28,7 +28,7 @@ func TestAccDataSources_workloadIdentityProviders(t *testing.T) {
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{{
 			Config: fakeProviderConfig(srvURL) + `
-data "kurra_workload_identity_providers" "all" { organization_id = "org_1" }
+data "kurra_workload_identity_providers" "all" { tenant_id = "tenant_1" }
 
 # The use this data source exists for: validating provider_name against what the server supports.
 output "github_audience" {

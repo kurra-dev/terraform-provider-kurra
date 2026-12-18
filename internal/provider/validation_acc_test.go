@@ -51,8 +51,6 @@ func TestAccValidation_enumsAndRequiredAttributes(t *testing.T) {
   organization_id   = "org_1"
   name              = "x"
   protocol          = "ldap"
-  default_tenant_id = "t"
-  default_role      = "reader"
 }`, `value must be one of`},
 		"bucket auth_mode": {`resource "kurra_bucket" "x" {
   tenant_id = "t"
@@ -79,19 +77,19 @@ func TestAccValidation_enumsAndRequiredAttributes(t *testing.T) {
 
   allowed_upstreams = ["https://registry.npmjs.org/"]
 }`, `value must be one of`},
-		"sso default role without tenant": {`resource "kurra_sso_connection" "x" {
+		"sso binding attribute without value": {`resource "kurra_sso_binding" "x" {
   organization_id = "org_1"
-  name            = "x"
-  protocol        = "saml"
-  default_role    = "reader"
-}`, `(?s)default_tenant_id`},
+  connection_id   = "c"
+  tenant_id       = "t"
+  attribute       = "groups"
+  role            = "reader"
+}`, `(?s)value`},
 		"tenant grant_creator": {`resource "kurra_tenant" "x" {
   organization_id = "o"
   name            = "n"
   grant_creator   = "read_only"
 }`, `value must be one of`},
 		"trust policy scope": {`resource "kurra_workload_identity_trust_policy" "x" {
-  organization_id      = "o"
   provider_name        = "github_actions"
   repository           = "a/b"
   ref                  = "main"
@@ -134,7 +132,6 @@ func TestAccValidation_notLicensedIsReported(t *testing.T) {
 	}{{501, "not_implemented"}, {403, "not_entitled"}} {
 		for _, tc := range []struct{ method, path, hcl string }{
 			{"POST", "/trust-policies", `resource "kurra_workload_identity_trust_policy" "x" {
-  organization_id      = "org_1"
   provider_name        = "github_actions"
   repository           = "a/b"
   ref                  = "main"
@@ -157,8 +154,6 @@ func TestAccValidation_notLicensedIsReported(t *testing.T) {
   organization_id   = "org_1"
   name              = "x"
   protocol          = "saml"
-  default_tenant_id = "t"
-  default_role      = "reader"
 }`},
 		} {
 			t.Run(fmt.Sprintf("%d %s", status.code, tc.path), func(t *testing.T) {
@@ -181,6 +176,18 @@ func TestAccValidation_notLicensedIsReported(t *testing.T) {
 func TestAccValidation_malformedImportIDs(t *testing.T) {
 	_, url := newFakeKurra(t)
 	cases := []struct{ addr, id, hcl string }{
+		{"kurra_sso_binding_order.x", "org/conn", `resource "kurra_sso_binding_order" "x" {
+  organization_id = "o"
+  connection_id   = "c"
+  tenant_id       = "t"
+  binding_ids     = ["b"]
+}`},
+		{"kurra_image_advisory_exception.x", "tenant_only", `resource "kurra_image_advisory_exception" "x" {
+  tenant_id        = "t"
+  vulnerability_id = "CVE-1"
+  reason           = "r"
+  expires_at       = "2027-01-01T00:00:00Z"
+}`},
 		{"kurra_tenant.x", "only-org", `resource "kurra_tenant" "x" {
   organization_id = "o"
   name            = "n"
@@ -202,7 +209,7 @@ func TestAccValidation_malformedImportIDs(t *testing.T) {
   user_id         = "u"
   role            = "viewer"
 }`},
-		{"kurra_sso_mapping_rule.x", "org/conn", `resource "kurra_sso_mapping_rule" "x" {
+		{"kurra_sso_binding.x", "org/conn", `resource "kurra_sso_binding" "x" {
   organization_id = "o"
   connection_id   = "c"
   attribute       = "groups"
@@ -214,8 +221,6 @@ func TestAccValidation_malformedImportIDs(t *testing.T) {
   organization_id   = "o"
   name              = "x"
   protocol          = "saml"
-  default_tenant_id = "t"
-  default_role      = "reader"
 }`},
 		{"kurra_network_allowlist_entry.x", "org_only", `resource "kurra_network_allowlist_entry" "x" {
   organization_id = "o"
@@ -234,8 +239,7 @@ func TestAccValidation_malformedImportIDs(t *testing.T) {
 
   allowed_upstreams = ["https://registry.npmjs.org/"]
 }`},
-		{"kurra_workload_identity_trust_policy.x", "org_only", `resource "kurra_workload_identity_trust_policy" "x" {
-  organization_id      = "o"
+		{"kurra_workload_identity_trust_policy.x", "tenant_only", `resource "kurra_workload_identity_trust_policy" "x" {
   provider_name        = "github_actions"
   repository           = "a/b"
   ref                  = "main"

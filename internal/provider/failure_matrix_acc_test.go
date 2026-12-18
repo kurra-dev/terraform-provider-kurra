@@ -109,16 +109,14 @@ func failureCases() []failureCase {
   organization_id    = "org_1"
   name               = "Okta"
   protocol           = "oidc"
-  default_tenant_id  = "tenant_1"
-  default_role       = "reader"
   oidc_issuer        = "https://idp.example.com"
   oidc_client_id     = "c"
   oidc_client_secret = "s"
 }`,
 		},
 		{
-			name: "sso_mapping_rule", createM: "POST", createP: "/mapping-rules", readP: "/mapping-rules",
-			deleteM: "DELETE", deleteP: "/mapping-rules/", readGoneRecreates: true,
+			name: "sso_binding", createM: "POST", createP: "/bindings", readP: "/bindings",
+			deleteM: "DELETE", deleteP: "/bindings/", readGoneRecreates: true,
 			hcl: `resource "kurra_sso_connection" "c" {
   organization_id    = "org_1"
   name               = "Okta"
@@ -127,7 +125,7 @@ func failureCases() []failureCase {
   oidc_client_id     = "c"
   oidc_client_secret = "s"
 }
-resource "kurra_sso_mapping_rule" "x" {
+resource "kurra_sso_binding" "x" {
   organization_id = "org_1"
   connection_id   = kurra_sso_connection.c.id
   attribute       = "groups"
@@ -187,10 +185,19 @@ resource "kurra_service_principal_token" "x" {
 }`,
 		},
 		{
+			name: "image_advisory_exception", createM: "POST", createP: "/image-advisories/exceptions", readP: "/image-advisories/exceptions",
+			deleteM: "DELETE", deleteP: "/image-advisories/exceptions/", readGoneRecreates: true,
+			hcl: `resource "kurra_image_advisory_exception" "x" {
+  tenant_id        = "tenant_1"
+  vulnerability_id = "CVE-2026-0001"
+  reason           = "r"
+  expires_at       = "2027-01-01T00:00:00Z"
+}`,
+		},
+		{
 			name: "workload_identity_trust_policy", createM: "POST", createP: "/workload-identity/trust-policies", readP: "/workload-identity/trust-policies",
 			deleteM: "DELETE", deleteP: "/workload-identity/trust-policies/", readGoneRecreates: true,
 			hcl: `resource "kurra_workload_identity_trust_policy" "x" {
-  organization_id      = "org_1"
   provider_name        = "github_actions"
   repository           = "a/*"
   ref                  = "refs/heads/main"
@@ -265,11 +272,11 @@ func TestAccFailureMatrix(t *testing.T) {
 // (the framework requires it); it must refuse loudly if ever reached.
 func TestReplaceOnlyResources_UpdateRefuses(t *testing.T) {
 	ctors := map[string]func() resource.Resource{
+		"image_advisory_exception": NewImageAdvisoryExceptionResource,
 		"network_allowlist_entry":  NewNetworkAllowlistEntryResource,
 		"org_membership":           NewOrgMembershipResource,
 		"registry_allowlist_entry": NewRegistryAllowlistEntryResource,
 		"service_principal_token":  NewServicePrincipalTokenResource,
-		"sso_mapping_rule":         NewSSOMappingRuleResource,
 		"token":                    NewTokenResource,
 	}
 	for name, newR := range ctors {

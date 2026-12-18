@@ -2,6 +2,44 @@
 
 ## Unreleased
 
+- **Tracks kurra `1adb846d`** (main; enterprise `5f0328b`). Breaking, but this
+  provider is still unreleased:
+  - `kurra_sso_mapping_rule` is replaced by **`kurra_sso_binding`**: kurra
+    replaced mapping rules with bindings. A binding grants `role` in one tenant
+    to people whose `attribute` holds `value`; with neither set it is the
+    tenant's catch-all. `role`, `attribute` and `value` now change in place
+    (switching between a catch-all and an explicit binding replaces it), `match`
+    is gone, and new computed `catch_all` and `position` (the first matching
+    explicit binding of a tenant wins). Import ID:
+    `<organization_id>/<connection_id>/<binding_id>`.
+  - `kurra_sso_connection`: `default_tenant_id` and `default_role` are gone;
+    use a catch-all `kurra_sso_binding` per tenant instead. New computed
+    `managed` (a connection a self-hosted instance's config file defines).
+  - `kurra_workload_identity_trust_policy` is now tenant-scoped, as on kurra:
+    `organization_id` is computed instead of required, the calling token's
+    current tenant must be `tenant_id` (`workload_identity:write` and
+    `service_principals:write` there), and the import ID is
+    `<tenant_id>/<policy_id>`.
+  - `data.kurra_workload_identity_providers`: takes `tenant_id` instead of
+    `organization_id`.
+  - New in this API, now exposed:
+    - `kurra_upstream_credential`: optional `upstream_rate_limit`
+      (`requests_per_second`, `burst`) caps the calls kurra makes with the
+      credential across every mirror that uses it; removing it removes the cap.
+    - New resource `kurra_sso_binding_order`: the match order of a tenant's
+      explicit SSO bindings. Destroying it leaves the order in place.
+    - New resource `kurra_image_advisory_exception`: lets container image
+      pulls through despite one vulnerability, until `expires_at`, for every
+      image or one digest and every package or one component.
+    - New data sources: `kurra_image_advisories` (an image's SBOM checked
+      against OSV), `kurra_oci_build_info` (base image, source and BuildKit
+      provenance), `kurra_signing_keys`, `kurra_org_roles`,
+      `kurra_tenant_roles` and `kurra_sso_org_role_rules`.
+  - Not exposed: SSO pending account links (arming, revoking and listing
+    them, and the unclaimed accounts they are for): single-use links are an
+    operational step, not configuration Terraform can usefully hold. Also
+    the full advisory list of one security advisory row and the Homebrew
+    protocol routes.
 - Fix: the provider warned "Unexpected kurra token format" for every current
   token. kurra's token prefix is `kurra_` (it was `cg_`); the format check and
   docs now match.

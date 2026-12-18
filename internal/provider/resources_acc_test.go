@@ -685,13 +685,12 @@ resource "kurra_sso_connection" "s" {
 			return nil
 		}
 	}
-	const withDefault = `default_tenant_id = "tenant_1"
-  default_role      = "reader"`
+	const noExtra = ""
 	resource.ParallelTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: cfg("Okta", "true", "shh", "1", withDefault),
+				Config: cfg("Okta", "true", "shh", "1", noExtra),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttrSet("kurra_sso_connection.s", "id"),
 					resource.TestCheckResourceAttr("kurra_sso_connection.s", "status", "active"),
@@ -702,10 +701,10 @@ resource "kurra_sso_connection" "s" {
 					secretOnKurra("shh"),
 				),
 			},
-			{Config: cfg("Okta", "true", "shh", "1", withDefault), PlanOnly: true},
+			{Config: cfg("Okta", "true", "shh", "1", noExtra), PlanOnly: true},
 			{
 				// name and enabled change in place.
-				Config: cfg("Okta (disabled)", "false", "shh", "1", withDefault),
+				Config: cfg("Okta (disabled)", "false", "shh", "1", noExtra),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("kurra_sso_connection.s", "name", "Okta (disabled)"),
 					resource.TestCheckResourceAttr("kurra_sso_connection.s", "status", "disabled"),
@@ -719,28 +718,13 @@ resource "kurra_sso_connection" "s" {
 			},
 			{
 				// A changed secret alone is invisible; bumping the version rotates it.
-				Config: cfg("Okta (disabled)", "false", "rotated", "1", withDefault), PlanOnly: true,
+				Config: cfg("Okta (disabled)", "false", "rotated", "1", noExtra), PlanOnly: true,
 			},
 			{
-				Config: cfg("Okta (disabled)", "false", "rotated", "2", withDefault),
+				Config: cfg("Okta (disabled)", "false", "rotated", "2", noExtra),
 				Check:  secretOnKurra("rotated"),
 			},
-			{
-				// Removing the default mapping sends both fields empty.
-				Config: cfg("Okta (disabled)", "false", "rotated", "2", ""),
-				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckNoResourceAttr("kurra_sso_connection.s", "default_tenant_id"),
-					resource.TestCheckNoResourceAttr("kurra_sso_connection.s", "default_role"),
-					func(*terraform.State) error {
-						body := f.body("PATCH", "/api/v1/organizations/org_1/sso-connections/sso_"+f.lastIDSuffix("sso"))
-						if body["default_tenant_id"] != "" || body["default_role"] != "" {
-							return fmt.Errorf("default mapping not cleared: %v", body)
-						}
-						return nil
-					},
-				),
-			},
-			{Config: cfg("Okta (disabled)", "false", "rotated", "2", ""), PlanOnly: true},
+			{Config: cfg("Okta (disabled)", "false", "rotated", "2", noExtra), PlanOnly: true},
 			{
 				ResourceName:            "kurra_sso_connection.s",
 				ImportState:             true,
@@ -825,9 +809,11 @@ resource "kurra_sso_connection" "s" {
 	})
 }
 
-func TestAccSSOMappingRule_lifecycle(t *testing.T) {
+func TestAccSSOBinding_lifecycle(t *testing.T) {
 	f, url := newFakeKurra(t)
-	cfg := func(value, role string) string {
+	// catchAll is the body of the tenant_1 catch-all binding's optional
+	// attribute/value lines: empty for a catch-all.
+	cfg := func(value, role, catchAll string) string {
 		return fakeProviderConfig(url) + fmt.Sprintf(`
 resource "kurra_sso_connection" "s" {
   organization_id    = "org_1"
@@ -838,7 +824,7 @@ resource "kurra_sso_connection" "s" {
   oidc_client_secret = "s"
 }
 
-resource "kurra_sso_mapping_rule" "platform" {
+resource "kurra_sso_binding" "platform" {
   organization_id = "org_1"
   connection_id   = kurra_sso_connection.s.id
   attribute       = "groups"
@@ -847,7 +833,7 @@ resource "kurra_sso_mapping_rule" "platform" {
   role            = %q
 }
 
-resource "kurra_sso_mapping_rule" "platform_prod" {
+resource "kurra_sso_binding" "platform_prod" {
   organization_id = "org_1"
   connection_id   = kurra_sso_connection.s.id
   attribute       = "groups"
@@ -855,38 +841,82 @@ resource "kurra_sso_mapping_rule" "platform_prod" {
   tenant_id       = "tenant_2"
   role            = "reader"
 }
-`, value, role, value)
+
+resource "kurra_sso_binding" "everyone" {
+  organization_id = "org_1"
+  connection_id   = kurra_sso_connection.s.id
+  tenant_id       = "tenant_1"
+  role            = "reader"
+  %s
+}
+`, value, role, value, catchAll)
+	}
+	bindings := func() int {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		return len(f.coll["ssorules"])
+	}
+	created := func() int {
+		return len(f.requestsMatching("POST /api/v1/organizations/org_1/sso-connections/sso_1/bindings"))
 	}
 	resource.ParallelTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: cfg("platform", "publisher"),
+				Config: cfg("platform", "publisher", ""),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("kurra_sso_mapping_rule.platform", "match", "exact"),
-					resource.TestCheckResourceAttrPair("kurra_sso_mapping_rule.platform", "connection_id", "kurra_sso_connection.s", "id"),
-					resource.TestCheckResourceAttrSet("kurra_sso_mapping_rule.platform_prod", "id"),
+					resource.TestCheckResourceAttrPair("kurra_sso_binding.platform", "connection_id", "kurra_sso_connection.s", "id"),
+					resource.TestCheckResourceAttr("kurra_sso_binding.platform", "catch_all", "false"),
+					resource.TestCheckResourceAttr("kurra_sso_binding.platform", "position", "1"),
+					resource.TestCheckResourceAttrSet("kurra_sso_binding.platform_prod", "id"),
+					resource.TestCheckResourceAttr("kurra_sso_binding.everyone", "catch_all", "true"),
+					resource.TestCheckResourceAttr("kurra_sso_binding.everyone", "position", "0"),
+					resource.TestCheckNoResourceAttr("kurra_sso_binding.everyone", "attribute"),
 					func(*terraform.State) error {
-						f.mu.Lock()
-						defer f.mu.Unlock()
-						if n := len(f.coll["ssorules"]); n != 2 {
-							return fmt.Errorf("%d rules, want 2: one per tenant", n)
+						if n := bindings(); n != 3 {
+							return fmt.Errorf("%d bindings, want 3: one per tenant and the catch-all", n)
 						}
 						return nil
 					},
 				),
 			},
-			{Config: cfg("platform", "publisher"), PlanOnly: true},
+			{Config: cfg("platform", "publisher", ""), PlanOnly: true},
 			{
-				// Rules can't be updated: a change replaces just that rule.
-				Config: cfg("platform", "reader"),
-				Check:  resource.TestCheckResourceAttr("kurra_sso_mapping_rule.platform", "role", "reader"),
+				// Role and value change in place.
+				Config: cfg("platform-eng", "reader", ""),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("kurra_sso_binding.platform", "role", "reader"),
+					resource.TestCheckResourceAttr("kurra_sso_binding.platform", "value", "platform-eng"),
+					func(*terraform.State) error {
+						if n := created(); n != 3 {
+							return fmt.Errorf("an in-place change recreated a binding: %d creates", n)
+						}
+						return nil
+					},
+				),
 			},
 			{
-				ResourceName:      "kurra_sso_mapping_rule.platform",
+				// A catch-all that gains an attribute and value is a different binding: replaced.
+				Config: cfg("platform-eng", "reader", `attribute = "groups"
+  value     = "everyone"`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("kurra_sso_binding.everyone", "catch_all", "false"),
+					resource.TestCheckResourceAttr("kurra_sso_binding.everyone", "position", "2"),
+					func(*terraform.State) error {
+						if n := created(); n != 4 {
+							return fmt.Errorf("the catch-all was not replaced: %d creates", n)
+						}
+						return nil
+					},
+				),
+			},
+			{
+				ResourceName:      "kurra_sso_binding.platform",
 				ImportState:       true,
-				ImportStateIdFunc: importIDFrom("kurra_sso_mapping_rule.platform", "organization_id", "connection_id", "id"),
+				ImportStateIdFunc: importIDFrom("kurra_sso_binding.platform", "organization_id", "connection_id", "id"),
 				ImportStateVerify: true,
+				// position moves as other bindings come and go; it is read back, not compared.
+				ImportStateVerifyIgnore: []string{"position"},
 			},
 		},
 		CheckDestroy: noneLeft(f, "ssorules"),

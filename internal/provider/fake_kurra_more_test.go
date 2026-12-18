@@ -2,10 +2,34 @@ package provider
 
 import (
 	"encoding/json"
+	"fmt"
+	"math"
 	"net/http"
 	"sort"
 	"strings"
+	"time"
 )
+
+// applyRateLimit applies an upstream credential's upstream_rate_limit from a
+// create or update body as kurra does: absent leaves it, null removes it, and
+// a missing burst defaults to requests_per_second rounded up.
+func applyRateLimit(m, body map[string]any) {
+	v, sent := body["upstream_rate_limit"]
+	if !sent {
+		return
+	}
+	limit, _ := v.(map[string]any)
+	if limit == nil {
+		delete(m, "upstream_rate_limit")
+		return
+	}
+	rps, _ := limit["requests_per_second"].(float64)
+	burst, ok := limit["burst"].(float64)
+	if !ok {
+		burst = math.Ceil(rps)
+	}
+	m["upstream_rate_limit"] = map[string]any{"requests_per_second": rps, "burst": burst}
+}
 
 // serveMore handles the rest of the resources' endpoints (the first set is
 // in fake_kurra_test.go). f.mu is held by the caller. It reports whether it
@@ -162,12 +186,46 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 			return true
 		case rest[0] == "registries":
 			return f.registryRoutes(w, r, scope, rest, body, view, list)
+		case rest[0] == "image-advisories" && len(rest) >= 2 && rest[1] == "exceptions":
+			switch {
+			case r.Method == http.MethodPost && len(rest) == 2:
+				if body["reason"] == "" || body["vulnerability_id"] == "" {
+					reply(422, map[string]any{"error": map[string]any{"code": "validation_error", "message": "reason is required", "field": "reason"}})
+					return true
+				}
+				id := f.id("exc")
+				m := map[string]any{"id": id, "tenant_id": scope, "created_at": "2026-01-01T00:00:00Z", "created_by": "user_1"}
+				merge(m, body, "vulnerability_id", "digest", "component", "reason")
+				// kurra stores the expiry in UTC.
+				if at, err := time.Parse(time.RFC3339Nano, fmt.Sprint(body["expires_at"])); err == nil {
+					m["expires_at"] = at.UTC().Format(time.RFC3339)
+				}
+				c("imgexc")[id] = m
+				reply(201, m)
+			case r.Method == http.MethodGet && len(rest) == 2:
+				out := []map[string]any{}
+				for _, m := range c("imgexc") {
+					if m["tenant_id"] == scope {
+						out = append(out, m)
+					}
+				}
+				reply(200, map[string]any{"exceptions": out})
+			case r.Method == http.MethodDelete && len(rest) == 3:
+				if _, ok := c("imgexc")[rest[2]]; !ok {
+					notFound()
+					return true
+				}
+				delete(c("imgexc"), rest[2])
+				w.WriteHeader(204)
+			}
+			return true
 		case rest[0] == "upstream-credentials":
 			switch {
 			case r.Method == http.MethodPost && len(rest) == 1:
 				id := f.id("cred")
 				m := map[string]any{"id": id, "tenant_id": scope, "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z", "registries": []any{}}
 				merge(m, body, "name", "scheme", "username", "description", "allowed_upstreams")
+				applyRateLimit(m, body)
 				c("creds")[id] = m
 				c("credsecret")[id] = map[string]any{"secret": body["secret"]}
 				reply(201, m)
@@ -182,6 +240,7 @@ func (f *fakeKurra) serveMore(w http.ResponseWriter, r *http.Request, seg []stri
 					reply(200, m)
 				case http.MethodPatch:
 					merge(m, body, "name", "scheme", "username", "description", "allowed_upstreams")
+					applyRateLimit(m, body)
 					if sec, ok := body["secret"]; ok {
 						c("credsecret")[rest[1]] = map[string]any{"secret": sec}
 						m["secret_rotated_at"] = "2026-02-01T00:00:00Z"
@@ -461,7 +520,7 @@ func (f *fakeKurra) ssoRoutes(w http.ResponseWriter, r *http.Request, org string
 	}
 	conns := f.coll["sso"]
 	apply := func(m map[string]any) {
-		for _, k := range []string{"name", "enabled", "default_tenant_id", "default_role", "oidc_issuer", "oidc_client_id", "oidc_scopes",
+		for _, k := range []string{"name", "enabled", "oidc_issuer", "oidc_client_id", "oidc_scopes",
 			"saml_idp_sso_url", "saml_idp_entity_id", "saml_idp_cert_pem", "saml_sp_entity_id"} {
 			if v, ok := body[k]; ok {
 				m[k] = v
@@ -486,7 +545,7 @@ func (f *fakeKurra) ssoRoutes(w http.ResponseWriter, r *http.Request, org string
 		id := f.id("sso")
 		m := map[string]any{
 			"id": id, "organization_id": org, "protocol": body["protocol"], "enabled": true, "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z",
-			"login_url": "https://kurra.example.com/sso/" + id + "/login", "has_client_secret": false,
+			"login_url": "https://kurra.example.com/sso/" + id + "/login", "has_client_secret": false, "managed": false,
 		}
 		if body["protocol"] == "oidc" {
 			m["callback_url"] = "https://kurra.example.com/sso/" + id + "/callback"
@@ -532,36 +591,144 @@ func (f *fakeKurra) ssoRoutes(w http.ResponseWriter, r *http.Request, org string
 			f.coll["ssosecret"][id] = map[string]any{"secret": body["oidc_client_secret"]}
 			m["has_client_secret"] = true
 			w.WriteHeader(http.StatusNoContent)
-		case len(rest) == 3 && rest[2] == "mapping-rules" && r.Method == http.MethodPost:
-			data := []map[string]any{}
+		case len(rest) == 3 && rest[2] == "bindings" && r.Method == http.MethodPost:
+			attr, _ := body["attribute"].(string)
+			val, _ := body["value"].(string)
+			if (attr == "") != (val == "") {
+				reply(http.StatusUnprocessableEntity, map[string]any{"error": map[string]any{"code": "validation_error", "message": "attribute and value go together", "field": "value"}})
+				return true
+			}
 			targets, _ := body["targets"].([]any)
+			data := []map[string]any{}
 			for _, t := range targets {
 				tm, _ := t.(map[string]any)
-				rid := f.id("rule")
-				match := body["match"]
-				if match == nil {
-					match = "exact"
+				tenantID, _ := tm["tenant_id"].(string)
+				role, _ := tm["role"].(string)
+				if f.ssoBindingClash(id, tenantID, attr, val, "") {
+					reply(http.StatusConflict, map[string]any{"error": map[string]any{"code": "conflict", "message": "the tenant already has a binding for that value"}})
+					return true
 				}
-				rule := map[string]any{
-					"id": rid, "connection_id": id, "organization_id": org, "attribute": body["attribute"], "value": body["value"],
-					"match": match, "tenant_id": tm["tenant_id"], "role": tm["role"], "created_at": "2026-01-01T00:00:00Z", "created_by": "user_1",
+				position := 0
+				if attr != "" {
+					position = f.ssoBindingCount(id, tenantID) + 1
 				}
-				f.coll["ssorules"][rid] = rule
-				data = append(data, rule)
+				bid := f.id("bind")
+				b := map[string]any{
+					"id": bid, "connection_id": id, "attribute": attr, "value": val, "catch_all": attr == "", "position": position,
+					"tenant": map[string]any{"id": tenantID, "name": tenantID}, "role": map[string]any{"id": "role_" + role, "name": role},
+					"created_at": "2026-01-01T00:00:00Z", "created_by": "user_1", "updated_at": "2026-01-01T00:00:00Z",
+				}
+				f.coll["ssorules"][bid] = b
+				data = append(data, b)
 			}
 			reply(http.StatusCreated, map[string]any{"data": data})
-		case len(rest) == 3 && rest[2] == "mapping-rules" && r.Method == http.MethodGet:
+		case len(rest) == 3 && rest[2] == "bindings" && r.Method == http.MethodGet:
 			data := []map[string]any{}
-			for _, rule := range f.coll["ssorules"] {
-				if rule["connection_id"] == id {
-					data = append(data, rule)
+			for _, b := range f.coll["ssorules"] {
+				if b["connection_id"] == id {
+					data = append(data, b)
 				}
 			}
 			reply(http.StatusOK, map[string]any{"data": data})
-		case len(rest) == 4 && rest[2] == "mapping-rules" && r.Method == http.MethodDelete:
+		case len(rest) == 4 && rest[2] == "bindings" && r.Method == http.MethodPatch:
+			b, ok := f.coll["ssorules"][rest[3]]
+			if !ok || b["connection_id"] != id {
+				notFound()
+				return true
+			}
+			attr, val := b["attribute"].(string), b["value"].(string)
+			if v, ok := body["attribute"].(string); ok {
+				attr = v
+			}
+			if v, ok := body["value"].(string); ok {
+				val = v
+			}
+			if (attr == "") != (val == "") || (attr == "") != (b["catch_all"] == true) {
+				reply(http.StatusUnprocessableEntity, map[string]any{"error": map[string]any{"code": "validation_error", "message": "attribute and value go together", "field": "value"}})
+				return true
+			}
+			tenantID, _ := b["tenant"].(map[string]any)["id"].(string)
+			if f.ssoBindingClash(id, tenantID, attr, val, rest[3]) {
+				reply(http.StatusConflict, map[string]any{"error": map[string]any{"code": "conflict", "message": "the tenant already has a binding for that value"}})
+				return true
+			}
+			b["attribute"], b["value"] = attr, val
+			if role, ok := body["role"].(string); ok {
+				b["role"] = map[string]any{"id": "role_" + role, "name": role}
+			}
+			b["updated_at"] = "2026-02-01T00:00:00Z"
+			reply(http.StatusOK, b)
+		case len(rest) == 5 && rest[2] == "tenants" && rest[4] == "binding-order" && r.Method == http.MethodPut:
+			// Every explicit binding of the tenant, exactly once, as on kurra.
+			tenantID := rest[3]
+			ids, _ := body["binding_ids"].([]any)
+			want := f.ssoBindingCount(id, tenantID)
+			seen := map[string]bool{}
+			for _, v := range ids {
+				bid, _ := v.(string)
+				b, ok := f.coll["ssorules"][bid]
+				if !ok || seen[bid] || b["connection_id"] != id || b["tenant"].(map[string]any)["id"] != tenantID || b["catch_all"] == true {
+					want = -1
+					break
+				}
+				seen[bid] = true
+			}
+			if want != len(ids) {
+				reply(http.StatusUnprocessableEntity, map[string]any{"error": map[string]any{"code": "validation_error", "message": "list each explicit binding of the tenant once", "field": "binding_ids"}})
+				return true
+			}
+			data := []map[string]any{}
+			for i, v := range ids {
+				b := f.coll["ssorules"][v.(string)]
+				b["position"] = i + 1
+				data = append(data, b)
+			}
+			reply(http.StatusOK, map[string]any{"data": data})
+		case len(rest) == 4 && rest[2] == "bindings" && r.Method == http.MethodDelete:
+			b, ok := f.coll["ssorules"][rest[3]]
+			if !ok {
+				notFound()
+				return true
+			}
 			delete(f.coll["ssorules"], rest[3])
+			// Later explicit bindings of the tenant move up one, as on kurra.
+			if pos, _ := b["position"].(int); pos > 0 {
+				tenantID := b["tenant"].(map[string]any)["id"]
+				for _, o := range f.coll["ssorules"] {
+					if o["connection_id"] == id && o["tenant"].(map[string]any)["id"] == tenantID {
+						if p, _ := o["position"].(int); p > pos {
+							o["position"] = p - 1
+						}
+					}
+				}
+			}
 			w.WriteHeader(http.StatusNoContent)
 		}
 	}
 	return true
+}
+
+// ssoBindingClash reports whether tenantID already has, on connectionID, a
+// binding for the same attribute value (or a catch-all, with both empty)
+// other than except. kurra answers 409 for that. Called with f.mu held.
+func (f *fakeKurra) ssoBindingClash(connectionID, tenantID, attr, val, except string) bool {
+	for bid, b := range f.coll["ssorules"] {
+		if bid != except && b["connection_id"] == connectionID && b["tenant"].(map[string]any)["id"] == tenantID &&
+			b["attribute"] == attr && b["value"] == val {
+			return true
+		}
+	}
+	return false
+}
+
+// ssoBindingCount is how many explicit bindings tenantID has on connectionID.
+// Called with f.mu held.
+func (f *fakeKurra) ssoBindingCount(connectionID, tenantID string) int {
+	n := 0
+	for _, b := range f.coll["ssorules"] {
+		if b["connection_id"] == connectionID && b["tenant"].(map[string]any)["id"] == tenantID && b["catch_all"] != true {
+			n++
+		}
+	}
+	return n
 }

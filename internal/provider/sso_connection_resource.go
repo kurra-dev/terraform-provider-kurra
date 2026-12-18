@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -38,8 +39,6 @@ type ssoConnectionResourceModel struct {
 	Name                    types.String `tfsdk:"name"`
 	Protocol                types.String `tfsdk:"protocol"`
 	Enabled                 types.Bool   `tfsdk:"enabled"`
-	DefaultTenantID         types.String `tfsdk:"default_tenant_id"`
-	DefaultRole             types.String `tfsdk:"default_role"`
 	OIDCIssuer              types.String `tfsdk:"oidc_issuer"`
 	OIDCClientID            types.String `tfsdk:"oidc_client_id"`
 	OIDCClientSecret        types.String `tfsdk:"oidc_client_secret"`
@@ -50,6 +49,7 @@ type ssoConnectionResourceModel struct {
 	SAMLIdPCertPEM          types.String `tfsdk:"saml_idp_cert_pem"`
 	SAMLIdPMetadataXML      types.String `tfsdk:"saml_idp_metadata_xml"`
 	SAMLSPEntityID          types.String `tfsdk:"saml_sp_entity_id"`
+	Managed                 types.Bool   `tfsdk:"managed"`
 	Status                  types.String `tfsdk:"status"`
 	HasClientSecret         types.Bool   `tfsdk:"has_client_secret"`
 	LoginURL                types.String `tfsdk:"login_url"`
@@ -63,8 +63,6 @@ type ssoConnectionResourceModel struct {
 
 var ssoConnectionFieldPaths = map[string]path.Path{
 	"name":               path.Root("name"),
-	"default_tenant_id":  path.Root("default_tenant_id"),
-	"default_role":       path.Root("default_role"),
 	"oidc_issuer":        path.Root("oidc_issuer"),
 	"oidc_client_id":     path.Root("oidc_client_id"),
 	"oidc_client_secret": path.Root("oidc_client_secret"),
@@ -89,8 +87,9 @@ func (r *ssoConnectionResource) Schema(_ context.Context, _ resource.SchemaReque
 			"connection needs the `sso` entitlement). Set `protocol = \"oidc\"` and the `oidc_*` attributes, " +
 			"or `protocol = \"saml\"` and the `saml_*` attributes; kurra validates the combination " +
 			"server-side. Everything but `protocol` can be changed in place. Who gets what on login is " +
-			"decided by the optional default mapping (`default_tenant_id` + `default_role`) and by " +
-			"`kurra_sso_mapping_rule`s; with neither, a login is refused. `oidc_client_secret` is " +
+			"decided by the connection's `kurra_sso_binding`s: in each tenant the first explicit binding " +
+			"that matches, else the tenant's catch-all binding; a login that gets no tenant is refused. " +
+			"`oidc_client_secret` is " +
 			"write-only (requires Terraform >= 1.11) and kurra never returns it on any read: to rotate it, " +
 			"change the secret *and* bump `oidc_client_secret_version`. The computed URLs are the values to " +
 			"enter at the identity provider.",
@@ -117,18 +116,6 @@ func (r *ssoConnectionResource) Schema(_ context.Context, _ resource.SchemaReque
 				Computed:            true,
 				Default:             booldefault.StaticBool(true),
 				MarkdownDescription: "A disabled connection keeps its configuration but can't be used to sign in.",
-			},
-			"default_tenant_id": schema.StringAttribute{
-				Optional: true,
-				MarkdownDescription: "With `default_role`, the default mapping granted when no mapping rule matches. " +
-					"Must belong to `organization_id`. Leave both unset for no default (then no match means no access).",
-				Validators: []validator.String{stringvalidator.AlsoRequires(path.MatchRoot("default_role"))},
-			},
-			"default_role": schema.StringAttribute{
-				Optional: true,
-				MarkdownDescription: "A system role name or a `kurra_role` custom role name, resolved against " +
-					"`default_tenant_id`. The caller must hold every permission of the role.",
-				Validators: []validator.String{stringvalidator.AlsoRequires(path.MatchRoot("default_tenant_id"))},
 			},
 			"oidc_issuer": schema.StringAttribute{
 				Optional: true,
@@ -178,6 +165,12 @@ func (r *ssoConnectionResource) Schema(_ context.Context, _ resource.SchemaReque
 				MarkdownDescription: "`saml` protocol only: the entity id kurra presents. Omitted, kurra uses the metadata URL.",
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
+			"managed": schema.BoolAttribute{
+				Computed: true,
+				MarkdownDescription: "Whether the connection is defined by a self-hosted instance's config file. " +
+					"Outside SaaS no other connection signs anyone in.",
+				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
+			},
 			"status": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: "`active`, or `disabled` when `enabled` is false.",
@@ -208,8 +201,6 @@ func ssoConnectionInput(ctx context.Context, m ssoConnectionResourceModel, diags
 	return kurraclient.SSOConnectionInput{
 		Name:               m.Name.ValueString(),
 		Enabled:            m.Enabled.ValueBool(),
-		DefaultTenantID:    m.DefaultTenantID.ValueString(),
-		DefaultRole:        m.DefaultRole.ValueString(),
 		OIDCIssuer:         m.OIDCIssuer.ValueString(),
 		OIDCClientID:       m.OIDCClientID.ValueString(),
 		OIDCScopes:         stringSetElements(ctx, m.OIDCScopes, diags),
@@ -356,8 +347,6 @@ func ssoConnectionModelFromClient(ctx context.Context, conn *kurraclient.SSOConn
 		Name:                 types.StringValue(conn.Name),
 		Protocol:             types.StringValue(conn.Protocol),
 		Enabled:              types.BoolValue(conn.Enabled),
-		DefaultTenantID:      strOrNull(conn.DefaultTenantID),
-		DefaultRole:          strOrNull(conn.DefaultRole),
 		OIDCIssuer:           strOrNull(conn.OIDCIssuer),
 		OIDCClientID:         strOrNull(conn.OIDCClientID),
 		OIDCScopes:           scopes,
@@ -365,6 +354,7 @@ func ssoConnectionModelFromClient(ctx context.Context, conn *kurraclient.SSOConn
 		SAMLIdPEntityID:      types.StringValue(conn.SAMLIdPEntityID),
 		SAMLIdPCertPEM:       types.StringValue(conn.SAMLIdPCertPEM),
 		SAMLSPEntityID:       types.StringValue(conn.SAMLSPEntityID),
+		Managed:              types.BoolValue(conn.Managed),
 		Status:               types.StringValue(conn.Status),
 		HasClientSecret:      types.BoolValue(conn.HasClientSecret),
 		LoginURL:             types.StringValue(conn.LoginURL),

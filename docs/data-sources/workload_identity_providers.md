@@ -3,19 +3,19 @@
 page_title: "kurra_workload_identity_providers Data Source - terraform-provider-kurra"
 subcategory: ""
 description: |-
-  The CI providers this kurra server has registered, i.e. the values provider_name of a kurra_workload_identity_trust_policy may take (GET /organizations/{org_id}/workload-identity/providers; enterprise: needs the workload_identity entitlement and the workload_identity:read permission). Each entry carries the issuer, the audience every token must be requested with, and what the policy's repository, ref and environment mean for that provider.
+  The CI providers this kurra server has registered, i.e. the values provider_name of a kurra_workload_identity_trust_policy may take (GET /tenants/{tenant_id}/workload-identity/providers; enterprise: needs the workload_identity entitlement and the workload_identity:read permission in tenant_id, which must be the calling token's current tenant). Each entry carries the issuer, the audience every token must be requested with, and what the policy's repository, ref and environment mean for that provider.
 ---
 
 # kurra_workload_identity_providers (Data Source)
 
-The CI providers this kurra server has registered, i.e. the values `provider_name` of a `kurra_workload_identity_trust_policy` may take (`GET /organizations/{org_id}/workload-identity/providers`; enterprise: needs the `workload_identity` entitlement and the `workload_identity:read` permission). Each entry carries the issuer, the audience every token must be requested with, and what the policy's `repository`, `ref` and `environment` mean for that provider.
+The CI providers this kurra server has registered, i.e. the values `provider_name` of a `kurra_workload_identity_trust_policy` may take (`GET /tenants/{tenant_id}/workload-identity/providers`; enterprise: needs the `workload_identity` entitlement and the `workload_identity:read` permission in `tenant_id`, which must be the calling token's current tenant). Each entry carries the issuer, the audience every token must be requested with, and what the policy's `repository`, `ref` and `environment` mean for that provider.
 
 ## Example Usage
 
 ```terraform
 # What the server supports, and what each trust-policy field means for it.
 data "kurra_workload_identity_providers" "this" {
-  organization_id = kurra_organization.this.id
+  tenant_id = kurra_tenant.staging.id
 }
 
 locals {
@@ -24,7 +24,6 @@ locals {
 
 # Fail the plan early if the server doesn't know the provider, instead of at apply.
 resource "kurra_workload_identity_trust_policy" "acme_main" {
-  organization_id      = kurra_organization.this.id
   provider_name        = local.github.id
   repository           = "acme/*" # a ${local.github.repository_label}, e.g. ${local.github.repository_example}
   ref                  = "refs/heads/main"
@@ -45,7 +44,7 @@ output "github_oidc_audience" {
 
 ### Required
 
-- `organization_id` (String)
+- `tenant_id` (String)
 
 ### Read-Only
 

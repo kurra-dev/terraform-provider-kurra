@@ -220,7 +220,13 @@ func TestAccDataSources_everyOneSurfacesAPIErrors(t *testing.T) {
 		"oci_image":                   "data \"kurra_oci_image\" \"x\" {\n  tenant_id = \"tenant_1\"\n  ecosystem = \"docker\"\n  name = \"n\"\n}",
 		"blocked_artifacts":           `data "kurra_blocked_artifacts" "x" { tenant_id = "tenant_1" }`,
 		"delivery_capabilities":       `data "kurra_delivery_capabilities" "x" {}`,
-		"workload_identity_providers": `data "kurra_workload_identity_providers" "x" { organization_id = "org_1" }`,
+		"workload_identity_providers": `data "kurra_workload_identity_providers" "x" { tenant_id = "tenant_1" }`,
+		"sso_org_role_rules":          "data \"kurra_sso_org_role_rules\" \"x\" {\n  organization_id = \"org_1\"\n  connection_id = \"c\"\n}",
+		"org_roles":                   `data "kurra_org_roles" "x" { organization_id = "org_1" }`,
+		"tenant_roles":                "data \"kurra_tenant_roles\" \"x\" {\n  organization_id = \"org_1\"\n  tenant_id = \"tenant_1\"\n}",
+		"image_advisories":            "data \"kurra_image_advisories\" \"x\" {\n  tenant_id = \"tenant_1\"\n  name = \"n\"\n  digest = \"sha256:x\"\n}",
+		"oci_build_info":              "data \"kurra_oci_build_info\" \"x\" {\n  tenant_id = \"tenant_1\"\n  name = \"n\"\n  digest = \"sha256:x\"\n}",
+		"signing_keys":                `data "kurra_signing_keys" "x" { tenant_id = "tenant_1" }`,
 	}
 	for name, hcl := range sources {
 		for _, status := range []int{403, 500} {

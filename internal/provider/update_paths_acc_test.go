@@ -365,8 +365,6 @@ resource "kurra_sso_connection" "s" {
   organization_id    = "org_1"
   protocol           = "saml"
   name               = "ADFS"
-  default_tenant_id  = "tenant_1"
-  default_role       = "publisher"
   saml_idp_sso_url   = "https://idp.example.com/sso"
   saml_idp_entity_id = "https://idp.example.com"
   saml_idp_cert_pem  = "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"
@@ -381,7 +379,7 @@ resource "kurra_sso_connection" "s" {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("kurra_sso_connection.s", "saml_idp_entity_id", "https://idp.example.com"),
 					resource.TestCheckResourceAttr("kurra_sso_connection.s", "saml_sp_entity_id", "https://kurra.example.com"),
-					resource.TestCheckResourceAttr("kurra_sso_connection.s", "default_role", "publisher"),
+					resource.TestCheckResourceAttr("kurra_sso_connection.s", "managed", "false"),
 				),
 			},
 			{Config: cfg, PlanOnly: true},

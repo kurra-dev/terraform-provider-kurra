@@ -45,10 +45,10 @@ func TestGetSSOConnection_UsesSingleItemEndpoint(t *testing.T) {
 			t.Errorf("path = %q", r.URL.Path)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{"id": "conn_1", "protocol": "saml", "default_role": "reader", "default_tenant_id": "t1"})
+		_ = json.NewEncoder(w).Encode(map[string]any{"id": "conn_1", "protocol": "saml", "managed": true})
 	})
 	got, err := c.GetSSOConnection(t.Context(), "org_1", "conn_1")
-	if err != nil || got.Protocol != "saml" || got.DefaultRole != "reader" {
+	if err != nil || got.Protocol != "saml" || !got.Managed {
 		t.Fatalf("GetSSOConnection = %+v, %v", got, err)
 	}
 }
@@ -66,8 +66,8 @@ func TestUpdateSSOConnection_SendsEveryFieldSoRemovalsClear(t *testing.T) {
 	if err != nil || got.Status != "disabled" || method != http.MethodPatch {
 		t.Fatalf("Update = %+v, %v, %s", got, err, method)
 	}
-	// An empty default mapping is the way to remove it; enabled=false must be sent explicitly.
-	for _, k := range []string{"enabled", "default_tenant_id", "default_role", "oidc_issuer", "oidc_scopes"} {
+	// Empty fields are how removals clear; enabled=false must be sent explicitly.
+	for _, k := range []string{"enabled", "oidc_issuer", "oidc_scopes"} {
 		if _, ok := body[k]; !ok {
 			t.Errorf("update body lacks %q: %v", k, body)
 		}
@@ -97,56 +97,88 @@ func TestRotateSSOClientSecret(t *testing.T) {
 	}
 }
 
-func TestSSOMappingRule_CreateGetDelete(t *testing.T) {
-	base := "/api/v1/organizations/org_1/sso-connections/conn_1/mapping-rules"
-	var created map[string]any
+func TestSSOBinding_CreateGetUpdateDelete(t *testing.T) {
+	base := "/api/v1/organizations/org_1/sso-connections/conn_1/bindings"
+	binding := map[string]any{
+		"id": "b_1", "connection_id": "conn_1", "attribute": "groups", "value": "platform", "catch_all": false, "position": 1,
+		"tenant": map[string]any{"id": "t1", "name": "staging"}, "role": map[string]any{"id": "role_1", "name": "publisher"},
+	}
+	var created, patched map[string]any
 	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == base:
 			_ = json.NewDecoder(r.Body).Decode(&created)
 			w.WriteHeader(http.StatusCreated)
-			_ = json.NewEncoder(w).Encode(map[string]any{"data": []map[string]any{
-				{"id": "rule_1", "connection_id": "conn_1", "attribute": "groups", "value": "platform", "match": "exact", "tenant_id": "t1", "role": "publisher"},
-			}})
+			_ = json.NewEncoder(w).Encode(map[string]any{"data": []map[string]any{binding}})
 		case r.Method == http.MethodGet && r.URL.Path == base:
-			_ = json.NewEncoder(w).Encode(map[string]any{"data": []map[string]any{{"id": "rule_1", "attribute": "groups"}}})
-		case r.Method == http.MethodDelete && r.URL.Path == base+"/rule_1":
+			_ = json.NewEncoder(w).Encode(map[string]any{"data": []map[string]any{binding}})
+		case r.Method == http.MethodPatch && r.URL.Path == base+"/b_1":
+			_ = json.NewDecoder(r.Body).Decode(&patched)
+			_ = json.NewEncoder(w).Encode(binding)
+		case r.Method == http.MethodDelete && r.URL.Path == base+"/b_1":
 			w.WriteHeader(http.StatusNoContent)
 		default:
 			t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
 			w.WriteHeader(http.StatusTeapot)
 		}
 	})
-	rule, err := c.CreateSSOMappingRule(t.Context(), "org_1", "conn_1", "groups", "platform", "", "t1", "publisher")
-	if err != nil || rule.ID != "rule_1" || rule.TenantID != "t1" || rule.Role != "publisher" {
-		t.Fatalf("Create = %+v, %v", rule, err)
+	b, err := c.CreateSSOBinding(t.Context(), "org_1", "conn_1", "groups", "platform", "t1", "publisher")
+	if err != nil || b.ID != "b_1" || b.TenantID != "t1" || b.Role != "publisher" || b.Position != 1 {
+		t.Fatalf("Create = %+v, %v", b, err)
 	}
 	targets, _ := created["targets"].([]any)
 	if len(targets) != 1 {
 		t.Errorf("exactly one target must be sent: %v", created)
 	}
-	if _, sent := created["match"]; sent {
-		t.Errorf("an unset match must be omitted so kurra defaults it: %v", created)
-	}
-	if _, err := c.GetSSOMappingRule(t.Context(), "org_1", "conn_1", "rule_1"); err != nil {
+	if _, err := c.GetSSOBinding(t.Context(), "org_1", "conn_1", "b_1"); err != nil {
 		t.Errorf("Get: %v", err)
 	}
-	if _, err := c.GetSSOMappingRule(t.Context(), "org_1", "conn_1", "nope"); !IsNotFound(err) {
+	if _, err := c.GetSSOBinding(t.Context(), "org_1", "conn_1", "nope"); !IsNotFound(err) {
 		t.Errorf("Get(absent) = %v, want not-found", err)
 	}
-	if err := c.DeleteSSOMappingRule(t.Context(), "org_1", "conn_1", "rule_1"); err != nil {
+	if _, err := c.UpdateSSOBinding(t.Context(), "org_1", "conn_1", "b_1", nil, nil, ptr("reader")); err != nil {
+		t.Errorf("Update: %v", err)
+	}
+	if patched["role"] != "reader" {
+		t.Errorf("role not sent: %v", patched)
+	}
+	for _, k := range []string{"attribute", "value"} {
+		if _, sent := patched[k]; sent {
+			t.Errorf("an unchanged %q must be left out so kurra keeps it: %v", k, patched)
+		}
+	}
+	if err := c.DeleteSSOBinding(t.Context(), "org_1", "conn_1", "b_1"); err != nil {
 		t.Errorf("Delete: %v", err)
 	}
 }
 
-func TestCreateSSOMappingRule_RequiresExactlyOneRuleBack(t *testing.T) {
+func TestCreateSSOBinding_CatchAllOmitsAttributeAndValue(t *testing.T) {
+	var created map[string]any
+	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&created)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"data":[{"id":"b_2","catch_all":true,"tenant":{"id":"t1"},"role":{"name":"reader"}}]}`))
+	})
+	b, err := c.CreateSSOBinding(t.Context(), "o", "c", "", "", "t1", "reader")
+	if err != nil || !b.CatchAll {
+		t.Fatalf("Create = %+v, %v", b, err)
+	}
+	for _, k := range []string{"attribute", "value"} {
+		if _, sent := created[k]; sent {
+			t.Errorf("a catch-all must not send %q: %v", k, created)
+		}
+	}
+}
+
+func TestCreateSSOBinding_RequiresExactlyOneBindingBack(t *testing.T) {
 	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
 		_, _ = w.Write([]byte(`{"data":[]}`))
 	})
-	if _, err := c.CreateSSOMappingRule(t.Context(), "o", "c", "a", "v", "", "t", "r"); err == nil {
+	if _, err := c.CreateSSOBinding(t.Context(), "o", "c", "a", "v", "t", "r"); err == nil {
 		t.Error("an empty answer to a create must be an error")
 	}
 }

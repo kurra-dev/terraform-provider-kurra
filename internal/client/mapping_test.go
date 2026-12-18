@@ -152,10 +152,10 @@ func TestFromGen_FullBodies(t *testing.T) {
 	})
 
 	t.Run("sso connection", func(t *testing.T) {
-		c := serve(t, `{"id":"s1","organization_id":"o1","protocol":"saml","default_tenant_id":"t1","default_role":"reader",
+		c := serve(t, `{"id":"s1","organization_id":"o1","protocol":"saml","managed":true,
 			"oidc_issuer":"i","oidc_client_id":"c","saml_idp_sso_url":"u","saml_idp_entity_id":"e","saml_idp_cert_pem":"p","saml_sp_entity_id":"sp","created_at":"x"}`)
 		got, err := c.CreateSSOConnection(t.Context(), "o1", "saml", "", SSOConnectionInput{})
-		want := &SSOConnection{ID: "s1", OrganizationID: "o1", Protocol: "saml", DefaultTenantID: "t1", DefaultRole: "reader", OIDCIssuer: "i",
+		want := &SSOConnection{ID: "s1", OrganizationID: "o1", Protocol: "saml", Managed: true, OIDCIssuer: "i",
 			OIDCClientID: "c", SAMLIdPSSOURL: "u", SAMLIdPEntityID: "e", SAMLIdPCertPEM: "p", SAMLSPEntityID: "sp", CreatedAt: "x"}
 		if err != nil || !reflect.DeepEqual(got, want) {
 			t.Errorf("sso = %+v, %v; want %+v", got, err, want)
@@ -195,7 +195,7 @@ func TestFromGen_FullBodies(t *testing.T) {
 		c := serve(t, `{"id":"p1","organization_id":"o1","provider":"github_actions","repository":"a/*","ref":"refs/heads/main","environment":"prod","tenant_id":"t1",
 			"service_principal_id":"sp1","service_principal_deleted":true,"permissions":["x"],"registry_scope":"selected","registry_ids":["r1"],
 			"repository_id":"1","repository_owner_id":"2","created_by":"u","created_at":"c"}`)
-		got, err := c.CreateWorkloadIdentityTrustPolicy(t.Context(), "o1", WorkloadIdentityTrustPolicyInput{})
+		got, err := c.CreateWorkloadIdentityTrustPolicy(t.Context(), WorkloadIdentityTrustPolicyInput{TenantID: "t1"})
 		want := &WorkloadIdentityTrustPolicy{ID: "p1", OrganizationID: "o1", Provider: "github_actions", Repository: "a/*", Ref: "refs/heads/main", Environment: "prod",
 			TenantID: "t1", ServicePrincipalID: "sp1", ServicePrincipalDeleted: true, Permissions: []string{"x"}, RegistryScope: "selected", RegistryIDs: []string{"r1"},
 			RepositoryID: "1", RepositoryOwnerID: "2", CreatedBy: "u", CreatedAt: "c"}
@@ -261,7 +261,7 @@ func TestRequests_OmitZeroOptionals(t *testing.T) {
 		}
 	}
 
-	_, _ = c.CreateWorkloadIdentityTrustPolicy(ctx, "o", WorkloadIdentityTrustPolicyInput{})
+	_, _ = c.CreateWorkloadIdentityTrustPolicy(ctx, WorkloadIdentityTrustPolicyInput{TenantID: "t"})
 	for _, k := range []string{"repository_id", "repository_owner_id", "registry_ids"} {
 		if _, present := body[k]; present {
 			t.Errorf("CreateWorkloadIdentityTrustPolicy sent %q: %v", k, body)

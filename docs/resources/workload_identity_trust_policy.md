@@ -3,12 +3,12 @@
 page_title: "kurra_workload_identity_trust_policy Resource - terraform-provider-kurra"
 subcategory: ""
 description: |-
-  Lets a CI workload exchange its OIDC identity token for a short-lived kurra API token, with no long-lived secret stored in CI (enterprise: requires the workload_identity entitlement; management calls return 403 when unlicensed). A trust policy maps a workload identity (provider_name + repository/ref/environment) to a kurra_service_principal of one tenant: every token the policy mints is owned by that principal, holds permissions (registry permissions only, within the principal's role) and is limited by registry_scope/registry_ids. repository and ref accept an exact string or a glob (*/?, path.Match syntax, never crossing a /); environment is exact-match only. kurra rejects a policy identical to, or ambiguously overlapping with, an existing one (409). The exchange endpoint itself is called by CI, not Terraform, so it isn't modeled here. Everything but organization_id, provider_name and tenant_id can be changed in place; the scope fields are checked against the escalation rules again when one of them changes, and the calling token's current tenant must be tenant_id for an update. Requires an org-owner token.
+  Lets a CI workload exchange its OIDC identity token for a short-lived kurra API token, with no long-lived secret stored in CI (enterprise: requires the workload_identity entitlement; management calls return 403 when unlicensed). A trust policy maps a workload identity (provider_name + repository/ref/environment) to a kurra_service_principal of one tenant: every token the policy mints is owned by that principal, holds permissions (registry permissions only, within the principal's role) and is limited by registry_scope/registry_ids. repository and ref accept an exact string or a glob (*/?, path.Match syntax, never crossing a /); environment is exact-match only. kurra rejects a policy identical to, or ambiguously overlapping with, an existing one (409). The exchange endpoint itself is called by CI, not Terraform, so it isn't modeled here. Everything but provider_name and tenant_id can be changed in place; the scope fields are checked against the escalation rules again when one of them changes. Requires the workload_identity:write and service_principals:write permissions in tenant_id, which must be the calling token's current tenant (the admin tenant role holds both). Overlap is checked across every tenant of the organization, since an exchange matches across it.
 ---
 
 # kurra_workload_identity_trust_policy (Resource)
 
-Lets a CI workload exchange its OIDC identity token for a short-lived kurra API token, with no long-lived secret stored in CI (enterprise: requires the `workload_identity` entitlement; management calls return 403 when unlicensed). A trust policy maps a workload identity (`provider_name` + `repository`/`ref`/`environment`) to a `kurra_service_principal` of one tenant: every token the policy mints is owned by that principal, holds `permissions` (registry permissions only, within the principal's role) and is limited by `registry_scope`/`registry_ids`. `repository` and `ref` accept an exact string or a glob (`*`/`?`, `path.Match` syntax, never crossing a `/`); `environment` is exact-match only. kurra rejects a policy identical to, or ambiguously overlapping with, an existing one (409). The exchange endpoint itself is called by CI, not Terraform, so it isn't modeled here. Everything but `organization_id`, `provider_name` and `tenant_id` can be changed in place; the scope fields are checked against the escalation rules again when one of them changes, and the calling token's current tenant must be `tenant_id` for an update. Requires an org-owner token.
+Lets a CI workload exchange its OIDC identity token for a short-lived kurra API token, with no long-lived secret stored in CI (enterprise: requires the `workload_identity` entitlement; management calls return 403 when unlicensed). A trust policy maps a workload identity (`provider_name` + `repository`/`ref`/`environment`) to a `kurra_service_principal` of one tenant: every token the policy mints is owned by that principal, holds `permissions` (registry permissions only, within the principal's role) and is limited by `registry_scope`/`registry_ids`. `repository` and `ref` accept an exact string or a glob (`*`/`?`, `path.Match` syntax, never crossing a `/`); `environment` is exact-match only. kurra rejects a policy identical to, or ambiguously overlapping with, an existing one (409). The exchange endpoint itself is called by CI, not Terraform, so it isn't modeled here. Everything but `provider_name` and `tenant_id` can be changed in place; the scope fields are checked against the escalation rules again when one of them changes. Requires the `workload_identity:write` and `service_principals:write` permissions in `tenant_id`, which must be the calling token's current tenant (the `admin` tenant role holds both). Overlap is checked across every tenant of the organization, since an exchange matches across it.
 
 ## Example Usage
 
@@ -17,7 +17,6 @@ Lets a CI workload exchange its OIDC identity token for a short-lived kurra API 
 # short-lived kurra token owned by a service principal, with no long-lived
 # secret stored in CI. Requires the workload_identity entitlement.
 resource "kurra_workload_identity_trust_policy" "acme_main" {
-  organization_id      = kurra_organization.this.id
   provider_name        = "github_actions"
   repository           = "acme/*"
   ref                  = "refs/heads/main"
@@ -29,7 +28,6 @@ resource "kurra_workload_identity_trust_policy" "acme_main" {
 
 # Narrower, environment-gated policy limited to one registry:
 resource "kurra_workload_identity_trust_policy" "acme_deploy" {
-  organization_id      = kurra_organization.this.id
   provider_name        = "github_actions"
   repository           = "acme/deploy"
   ref                  = "refs/heads/main"
@@ -41,11 +39,14 @@ resource "kurra_workload_identity_trust_policy" "acme_deploy" {
   registry_ids         = [kurra_registry.images.id]
 }
 
-# Everything but organization_id, provider_name and tenant_id can be changed in
-# place. If the repository changes and repository_id / repository_owner_id are
-# not set, kurra drops the old numeric-id binding and records new ones on first use.
+# The calling token's current tenant must be tenant_id: a token of one tenant
+# manages only that tenant's policies.
 #
-# Import with: terraform import kurra_workload_identity_trust_policy.acme_main <organization_id>/<policy_id>
+# Everything but provider_name and tenant_id can be changed in place. If the
+# repository changes and repository_id / repository_owner_id are not set, kurra
+# drops the old numeric-id binding and records new ones on first use.
+#
+# Import with: terraform import kurra_workload_identity_trust_policy.acme_main <tenant_id>/<policy_id>
 ```
 
 <!-- schema generated by tfplugindocs -->
@@ -53,14 +54,13 @@ resource "kurra_workload_identity_trust_policy" "acme_deploy" {
 
 ### Required
 
-- `organization_id` (String)
 - `permissions` (Set of String) Registry permission keys every minted token holds; each must be held by the caller and granted by the service principal's role.
 - `provider_name` (String) The CI provider whose OIDC tokens this policy trusts, e.g. `github_actions`, `gitlab_ci`, `bitbucket_pipelines`, `buildkite`, `circleci`. kurra validates it against its registered providers. (Named `provider_name` because `provider` is reserved by Terraform for resource meta-arguments.)
 - `ref` (String) Git ref the workload runs on, e.g. `refs/heads/main`. Exact string or glob.
 - `registry_scope` (String) `all` (every registry of the tenant, including later ones) or `selected` (only `registry_ids`).
 - `repository` (String) Repository/project the workload runs in. Exact string or glob.
 - `service_principal_id` (String) The service principal (of `tenant_id`) that owns every token the policy mints.
-- `tenant_id` (String) The tenant the minted token is scoped to. Must belong to `organization_id`.
+- `tenant_id` (String) The tenant that holds the policy and that the minted token is scoped to. Must be the calling token's current tenant.
 
 ### Optional
 
@@ -74,4 +74,5 @@ resource "kurra_workload_identity_trust_policy" "acme_deploy" {
 - `created_at` (String)
 - `created_by` (String)
 - `id` (String) The ID of this resource.
+- `organization_id` (String) The organization `tenant_id` belongs to.
 - `service_principal_deleted` (Boolean) True once the service principal has been deleted; the policy then never matches and can only be deleted.

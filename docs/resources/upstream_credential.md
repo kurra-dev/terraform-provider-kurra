@@ -43,6 +43,13 @@ resource "kurra_upstream_credential" "docker_hub" {
   secret      = var.docker_hub_password
 
   allowed_upstreams = ["https://registry-1.docker.io/"]
+
+  # Stay under Docker Hub's per-account pull quota: every mirror using this
+  # credential shares the cap. Omit burst to default it to the rate rounded up.
+  upstream_rate_limit = {
+    requests_per_second = 2
+    burst               = 10
+  }
 }
 
 variable "docker_hub_password" {
@@ -72,6 +79,7 @@ variable "docker_hub_password" {
 
 - `description` (String)
 - `secret_version` (String) An arbitrary value (e.g. `"2"`) you change whenever you change `secret`, since Terraform can't see changes to a write-only attribute. Any change here makes the next apply send the current `secret` to kurra.
+- `upstream_rate_limit` (Attributes) Caps the calls kurra makes with this credential, from every mirror that uses it, artifact fetches and metadata reads together, for example to stay under an upstream's per-account quota. It only lowers what kurra sends. Omitted, the credential has no cap of its own; removing it removes the cap. (see [below for nested schema](#nestedatt--upstream_rate_limit))
 - `username` (String) `basic` scheme only.
 
 ### Read-Only
@@ -79,3 +87,14 @@ variable "docker_hub_password" {
 - `created_at` (String)
 - `id` (String) The ID of this resource.
 - `updated_at` (String)
+
+<a id="nestedatt--upstream_rate_limit"></a>
+### Nested Schema for `upstream_rate_limit`
+
+Required:
+
+- `requests_per_second` (Number) The sustained rate: more than 0, at most 10000, fractions allowed (`0.5` is one call every two seconds).
+
+Optional:
+
+- `burst` (Number) How many calls may go at once after a quiet spell, 1 to 10000. Omitted, kurra uses `requests_per_second` rounded up.

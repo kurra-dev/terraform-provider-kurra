@@ -28,7 +28,7 @@ func TestListWorkloadIdentityProviders_MapsEveryField(t *testing.T) {
 		{"id":"gitlab_ci","issuer":"https://gitlab.*","issuer_is_pattern":true}
 	]}`, nil)
 
-	got, err := c.ListWorkloadIdentityProviders(t.Context(), "org_1")
+	got, err := c.ListWorkloadIdentityProviders(t.Context(), "ten_1")
 	if err != nil || len(got) != 2 {
 		t.Fatalf("got %+v, %v", got, err)
 	}

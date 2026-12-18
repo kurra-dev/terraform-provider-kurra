@@ -286,7 +286,6 @@ func TestAccWorkloadIdentityTrustPolicy_lifecycle(t *testing.T) {
 	f, url := newFakeKurra(t)
 	cfg := fakeProviderConfig(url) + `
 resource "kurra_workload_identity_trust_policy" "p" {
-  organization_id      = "org_1"
   provider_name        = "github_actions"
   repository           = "acme/*"
   ref                  = "refs/heads/main"
@@ -298,7 +297,6 @@ resource "kurra_workload_identity_trust_policy" "p" {
 `
 	updated := fakeProviderConfig(url) + `
 resource "kurra_workload_identity_trust_policy" "p" {
-  organization_id      = "org_1"
   provider_name        = "github_actions"
   repository           = "acme/deploy"
   ref                  = "refs/heads/release"
@@ -319,6 +317,7 @@ resource "kurra_workload_identity_trust_policy" "p" {
 					resource.TestCheckResourceAttr("kurra_workload_identity_trust_policy.p", "registry_scope", "all"),
 					resource.TestCheckResourceAttr("kurra_workload_identity_trust_policy.p", "permissions.#", "1"),
 					resource.TestCheckResourceAttr("kurra_workload_identity_trust_policy.p", "service_principal_deleted", "false"),
+					resource.TestCheckResourceAttr("kurra_workload_identity_trust_policy.p", "organization_id", "org_1"),
 				),
 			},
 			{Config: cfg, PlanOnly: true},
@@ -344,7 +343,7 @@ resource "kurra_workload_identity_trust_policy" "p" {
 				ResourceName: "kurra_workload_identity_trust_policy.p",
 				ImportState:  true,
 				ImportStateIdFunc: func(s *terraform.State) (string, error) {
-					return "org_1/" + s.RootModule().Resources["kurra_workload_identity_trust_policy.p"].Primary.ID, nil
+					return "tenant_1/" + s.RootModule().Resources["kurra_workload_identity_trust_policy.p"].Primary.ID, nil
 				},
 				ImportStateVerify: true,
 			},
