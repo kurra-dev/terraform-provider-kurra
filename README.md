@@ -15,15 +15,15 @@ kurra's REST API.
 
 ## Status
 
-Pre-release. The provider tracks kurra's `main` branch and its API has just
-been through a large refactor, so expect breaking changes until the first
-tagged release; see [CHANGELOG.md](CHANGELOG.md).
+Pre-release. The provider tracks kurra's `main` branch, and only pre-release
+versions (such as `0.0.1-prerelease`) have been tagged so far, so expect
+breaking changes until a stable version such as `0.1.0`; see
+[CHANGELOG.md](CHANGELOG.md).
 
 Tagged releases are built and GPG-signed in the layout the
-[Terraform Registry](https://registry.terraform.io/) expects, and are
-published there as `kurra-dev/kurra`, so `terraform init` installs the
-provider from the `required_providers` block below. Builds are also attached
-to [GitHub Releases](https://github.com/kurra-dev/terraform-provider-kurra/releases),
+[Terraform Registry](https://registry.terraform.io/) expects, for publishing
+there as `kurra-dev/kurra`. Builds are also attached to
+[GitHub Releases](https://github.com/kurra-dev/terraform-provider-kurra/releases),
 or you can build from source (see [Development](#development)).
 
 ### Releasing
@@ -33,7 +33,8 @@ GoReleaser, which signs `SHA256SUMS` with the key in the `GPG_PRIVATE_KEY`
 repository secret (unlocked by `PASSPHRASE`) and attaches
 `terraform-registry-manifest.json`. The matching public key must be
 registered under the `kurra-dev` namespace on the Registry, or it will reject
-the release.
+the release. If the Registry doesn't pick a new tag up, use **Resync** in the
+provider's settings there rather than publishing the provider again.
 
 ## Requirements
 
@@ -50,6 +51,9 @@ terraform {
   required_providers {
     kurra = {
       source = "kurra-dev/kurra"
+      # Terraform installs a pre-release only when pinned exactly; a range
+      # such as ">= 0.0.1" ignores pre-releases.
+      version = "0.0.1-prerelease"
     }
   }
 }
@@ -126,11 +130,14 @@ vulnerabilities and build provenance), `kurra_signing_keys`, `kurra_org_roles`,
 Enterprise resources need the matching entitlement on your organization; kurra
 answers with a 403 or 501 otherwise and the provider reports it as-is.
 
-Not covered yet: APK package management, invitations, upstream-credential
-verification, user sessions, background jobs and queues, blocked-artifact
-rechecks, registry cache purge, tenant restore, and the trust-policy dry-run
-endpoint (mostly imperative actions rather than state). Issues and pull
-requests are welcome.
+Not covered yet: APK package management, organization invites,
+upstream-credential verification, user sessions, background jobs and queues,
+blocked-artifact rechecks, registry cache purge, tenant restore, and the
+trust-policy test endpoint (mostly imperative actions rather than state).
+Issues and pull requests are welcome.
+
+Left out on purpose: SSO pending account links. They are single-use (a used
+link disappears), so Terraform would re-arm one on every apply.
 
 ## Authentication and multi-tenant configurations
 
