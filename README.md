@@ -13,29 +13,6 @@ kurra's REST API.
 > That feature is unrelated to this provider, which configures a kurra
 > deployment's own settings.
 
-## Status
-
-Pre-release. The provider tracks kurra's `main` branch, and only pre-release
-versions (such as `0.0.1-prerelease`) have been tagged so far, so expect
-breaking changes until a stable version such as `0.1.0`; see
-[CHANGELOG.md](CHANGELOG.md).
-
-Tagged releases are built and GPG-signed in the layout the
-[Terraform Registry](https://registry.terraform.io/) expects, for publishing
-there as `kurra-dev/kurra`. Builds are also attached to
-[GitHub Releases](https://github.com/kurra-dev/terraform-provider-kurra/releases),
-or you can build from source (see [Development](#development)).
-
-### Releasing
-
-Push a `v*` tag; [`release.yml`](.github/workflows/release.yml) runs
-GoReleaser, which signs `SHA256SUMS` with the key in the `GPG_PRIVATE_KEY`
-repository secret (unlocked by `PASSPHRASE`) and attaches
-`terraform-registry-manifest.json`. The matching public key must be
-registered under the `kurra-dev` namespace on the Registry, or it will reject
-the release. If the Registry doesn't pick a new tag up, use **Resync** in the
-provider's settings there rather than publishing the provider again.
-
 ## Requirements
 
 | | |
