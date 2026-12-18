@@ -17,10 +17,23 @@ kurra's REST API.
 
 Pre-release. The provider tracks kurra's `main` branch and its API has just
 been through a large refactor, so expect breaking changes until the first
-tagged release; see [CHANGELOG.md](CHANGELOG.md). It isn't published to the
-Terraform Registry yet, so for now install a build from
-[GitHub Releases](https://github.com/kurra-dev/terraform-provider-kurra/releases)
-or from source (see [Development](#development)).
+tagged release; see [CHANGELOG.md](CHANGELOG.md).
+
+Tagged releases are built and GPG-signed in the layout the
+[Terraform Registry](https://registry.terraform.io/) expects, and are
+published there as `kurra-dev/kurra`, so `terraform init` installs the
+provider from the `required_providers` block below. Builds are also attached
+to [GitHub Releases](https://github.com/kurra-dev/terraform-provider-kurra/releases),
+or you can build from source (see [Development](#development)).
+
+### Releasing
+
+Push a `v*` tag; [`release.yml`](.github/workflows/release.yml) runs
+GoReleaser, which signs `SHA256SUMS` with the key in the `GPG_PRIVATE_KEY`
+repository secret (unlocked by `PASSPHRASE`) and attaches
+`terraform-registry-manifest.json`. The matching public key must be
+registered under the `kurra-dev` namespace on the Registry, or it will reject
+the release.
 
 ## Requirements
 

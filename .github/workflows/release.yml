@@ -1,10 +1,10 @@
 name: release
 
-# Dormant until a v* tag is pushed, since this provider isn't published
-# anywhere yet (see README.md's Status section). GitHub Releases only:
-# unsigned SHA256SUMS (see .goreleaser.yml's own comment for why),
-# no Terraform Registry publish, so no GPG secret is needed here; the
-# default GITHUB_TOKEN is enough.
+# Runs on a v* tag push. Produces a Terraform Registry-compatible
+# GitHub Release (see .goreleaser.yml): SHA256SUMS is GPG-signed with
+# the key in the GPG_PRIVATE_KEY secret, unlocked by the PASSPHRASE
+# secret. The Registry picks the release up via its GitHub webhook once
+# the provider is published there.
 on:
   push:
     tags:
@@ -26,8 +26,16 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Import GPG key
+        id: import_gpg
+        uses: crazy-max/ghaction-import-gpg@v6
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.PASSPHRASE }}
+
       - uses: goreleaser/goreleaser-action@v7
         with:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}

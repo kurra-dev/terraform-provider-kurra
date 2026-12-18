@@ -1,9 +1,9 @@
-# GitHub Releases only, with no Terraform Registry publish, so no
-# terraform-registry-manifest.json and no GPG signing (that's a Registry
-# provenance requirement, not something dev_overrides/manual install
-# checks). Add `signs:` and a manifest later if/when this provider
-# publishes to the Registry; that's an additive config change, not a
-# breaking one for anyone already using a prior release directly.
+# Release layout the Terraform Registry expects: per-platform zips, a
+# SHA256SUMS file, its detached GPG signature (SHA256SUMS.sig), and
+# terraform-registry-manifest.json. The signing key is imported in
+# release.yml from the GPG_PRIVATE_KEY / PASSPHRASE repo secrets; its
+# public half must be registered under the kurra-dev namespace on
+# registry.terraform.io.
 version: 2
 
 before:
@@ -41,8 +41,24 @@ checksum:
   name_template: "{{ .ProjectName }}_{{ .Version }}_SHA256SUMS"
   algorithm: sha256
 
+signs:
+  - artifacts: checksum
+    args:
+      # Batch mode so gpg never prompts; the passphrase was already
+      # supplied when ghaction-import-gpg loaded the key into gpg-agent.
+      - "--batch"
+      - "--local-user"
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - "--output"
+      - "${signature}"
+      - "--detach-sign"
+      - "${artifact}"
+
 release:
   disable: false
+  extra_files:
+    - glob: "terraform-registry-manifest.json"
+      name_template: "{{ .ProjectName }}_{{ .Version }}_manifest.json"
 
 changelog:
   disable: true
