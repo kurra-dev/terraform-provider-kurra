@@ -68,18 +68,20 @@ func (r *workloadIdentityTrustPolicyResource) Schema(_ context.Context, _ resour
 			"string or a glob (`*`/`?`, `path.Match` syntax, never crossing a `/`); `environment` " +
 			"is exact-match only. kurra rejects a policy identical to, or ambiguously overlapping " +
 			"with, an existing one (409). The exchange endpoint itself is called by CI, not " +
-			"Terraform, so it isn't modeled here. Everything but `organization_id`, `provider_name` and " +
-			"`tenant_id` can be changed in place; the scope fields are checked against the escalation rules again " +
-			"when one of them changes, and the calling token's current tenant must be `tenant_id` for an update. " +
-			"Requires an org-owner token.",
+			"Terraform, so it isn't modeled here. Everything but `provider_name` and `tenant_id` can be " +
+			"changed in place; the scope fields are checked against the escalation rules again when one of " +
+			"them changes. Requires the `workload_identity:write` and `service_principals:write` permissions " +
+			"in `tenant_id`, which must be the calling token's current tenant (the `admin` tenant role holds both). " +
+			"Overlap is checked across every tenant of the organization, since an exchange matches across it.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"organization_id": schema.StringAttribute{
-				Required:      true,
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+				Computed:            true,
+				MarkdownDescription: "The organization `tenant_id` belongs to.",
+				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"provider_name": schema.StringAttribute{
 				Required: true,
@@ -107,7 +109,7 @@ func (r *workloadIdentityTrustPolicyResource) Schema(_ context.Context, _ resour
 			},
 			"tenant_id": schema.StringAttribute{
 				Required:            true,
-				MarkdownDescription: "The tenant the minted token is scoped to. Must belong to `organization_id`.",
+				MarkdownDescription: "The tenant that holds the policy and that the minted token is scoped to. Must be the calling token's current tenant.",
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"service_principal_id": schema.StringAttribute{
@@ -191,7 +193,7 @@ func (r *workloadIdentityTrustPolicyResource) Create(ctx context.Context, req re
 		return
 	}
 
-	p, err := r.client.CreateWorkloadIdentityTrustPolicy(ctx, plan.OrganizationID.ValueString(), in)
+	p, err := r.client.CreateWorkloadIdentityTrustPolicy(ctx, in)
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "Error creating kurra_workload_identity_trust_policy", err, map[string]path.Path{
 			"provider": path.Root("provider_name"),
@@ -211,7 +213,7 @@ func (r *workloadIdentityTrustPolicyResource) Read(ctx context.Context, req reso
 		return
 	}
 
-	p, err := r.client.GetWorkloadIdentityTrustPolicy(ctx, state.OrganizationID.ValueString(), state.ID.ValueString())
+	p, err := r.client.GetWorkloadIdentityTrustPolicy(ctx, state.TenantID.ValueString(), state.ID.ValueString())
 	if kurraclient.IsNotFound(err) {
 		resp.State.RemoveResource(ctx)
 		return
@@ -273,7 +275,7 @@ func (r *workloadIdentityTrustPolicyResource) Update(ctx context.Context, req re
 		return
 	}
 
-	p, err := r.client.UpdateWorkloadIdentityTrustPolicy(ctx, state.OrganizationID.ValueString(), state.ID.ValueString(), in)
+	p, err := r.client.UpdateWorkloadIdentityTrustPolicy(ctx, state.TenantID.ValueString(), state.ID.ValueString(), in)
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "Error updating kurra_workload_identity_trust_policy", err, map[string]path.Path{
 			"service_principal_id": path.Root("service_principal_id"),
@@ -293,7 +295,7 @@ func (r *workloadIdentityTrustPolicyResource) Delete(ctx context.Context, req re
 		return
 	}
 
-	err := r.client.DeleteWorkloadIdentityTrustPolicy(ctx, state.OrganizationID.ValueString(), state.ID.ValueString())
+	err := r.client.DeleteWorkloadIdentityTrustPolicy(ctx, state.TenantID.ValueString(), state.ID.ValueString())
 	if err != nil && !kurraclient.IsNotFound(err) {
 		resp.Diagnostics.AddError("Error deleting kurra_workload_identity_trust_policy", err.Error())
 	}
@@ -302,10 +304,10 @@ func (r *workloadIdentityTrustPolicyResource) Delete(ctx context.Context, req re
 func (r *workloadIdentityTrustPolicyResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	parts, ok := splitImportID(req.ID, 2)
 	if !ok {
-		resp.Diagnostics.AddError("Unexpected Import Identifier", `Expected import identifier of the form "organization_id/policy_id", got: `+req.ID)
+		resp.Diagnostics.AddError("Unexpected Import Identifier", `Expected import identifier of the form "tenant_id/policy_id", got: `+req.ID)
 		return
 	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("organization_id"), parts[0])...)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("tenant_id"), parts[0])...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
 }
 

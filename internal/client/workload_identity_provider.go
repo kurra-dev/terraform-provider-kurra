@@ -37,10 +37,10 @@ type WorkloadIdentityProvider struct {
 	Environment    WorkloadIdentityProviderField
 }
 
-// ListWorkloadIdentityProviders returns the CI providers orgID's trust
+// ListWorkloadIdentityProviders returns the CI providers tenantID's trust
 // policies can name. The list is unpaged.
-func (c *Client) ListWorkloadIdentityProviders(ctx context.Context, orgID string) ([]WorkloadIdentityProvider, error) {
-	resp, err := c.gen.GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersWithResponse(ctx, orgID)
+func (c *Client) ListWorkloadIdentityProviders(ctx context.Context, tenantID string) ([]WorkloadIdentityProvider, error) {
+	resp, err := c.gen.GetApiV1TenantsTenantIdWorkloadIdentityProvidersWithResponse(ctx, tenantID)
 	if err != nil {
 		return nil, err
 	}

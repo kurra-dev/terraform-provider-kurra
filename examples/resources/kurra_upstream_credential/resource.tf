@@ -28,6 +28,13 @@ resource "kurra_upstream_credential" "docker_hub" {
   secret      = var.docker_hub_password
 
   allowed_upstreams = ["https://registry-1.docker.io/"]
+
+  # Stay under Docker Hub's per-account pull quota: every mirror using this
+  # credential shares the cap. Omit burst to default it to the rate rounded up.
+  upstream_rate_limit = {
+    requests_per_second = 2
+    burst               = 10
+  }
 }
 
 variable "docker_hub_password" {

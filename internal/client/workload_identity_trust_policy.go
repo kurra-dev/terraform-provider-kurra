@@ -49,14 +49,13 @@ type WorkloadIdentityTrustPolicyInput struct {
 	RegistryIDs        []string
 }
 
-func (c *Client) CreateWorkloadIdentityTrustPolicy(ctx context.Context, orgID string, in WorkloadIdentityTrustPolicyInput) (*WorkloadIdentityTrustPolicy, error) {
+func (c *Client) CreateWorkloadIdentityTrustPolicy(ctx context.Context, in WorkloadIdentityTrustPolicyInput) (*WorkloadIdentityTrustPolicy, error) {
 	scope := gen.GithubComKurraDevKurraInternalAuthRegistryScope(in.RegistryScope)
 	req := gen.CreateWorkloadIdentityTrustPolicyRequest{
 		Provider:           in.Provider,
 		Repository:         in.Repository,
 		Ref:                optString(in.Ref),
 		Environment:        optString(in.Environment),
-		TenantId:           in.TenantID,
 		RepositoryId:       optString(in.RepositoryID),
 		RepositoryOwnerId:  optString(in.RepositoryOwnerID),
 		ServicePrincipalId: in.ServicePrincipalID,
@@ -66,7 +65,7 @@ func (c *Client) CreateWorkloadIdentityTrustPolicy(ctx context.Context, orgID st
 	if len(in.RegistryIDs) > 0 {
 		req.RegistryIds = &in.RegistryIDs
 	}
-	resp, err := c.gen.PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse(ctx, orgID, req)
+	resp, err := c.gen.PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse(ctx, in.TenantID, req)
 	if err != nil {
 		return nil, err
 	}
@@ -76,14 +75,14 @@ func (c *Client) CreateWorkloadIdentityTrustPolicy(ctx context.Context, orgID st
 	return workloadIdentityTrustPolicyFromGen(resp.JSON201), nil
 }
 
-// GetWorkloadIdentityTrustPolicy finds policyID among orgID's trust
+// GetWorkloadIdentityTrustPolicy finds policyID among tenantID's trust
 // policies. kurra has no single-item GET, so this pages through the list
 // (newest first, keyset cursor) until it finds the policy.
-func (c *Client) GetWorkloadIdentityTrustPolicy(ctx context.Context, orgID, policyID string) (*WorkloadIdentityTrustPolicy, error) {
+func (c *Client) GetWorkloadIdentityTrustPolicy(ctx context.Context, tenantID, policyID string) (*WorkloadIdentityTrustPolicy, error) {
 	var cursor *string
 	for {
-		resp, err := c.gen.GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse(ctx, orgID,
-			&gen.GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams{Cursor: cursor, Limit: ptr(200)})
+		resp, err := c.gen.GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse(ctx, tenantID,
+			&gen.GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams{Cursor: cursor, Limit: ptr(200)})
 		if err != nil {
 			return nil, err
 		}
@@ -119,16 +118,15 @@ type WorkloadIdentityTrustPolicyUpdate struct {
 	RegistryIDs        []string
 }
 
-// UpdateWorkloadIdentityTrustPolicy changes a policy in place. The caller's
-// current tenant must be the policy's tenant (kurra checks
-// service_principals:write there).
-func (c *Client) UpdateWorkloadIdentityTrustPolicy(ctx context.Context, orgID, policyID string, in WorkloadIdentityTrustPolicyUpdate) (*WorkloadIdentityTrustPolicy, error) {
+// UpdateWorkloadIdentityTrustPolicy changes a policy in place (kurra checks
+// service_principals:write on tenantID).
+func (c *Client) UpdateWorkloadIdentityTrustPolicy(ctx context.Context, tenantID, policyID string, in WorkloadIdentityTrustPolicyUpdate) (*WorkloadIdentityTrustPolicy, error) {
 	scope := gen.GithubComKurraDevKurraInternalAuthRegistryScope(in.RegistryScope)
 	ids := in.RegistryIDs
 	if ids == nil {
 		ids = []string{}
 	}
-	resp, err := c.gen.PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx, orgID, policyID, gen.UpdateWorkloadIdentityTrustPolicyRequest{
+	resp, err := c.gen.PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx, tenantID, policyID, gen.UpdateWorkloadIdentityTrustPolicyRequest{
 		Repository:         ptr(in.Repository),
 		Ref:                ptr(in.Ref),
 		Environment:        ptr(in.Environment),
@@ -148,8 +146,8 @@ func (c *Client) UpdateWorkloadIdentityTrustPolicy(ctx context.Context, orgID, p
 	return workloadIdentityTrustPolicyFromGen(resp.JSON200), nil
 }
 
-func (c *Client) DeleteWorkloadIdentityTrustPolicy(ctx context.Context, orgID, policyID string) error {
-	resp, err := c.gen.DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx, orgID, policyID)
+func (c *Client) DeleteWorkloadIdentityTrustPolicy(ctx context.Context, tenantID, policyID string) error {
+	resp, err := c.gen.DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx, tenantID, policyID)
 	if err != nil {
 		return err
 	}

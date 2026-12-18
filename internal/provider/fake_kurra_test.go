@@ -254,12 +254,14 @@ func (f *fakeKurra) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// /api/v1/organizations/{o}/workload-identity/trust-policies[/{id}]
-	if len(seg) >= 6 && seg[2] == "organizations" && seg[4] == "workload-identity" && seg[5] == "trust-policies" {
+	// /api/v1/tenants/{t}/workload-identity/trust-policies[/{id}]: another
+	// tenant's policy is not found, as on kurra.
+	if len(seg) >= 6 && seg[2] == "tenants" && seg[4] == "workload-identity" && seg[5] == "trust-policies" {
+		tenantID := seg[3]
 		switch {
 		case r.Method == http.MethodPost && len(seg) == 6:
 			id := f.id("pol")
-			p := map[string]any{"id": id, "organization_id": seg[3], "created_at": "2026-01-01T00:00:00Z"}
+			p := map[string]any{"id": id, "organization_id": "org_1", "tenant_id": tenantID, "created_at": "2026-01-01T00:00:00Z"}
 			for k, v := range body {
 				p[k] = v
 			}
@@ -269,10 +271,10 @@ func (f *fakeKurra) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			f.policies[id] = p
 			reply(http.StatusCreated, p)
 		case r.Method == http.MethodGet && len(seg) == 6:
-			list(f.policies, nil)
+			list(f.policies, func(p map[string]any) bool { return p["tenant_id"] == tenantID })
 		case r.Method == http.MethodPatch && len(seg) == 7:
 			p, ok := f.policies[seg[6]]
-			if !ok {
+			if !ok || p["tenant_id"] != tenantID {
 				notFound()
 				return
 			}
@@ -327,15 +329,4 @@ func (f *fakeKurra) requestsMatching(key string) []string {
 		}
 	}
 	return out
-}
-
-// lastIDSuffix returns the numeric suffix of the highest id handed out with
-// the given prefix still present in coll[name].
-func (f *fakeKurra) lastIDSuffix(name string) string {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	for id := range f.coll[name] {
-		return strings.TrimPrefix(id, strings.SplitN(id, "_", 2)[0]+"_")
-	}
-	return ""
 }

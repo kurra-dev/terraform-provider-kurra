@@ -1,8 +1,11 @@
 package client
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"net/http"
+	"strconv"
 
 	"github.com/kurra-dev/terraform-provider-kurra/internal/client/gen"
 )
@@ -21,8 +24,40 @@ type UpstreamCredential struct {
 	Username    string
 	// AllowedUpstreams are the upstream URL prefixes the credential may be sent to.
 	AllowedUpstreams []string
-	CreatedAt        string
-	UpdatedAt        string
+	// UpstreamRateLimit caps the calls kurra makes with the credential, from
+	// every mirror that uses it; nil is no cap of its own.
+	UpstreamRateLimit *UpstreamRateLimit
+	CreatedAt         string
+	UpdatedAt         string
+}
+
+// UpstreamRateLimit is a token bucket: RequestsPerSecond sustained (fractions
+// allowed, more than 0 and at most 10000) and Burst calls at once after a
+// quiet spell (1 to 10000).
+type UpstreamRateLimit struct {
+	RequestsPerSecond float64
+	Burst             int
+}
+
+// UpstreamRateLimitInput sets a rate limit. A nil Burst lets kurra default it
+// to RequestsPerSecond rounded up.
+type UpstreamRateLimitInput struct {
+	RequestsPerSecond float64
+	Burst             *int
+}
+
+func (in *UpstreamRateLimitInput) toGen() *gen.UpstreamRateLimitRequest {
+	if in == nil {
+		return nil
+	}
+	return &gen.UpstreamRateLimitRequest{RequestsPerSecond: float32(in.RequestsPerSecond), Burst: in.Burst}
+}
+
+// float32ToFloat64 widens kurra's float32 rate by its shortest decimal form,
+// so 0.1 reads back as 0.1 rather than 0.10000000149011612.
+func float32ToFloat64(f float32) float64 {
+	v, _ := strconv.ParseFloat(strconv.FormatFloat(float64(f), 'g', -1, 32), 64)
+	return v
 }
 
 // CreateUpstreamCredentialInput carries Secret, which UpstreamCredential
@@ -35,6 +70,8 @@ type CreateUpstreamCredentialInput struct {
 	Secret      string
 	// AllowedUpstreams is required by kurra: 1 to 25 upstream URL prefixes.
 	AllowedUpstreams []string
+	// UpstreamRateLimit is optional; nil sets no cap.
+	UpstreamRateLimit *UpstreamRateLimitInput
 }
 
 // UpdateUpstreamCredentialInput is a PATCH: nil leaves a field unchanged.
@@ -45,6 +82,10 @@ type UpdateUpstreamCredentialInput struct {
 	Username         *string
 	Secret           *string
 	AllowedUpstreams *[]string
+	// UpstreamRateLimit replaces the credential's rate limit. To remove it,
+	// set ClearUpstreamRateLimit instead: kurra needs an explicit null.
+	UpstreamRateLimit      *UpstreamRateLimitInput
+	ClearUpstreamRateLimit bool
 }
 
 func (c *Client) CreateUpstreamCredential(ctx context.Context, tenantID string, in CreateUpstreamCredentialInput) (*UpstreamCredential, error) {
@@ -55,7 +96,8 @@ func (c *Client) CreateUpstreamCredential(ctx context.Context, tenantID string, 
 		Username:    optString(in.Username),
 		Secret:      in.Secret,
 
-		AllowedUpstreams: in.AllowedUpstreams,
+		AllowedUpstreams:  in.AllowedUpstreams,
+		UpstreamRateLimit: in.UpstreamRateLimit.toGen(),
 	})
 	if err != nil {
 		return nil, err
@@ -78,15 +120,34 @@ func (c *Client) GetUpstreamCredential(ctx context.Context, tenantID, credential
 }
 
 func (c *Client) UpdateUpstreamCredential(ctx context.Context, tenantID, credentialID string, in UpdateUpstreamCredentialInput) (*UpstreamCredential, error) {
-	resp, err := c.gen.PatchApiV1TenantsTenantIdUpstreamCredentialsUpstreamCredentialIdWithResponse(ctx, tenantID, credentialID, gen.UpdateUpstreamCredentialRequest{
+	req := gen.UpdateUpstreamCredentialRequest{
 		Name:        in.Name,
 		Description: in.Description,
 		Scheme:      in.Scheme,
 		Username:    in.Username,
 		Secret:      in.Secret,
 
-		AllowedUpstreams: in.AllowedUpstreams,
-	})
+		AllowedUpstreams:  in.AllowedUpstreams,
+		UpstreamRateLimit: in.UpstreamRateLimit.toGen(),
+	}
+	// The generated request omits a nil rate limit, which kurra reads as
+	// "unchanged"; removing it takes "upstream_rate_limit": null on the wire.
+	body, err := json.Marshal(req)
+	if err != nil {
+		return nil, err
+	}
+	if in.ClearUpstreamRateLimit {
+		var fields map[string]any
+		if err := json.Unmarshal(body, &fields); err != nil {
+			return nil, err
+		}
+		fields["upstream_rate_limit"] = nil
+		if body, err = json.Marshal(fields); err != nil {
+			return nil, err
+		}
+	}
+	resp, err := c.gen.PatchApiV1TenantsTenantIdUpstreamCredentialsUpstreamCredentialIdWithBodyWithResponse(ctx, tenantID, credentialID,
+		"application/json", bytes.NewReader(body))
 	if err != nil {
 		return nil, err
 	}
@@ -110,6 +171,13 @@ func (c *Client) DeleteUpstreamCredential(ctx context.Context, tenantID, credent
 }
 
 func upstreamCredentialFromGen(cr *gen.UpstreamCredential) *UpstreamCredential {
+	var limit *UpstreamRateLimit
+	if cr.UpstreamRateLimit != nil {
+		limit = &UpstreamRateLimit{
+			RequestsPerSecond: float32ToFloat64(cr.UpstreamRateLimit.RequestsPerSecond),
+			Burst:             cr.UpstreamRateLimit.Burst,
+		}
+	}
 	return &UpstreamCredential{
 		ID:          cr.Id,
 		TenantID:    cr.TenantId,
@@ -118,8 +186,9 @@ func upstreamCredentialFromGen(cr *gen.UpstreamCredential) *UpstreamCredential {
 		Scheme:      cr.Scheme,
 		Username:    deref(cr.Username),
 
-		AllowedUpstreams: cr.AllowedUpstreams,
-		CreatedAt:        cr.CreatedAt,
-		UpdatedAt:        cr.UpdatedAt,
+		AllowedUpstreams:  cr.AllowedUpstreams,
+		UpstreamRateLimit: limit,
+		CreatedAt:         cr.CreatedAt,
+		UpdatedAt:         cr.UpdatedAt,
 	}
 }

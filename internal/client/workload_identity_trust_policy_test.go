@@ -9,7 +9,7 @@ import (
 func TestCreateWorkloadIdentityTrustPolicy_SendsFullBody(t *testing.T) {
 	var got map[string]any
 	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/api/v1/organizations/org_1/workload-identity/trust-policies" || r.Method != http.MethodPost {
+		if r.URL.Path != "/api/v1/tenants/ten_1/workload-identity/trust-policies" || r.Method != http.MethodPost {
 			t.Errorf("unexpected request %s %s", r.Method, r.URL.Path)
 		}
 		_ = json.NewDecoder(r.Body).Decode(&got)
@@ -22,13 +22,16 @@ func TestCreateWorkloadIdentityTrustPolicy_SendsFullBody(t *testing.T) {
 		})
 	})
 
-	p, err := c.CreateWorkloadIdentityTrustPolicy(t.Context(), "org_1", WorkloadIdentityTrustPolicyInput{
-		Provider: "github_actions", Repository: "acme/*", Ref: "refs/heads/main", TenantID: "tenant_1", ServicePrincipalID: "sp_1", Permissions: []string{"registry:read"}, RegistryScope: "all",
+	p, err := c.CreateWorkloadIdentityTrustPolicy(t.Context(), WorkloadIdentityTrustPolicyInput{
+		Provider: "github_actions", Repository: "acme/*", Ref: "refs/heads/main", TenantID: "ten_1", ServicePrincipalID: "sp_1", Permissions: []string{"registry:read"}, RegistryScope: "all",
 	})
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
-	if got["provider"] != "github_actions" || got["tenant_id"] != "tenant_1" || got["service_principal_id"] != "sp_1" || got["registry_scope"] != "all" {
+	if _, sent := got["tenant_id"]; sent {
+		t.Errorf("tenant_id travels in the path, not the body: %+v", got)
+	}
+	if got["provider"] != "github_actions" || got["service_principal_id"] != "sp_1" || got["registry_scope"] != "all" {
 		t.Errorf("request body = %+v", got)
 	}
 	if p.ID != "pol_1" || p.Repository != "acme/*" {
@@ -45,11 +48,11 @@ func TestGetWorkloadIdentityTrustPolicy_ScansListAndReports404(t *testing.T) {
 		}})
 	})
 
-	p, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_1")
+	p, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_1")
 	if err != nil || p.Provider != "gitlab_ci" {
 		t.Fatalf("Get = %+v, %v", p, err)
 	}
-	if _, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_missing"); !IsNotFound(err) {
+	if _, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_missing"); !IsNotFound(err) {
 		t.Errorf("missing policy: err = %v, want not-found", err)
 	}
 }
@@ -60,7 +63,7 @@ func TestGetWorkloadIdentityTrustPolicy_UnlicensedIsForbiddenNotNotFound(t *test
 		w.WriteHeader(http.StatusForbidden)
 		_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]any{"code": "forbidden", "message": "workload identity is not licensed for this organization"}})
 	})
-	_, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_1")
+	_, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_1")
 	if err == nil || IsNotFound(err) {
 		t.Fatalf("err = %v, want non-404 error so Read doesn't drop state", err)
 	}
@@ -68,12 +71,12 @@ func TestGetWorkloadIdentityTrustPolicy_UnlicensedIsForbiddenNotNotFound(t *test
 
 func TestDeleteWorkloadIdentityTrustPolicy_TreatsNoContentAsSuccess(t *testing.T) {
 	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/api/v1/organizations/org_1/workload-identity/trust-policies/pol_1" || r.Method != http.MethodDelete {
+		if r.URL.Path != "/api/v1/tenants/ten_1/workload-identity/trust-policies/pol_1" || r.Method != http.MethodDelete {
 			t.Errorf("unexpected request %s %s", r.Method, r.URL.Path)
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
-	if err := c.DeleteWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_1"); err != nil {
+	if err := c.DeleteWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_1"); err != nil {
 		t.Fatalf("Delete: %v", err)
 	}
 }

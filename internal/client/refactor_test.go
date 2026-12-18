@@ -12,7 +12,7 @@ import (
 func TestUpdateWorkloadIdentityTrustPolicy_SendsEveryMutableField(t *testing.T) {
 	var body map[string]any
 	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPatch || r.URL.Path != "/api/v1/organizations/org_1/workload-identity/trust-policies/pol_1" {
+		if r.Method != http.MethodPatch || r.URL.Path != "/api/v1/tenants/ten_1/workload-identity/trust-policies/pol_1" {
 			t.Errorf("sent %s %s", r.Method, r.URL.Path)
 		}
 		_ = json.NewDecoder(r.Body).Decode(&body)
@@ -20,7 +20,7 @@ func TestUpdateWorkloadIdentityTrustPolicy_SendsEveryMutableField(t *testing.T) 
 		_ = json.NewEncoder(w).Encode(map[string]any{"id": "pol_1", "repository": "acme/new", "registry_scope": "all", "permissions": []string{"npm:pull"}})
 	})
 
-	p, err := c.UpdateWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_1", WorkloadIdentityTrustPolicyUpdate{
+	p, err := c.UpdateWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_1", WorkloadIdentityTrustPolicyUpdate{
 		Repository: "acme/new", Ref: "main", ServicePrincipalID: "sp_1", Permissions: []string{"npm:pull"}, RegistryScope: "all",
 	})
 	if err != nil || p.Repository != "acme/new" {

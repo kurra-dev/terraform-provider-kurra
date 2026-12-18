@@ -62,7 +62,10 @@ func TestSchemas_Valid(t *testing.T) {
 		}
 	}
 
-	for _, want := range []string{"kurra_service_principal", "kurra_service_principal_token", "kurra_token", "kurra_workload_identity_trust_policy"} {
+	for _, want := range []string{"kurra_service_principal", "kurra_service_principal_token", "kurra_token", "kurra_workload_identity_trust_policy",
+		"kurra_sso_binding", "kurra_sso_binding_order", "kurra_image_advisory_exception",
+		"kurra_sso_org_role_rules", "kurra_org_roles", "kurra_tenant_roles",
+		"kurra_image_advisories", "kurra_oci_build_info", "kurra_signing_keys"} {
 		if !seen[want] {
 			t.Errorf("%s is not registered", want)
 		}
@@ -72,7 +75,8 @@ func TestSchemas_Valid(t *testing.T) {
 			t.Errorf("%s is not registered", want)
 		}
 	}
-	for _, gone := range []string{"kurra_registry_token_scope", "kurra_storage"} {
+	for _, gone := range []string{"kurra_registry_token_scope", "kurra_storage", "kurra_sso_mapping_rule",
+		"kurra_sso_pending_links", "kurra_sso_unclaimed_accounts"} {
 		if seen[gone] {
 			t.Errorf("%s should have been removed", gone)
 		}

@@ -24,8 +24,8 @@ type workloadIdentityProvidersDataSource struct {
 }
 
 type workloadIdentityProvidersDataSourceModel struct {
-	OrganizationID types.String                    `tfsdk:"organization_id"`
-	Providers      []workloadIdentityProviderModel `tfsdk:"providers"`
+	TenantID  types.String                    `tfsdk:"tenant_id"`
+	Providers []workloadIdentityProviderModel `tfsdk:"providers"`
 }
 
 type workloadIdentityProviderModel struct {
@@ -58,12 +58,12 @@ func (d *workloadIdentityProvidersDataSource) Schema(_ context.Context, _ dataso
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "The CI providers this kurra server has registered, i.e. the values " +
 			"`provider_name` of a `kurra_workload_identity_trust_policy` may take " +
-			"(`GET /organizations/{org_id}/workload-identity/providers`; enterprise: needs the " +
-			"`workload_identity` entitlement and the `workload_identity:read` permission). Each entry " +
+			"(`GET /tenants/{tenant_id}/workload-identity/providers`; enterprise: needs the " +
+			"`workload_identity` entitlement and the `workload_identity:read` permission in `tenant_id`, which must be the calling token's current tenant). Each entry " +
 			"carries the issuer, the audience every token must be requested with, and what the " +
 			"policy's `repository`, `ref` and `environment` mean for that provider.",
 		Attributes: map[string]schema.Attribute{
-			"organization_id": schema.StringAttribute{Required: true},
+			"tenant_id": schema.StringAttribute{Required: true},
 			"providers": schema.ListNestedAttribute{
 				Computed: true,
 				NestedObject: schema.NestedAttributeObject{
@@ -102,7 +102,7 @@ func (d *workloadIdentityProvidersDataSource) Read(ctx context.Context, req data
 		return
 	}
 
-	providers, err := d.client.ListWorkloadIdentityProviders(ctx, config.OrganizationID.ValueString())
+	providers, err := d.client.ListWorkloadIdentityProviders(ctx, config.TenantID.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError("Error reading kurra_workload_identity_providers", err.Error())
 		return

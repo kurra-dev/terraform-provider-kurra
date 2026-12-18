@@ -102,13 +102,14 @@ source lives in [`docs/`](docs/), and a worked example for each is under
 | `kurra_organization` | Import-only: kurra can neither create nor delete organizations; destroy only removes it from state |
 | `kurra_tenant`, `kurra_tenant_settings`, `kurra_org_settings` | Destroying a tenant is a soft delete on kurra |
 | `kurra_registry` | Mirror or hosted, every ecosystem; in-place update |
-| `kurra_upstream_credential` | Write-only `secret`, rotated with `secret_version` |
+| `kurra_upstream_credential` | Write-only `secret`, rotated with `secret_version`; optional upstream rate limit |
 | `kurra_bucket` | A tenant's own S3-compatible storage |
 | `kurra_role` | Custom roles (enterprise) |
 | `kurra_token` | A personal token for the user the provider's token is attributed to; the plaintext is only available at creation |
 | `kurra_service_principal`, `kurra_service_principal_token` | Machine identities and their tokens |
 | `kurra_org_membership` | Enterprise |
-| `kurra_sso_connection`, `kurra_sso_mapping_rule` | Enterprise; OIDC or SAML, with attribute-to-role mapping rules |
+| `kurra_sso_connection`, `kurra_sso_binding`, `kurra_sso_binding_order` | Enterprise; OIDC or SAML, with attribute-to-role bindings per tenant and their match order |
+| `kurra_image_advisory_exception` | Lets image pulls through despite one vulnerability, until it expires |
 | `kurra_network_allowlist_entry`, `kurra_registry_allowlist_entry` | Enterprise |
 | `kurra_license_policy` | Enterprise |
 | `kurra_workload_identity_trust_policy` | Enterprise; CI OIDC to short-lived tokens |
@@ -116,8 +117,11 @@ source lives in [`docs/`](docs/), and a worked example for each is under
 Data sources: `kurra_permissions`, `kurra_entitlements`, `kurra_usage`,
 `kurra_artifacts`, `kurra_audit_events`, `kurra_security_advisories`,
 `kurra_blocked_artifacts`, `kurra_oci_image`, `kurra_delivery_capabilities`
-(what `delivery_mode = "redirect"` can do per registry kind), and
-`kurra_workload_identity_providers` (the CI providers a trust policy can name).
+(what `delivery_mode = "redirect"` can do per registry kind),
+`kurra_workload_identity_providers` (the CI providers a trust policy can name),
+`kurra_image_advisories` and `kurra_oci_build_info` (a container image's
+vulnerabilities and build provenance), `kurra_signing_keys`, `kurra_org_roles`,
+`kurra_tenant_roles` and `kurra_sso_org_role_rules`.
 
 Enterprise resources need the matching entitlement on your organization; kurra
 answers with a 403 or 501 otherwise and the provider reports it as-is.

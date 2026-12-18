@@ -73,6 +73,62 @@ func TestUpdateUpstreamCredential_PatchSendsOnlyGivenFields(t *testing.T) {
 	}
 }
 
+func TestUpstreamCredential_RateLimitSetReadAndClear(t *testing.T) {
+	var bodies []map[string]any
+	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		var b map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&b)
+		bodies = append(bodies, b)
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodPost {
+			w.WriteHeader(http.StatusCreated)
+		}
+		// 0.1 as kurra's float32 would encode it.
+		_, _ = w.Write([]byte(`{"id":"cred_1","upstream_rate_limit":{"requests_per_second":0.10000000149011612,"burst":1}}`))
+	})
+
+	got, err := c.CreateUpstreamCredential(t.Context(), "tenant_1", CreateUpstreamCredentialInput{
+		Name: "hub", Scheme: "bearer", Secret: "s", AllowedUpstreams: []string{"https://a/"},
+		UpstreamRateLimit: &UpstreamRateLimitInput{RequestsPerSecond: 0.1},
+	})
+	if err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+	if got.UpstreamRateLimit == nil || got.UpstreamRateLimit.RequestsPerSecond != 0.1 || got.UpstreamRateLimit.Burst != 1 {
+		t.Errorf("rate limit = %+v, want 0.1/1", got.UpstreamRateLimit)
+	}
+	sent, _ := bodies[0]["upstream_rate_limit"].(map[string]any)
+	if sent == nil || sent["requests_per_second"] == nil {
+		t.Errorf("create did not send the rate limit: %v", bodies[0])
+	}
+	if _, hasBurst := sent["burst"]; hasBurst {
+		t.Errorf("an unset burst must be left out so kurra defaults it: %v", sent)
+	}
+
+	if _, err := c.UpdateUpstreamCredential(t.Context(), "tenant_1", "cred_1", UpdateUpstreamCredentialInput{
+		UpstreamRateLimit: &UpstreamRateLimitInput{RequestsPerSecond: 5, Burst: ptr(10)},
+	}); err != nil {
+		t.Fatalf("Update(set): %v", err)
+	}
+	if sent, _ := bodies[1]["upstream_rate_limit"].(map[string]any); sent["burst"] != float64(10) {
+		t.Errorf("update did not send the burst: %v", bodies[1])
+	}
+
+	if _, err := c.UpdateUpstreamCredential(t.Context(), "tenant_1", "cred_1", UpdateUpstreamCredentialInput{ClearUpstreamRateLimit: true}); err != nil {
+		t.Fatalf("Update(clear): %v", err)
+	}
+	if v, present := bodies[2]["upstream_rate_limit"]; !present || v != nil {
+		t.Errorf("clearing must send an explicit null: %v", bodies[2])
+	}
+
+	if _, err := c.UpdateUpstreamCredential(t.Context(), "tenant_1", "cred_1", UpdateUpstreamCredentialInput{Name: ptr("n")}); err != nil {
+		t.Fatalf("Update(name): %v", err)
+	}
+	if _, present := bodies[3]["upstream_rate_limit"]; present {
+		t.Errorf("an untouched rate limit must be left out: %v", bodies[3])
+	}
+}
+
 func TestDeleteUpstreamCredential_ConflictSurfaces(t *testing.T) {
 	c := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")

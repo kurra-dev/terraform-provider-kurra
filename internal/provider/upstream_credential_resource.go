@@ -3,6 +3,8 @@ package provider
 import (
 	"context"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -30,6 +32,9 @@ var upstreamCredentialFieldPaths = map[string]path.Path{
 	"username":          path.Root("username"),
 	"secret":            path.Root("secret"),
 	"allowed_upstreams": path.Root("allowed_upstreams"),
+
+	"upstream_rate_limit.requests_per_second": path.Root("upstream_rate_limit").AtName("requests_per_second"),
+	"upstream_rate_limit.burst":               path.Root("upstream_rate_limit").AtName("burst"),
 }
 
 func NewUpstreamCredentialResource() resource.Resource {
@@ -52,9 +57,29 @@ type upstreamCredentialResourceModel struct {
 	Secret        types.String `tfsdk:"secret"`
 	SecretVersion types.String `tfsdk:"secret_version"`
 	// AllowedUpstreams are the upstream URL prefixes the credential may be sent to.
-	AllowedUpstreams types.Set    `tfsdk:"allowed_upstreams"`
-	CreatedAt        types.String `tfsdk:"created_at"`
-	UpdatedAt        types.String `tfsdk:"updated_at"`
+	AllowedUpstreams  types.Set               `tfsdk:"allowed_upstreams"`
+	UpstreamRateLimit *upstreamRateLimitModel `tfsdk:"upstream_rate_limit"`
+	CreatedAt         types.String            `tfsdk:"created_at"`
+	UpdatedAt         types.String            `tfsdk:"updated_at"`
+}
+
+type upstreamRateLimitModel struct {
+	RequestsPerSecond types.Float64 `tfsdk:"requests_per_second"`
+	Burst             types.Int64   `tfsdk:"burst"`
+}
+
+// input maps the planned limit; an unknown burst (left to kurra's default)
+// is not sent.
+func (m *upstreamRateLimitModel) input() *kurraclient.UpstreamRateLimitInput {
+	if m == nil {
+		return nil
+	}
+	in := &kurraclient.UpstreamRateLimitInput{RequestsPerSecond: m.RequestsPerSecond.ValueFloat64()}
+	if !m.Burst.IsNull() && !m.Burst.IsUnknown() {
+		b := int(m.Burst.ValueInt64())
+		in.Burst = &b
+	}
+	return in
 }
 
 func (r *upstreamCredentialResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -116,6 +141,28 @@ func (r *upstreamCredentialResource) Schema(_ context.Context, _ resource.Schema
 					"kurra refuses to attach the credential to a mirror whose upstream is outside this list.",
 				Validators: []validator.Set{setvalidator.SizeBetween(1, 25)},
 			},
+			"upstream_rate_limit": schema.SingleNestedAttribute{
+				Optional: true,
+				MarkdownDescription: "Caps the calls kurra makes with this credential, from every mirror that uses it, " +
+					"artifact fetches and metadata reads together, for example to stay under an upstream's " +
+					"per-account quota. It only lowers what kurra sends. Omitted, the credential has no cap of " +
+					"its own; removing it removes the cap.",
+				Attributes: map[string]schema.Attribute{
+					"requests_per_second": schema.Float64Attribute{
+						Required: true,
+						MarkdownDescription: "The sustained rate: more than 0, at most 10000, fractions allowed " +
+							"(`0.5` is one call every two seconds).",
+						Validators: []validator.Float64{float64validator.Between(0.0001, 10000)},
+					},
+					"burst": schema.Int64Attribute{
+						Optional: true,
+						Computed: true,
+						MarkdownDescription: "How many calls may go at once after a quiet spell, 1 to 10000. " +
+							"Omitted, kurra uses `requests_per_second` rounded up.",
+						Validators: []validator.Int64{int64validator.Between(1, 10000)},
+					},
+				},
+			},
 			"created_at": schema.StringAttribute{
 				Computed:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
@@ -147,12 +194,13 @@ func (r *upstreamCredentialResource) Create(ctx context.Context, req resource.Cr
 	}
 
 	cred, err := r.client.CreateUpstreamCredential(ctx, plan.TenantID.ValueString(), kurraclient.CreateUpstreamCredentialInput{
-		Name:             plan.Name.ValueString(),
-		Description:      plan.Description.ValueString(),
-		Scheme:           plan.Scheme.ValueString(),
-		Username:         plan.Username.ValueString(),
-		Secret:           config.Secret.ValueString(),
-		AllowedUpstreams: allowed,
+		Name:              plan.Name.ValueString(),
+		Description:       plan.Description.ValueString(),
+		Scheme:            plan.Scheme.ValueString(),
+		Username:          plan.Username.ValueString(),
+		Secret:            config.Secret.ValueString(),
+		AllowedUpstreams:  allowed,
+		UpstreamRateLimit: plan.UpstreamRateLimit.input(),
 	})
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "Error creating kurra_upstream_credential", err, upstreamCredentialFieldPaths)
@@ -219,6 +267,9 @@ func (r *upstreamCredentialResource) Update(ctx context.Context, req resource.Up
 		Username:         &username,
 		Secret:           config.Secret.ValueStringPointer(),
 		AllowedUpstreams: &allowed,
+		// Always sent, like every other field: a removed block clears the cap.
+		UpstreamRateLimit:      plan.UpstreamRateLimit.input(),
+		ClearUpstreamRateLimit: plan.UpstreamRateLimit == nil,
 	})
 	if err != nil {
 		addAPIError(&resp.Diagnostics, "Error updating kurra_upstream_credential", err, upstreamCredentialFieldPaths)
@@ -276,6 +327,12 @@ func upstreamCredentialModelFromClient(ctx context.Context, cr *kurraclient.Upst
 	}
 	if cr.Username != "" {
 		model.Username = types.StringValue(cr.Username)
+	}
+	if l := cr.UpstreamRateLimit; l != nil {
+		model.UpstreamRateLimit = &upstreamRateLimitModel{
+			RequestsPerSecond: types.Float64Value(l.RequestsPerSecond),
+			Burst:             types.Int64Value(int64(l.Burst)),
+		}
 	}
 	return model, diags
 }

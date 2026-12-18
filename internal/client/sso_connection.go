@@ -13,14 +13,14 @@ import (
 // whether one is stored), same write-only posture as
 // kurra_upstream_credential's secret.
 type SSOConnection struct {
-	ID              string
-	OrganizationID  string
-	Name            string
-	Protocol        string
-	Enabled         bool
-	Status          string // active, or disabled
-	DefaultTenantID string
-	DefaultRole     string
+	ID             string
+	OrganizationID string
+	Name           string
+	Protocol       string
+	Enabled        bool
+	Status         string // active, or disabled
+	// Managed is a connection a self-hosted instance's config file defines.
+	Managed         bool
 	OIDCIssuer      string
 	OIDCClientID    string
 	OIDCScopes      []string
@@ -43,14 +43,12 @@ type SSOConnection struct {
 
 // SSOConnectionInput is the writable part of a connection, shared by create
 // and update. On update kurra only changes the fields sent, so the caller
-// sends the full planned set; empty DefaultTenantID and DefaultRole together
-// remove the default mapping. The client secret is separate: it is write-only
+// sends the full planned set. Who gets which role is set by kurra_sso_binding,
+// not the connection. The client secret is separate: it is write-only
 // (see CreateSSOConnection and RotateSSOClientSecret).
 type SSOConnectionInput struct {
 	Name               string
 	Enabled            bool
-	DefaultTenantID    string
-	DefaultRole        string
 	OIDCIssuer         string
 	OIDCClientID       string
 	OIDCScopes         []string
@@ -68,8 +66,6 @@ func (c *Client) CreateSSOConnection(ctx context.Context, orgID, protocol, oidcC
 		Protocol:           protocol,
 		Name:               optString(in.Name),
 		Enabled:            ptr(in.Enabled),
-		DefaultTenantId:    optString(in.DefaultTenantID),
-		DefaultRole:        optString(in.DefaultRole),
 		OidcIssuer:         optString(in.OIDCIssuer),
 		OidcClientId:       optString(in.OIDCClientID),
 		OidcClientSecret:   optString(oidcClientSecret),
@@ -111,8 +107,6 @@ func (c *Client) UpdateSSOConnection(ctx context.Context, orgID, connectionID st
 	req := gen.UpdateSsoConnectionRequest{
 		Name:               ptr(in.Name),
 		Enabled:            ptr(in.Enabled),
-		DefaultTenantId:    ptr(in.DefaultTenantID),
-		DefaultRole:        ptr(in.DefaultRole),
 		OidcIssuer:         ptr(in.OIDCIssuer),
 		OidcClientId:       ptr(in.OIDCClientID),
 		SamlIdpSsoUrl:      ptr(in.SAMLIdPSSOURL),
@@ -167,7 +161,7 @@ func ssoConnectionFromGen(conn *gen.SsoConnection) *SSOConnection {
 		OrganizationID:       conn.OrganizationId,
 		Name:                 conn.Name,
 		Enabled:              conn.Enabled,
-		DefaultTenantID:      deref(conn.DefaultTenantId),
+		Managed:              conn.Managed,
 		OIDCIssuer:           deref(conn.OidcIssuer),
 		OIDCClientID:         deref(conn.OidcClientId),
 		OIDCScopes:           deref(conn.OidcScopes),
@@ -185,9 +179,6 @@ func ssoConnectionFromGen(conn *gen.SsoConnection) *SSOConnection {
 		UpdatedAt:            conn.UpdatedAt,
 		Protocol:             string(conn.Protocol),
 		Status:               string(conn.Status),
-	}
-	if conn.DefaultRole != nil {
-		out.DefaultRole = string(*conn.DefaultRole)
 	}
 	return out
 }

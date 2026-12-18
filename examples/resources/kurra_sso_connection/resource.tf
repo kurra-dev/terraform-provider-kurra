@@ -9,12 +9,9 @@ resource "kurra_sso_connection" "okta" {
   # Write-only: bump the version whenever the secret changes to rotate it.
   oidc_client_secret         = var.okta_client_secret
   oidc_client_secret_version = "1"
-
-  # Optional default mapping for logins that match no kurra_sso_mapping_rule.
-  # Leave both unset to refuse them.
-  default_tenant_id = kurra_tenant.staging.id
-  default_role      = "reader"
 }
+
+# Who gets which role is set with kurra_sso_binding resources.
 
 variable "okta_client_secret" {
   type      = string

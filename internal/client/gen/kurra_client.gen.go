@@ -42,6 +42,27 @@ func (e AddSigningKeyRequestKeyType) Valid() bool {
 	}
 }
 
+// Defines values for AdvisoryDetailConfidence.
+const (
+	AdvisoryDetailConfidenceHigh   AdvisoryDetailConfidence = "high"
+	AdvisoryDetailConfidenceLow    AdvisoryDetailConfidence = "low"
+	AdvisoryDetailConfidenceMedium AdvisoryDetailConfidence = "medium"
+)
+
+// Valid indicates whether the value is a known member of the AdvisoryDetailConfidence enum.
+func (e AdvisoryDetailConfidence) Valid() bool {
+	switch e {
+	case AdvisoryDetailConfidenceHigh:
+		return true
+	case AdvisoryDetailConfidenceLow:
+		return true
+	case AdvisoryDetailConfidenceMedium:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApkAdminPackageState.
 const (
 	ApkAdminPackageStatePurged  ApkAdminPackageState = "purged"
@@ -446,25 +467,25 @@ func (e EntitlementsEdition) Valid() bool {
 
 // Defines values for ExploitPredictionTier.
 const (
-	High     ExploitPredictionTier = "high"
-	Low      ExploitPredictionTier = "low"
-	Moderate ExploitPredictionTier = "moderate"
-	VeryHigh ExploitPredictionTier = "very_high"
-	VeryLow  ExploitPredictionTier = "very_low"
+	ExploitPredictionTierHigh     ExploitPredictionTier = "high"
+	ExploitPredictionTierLow      ExploitPredictionTier = "low"
+	ExploitPredictionTierModerate ExploitPredictionTier = "moderate"
+	ExploitPredictionTierVeryHigh ExploitPredictionTier = "very_high"
+	ExploitPredictionTierVeryLow  ExploitPredictionTier = "very_low"
 )
 
 // Valid indicates whether the value is a known member of the ExploitPredictionTier enum.
 func (e ExploitPredictionTier) Valid() bool {
 	switch e {
-	case High:
+	case ExploitPredictionTierHigh:
 		return true
-	case Low:
+	case ExploitPredictionTierLow:
 		return true
-	case Moderate:
+	case ExploitPredictionTierModerate:
 		return true
-	case VeryHigh:
+	case ExploitPredictionTierVeryHigh:
 		return true
-	case VeryLow:
+	case ExploitPredictionTierVeryLow:
 		return true
 	default:
 		return false
@@ -531,6 +552,87 @@ func (e HelmChartProvenanceState) Valid() bool {
 	case HelmChartProvenanceStateUnverifiable:
 		return true
 	case HelmChartProvenanceStateVerified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImageEvaluationReason.
+const (
+	NoSbom      ImageEvaluationReason = "no_sbom"
+	Queued      ImageEvaluationReason = "queued"
+	SbomFailed  ImageEvaluationReason = "sbom_failed"
+	SbomPending ImageEvaluationReason = "sbom_pending"
+)
+
+// Valid indicates whether the value is a known member of the ImageEvaluationReason enum.
+func (e ImageEvaluationReason) Valid() bool {
+	switch e {
+	case NoSbom:
+		return true
+	case Queued:
+		return true
+	case SbomFailed:
+		return true
+	case SbomPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImageEvaluationState.
+const (
+	ImageEvaluationStateEvaluated    ImageEvaluationState = "evaluated"
+	ImageEvaluationStateNotEvaluated ImageEvaluationState = "not_evaluated"
+	ImageEvaluationStatePending      ImageEvaluationState = "pending"
+	ImageEvaluationStateStale        ImageEvaluationState = "stale"
+)
+
+// Valid indicates whether the value is a known member of the ImageEvaluationState enum.
+func (e ImageEvaluationState) Valid() bool {
+	switch e {
+	case ImageEvaluationStateEvaluated:
+		return true
+	case ImageEvaluationStateNotEvaluated:
+		return true
+	case ImageEvaluationStatePending:
+		return true
+	case ImageEvaluationStateStale:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImageUnevaluatedGroupCode.
+const (
+	CoveredByOsPackage ImageUnevaluatedGroupCode = "covered_by_os_package"
+	GenericBinary      ImageUnevaluatedGroupCode = "generic_binary"
+	NoAdvisorySource   ImageUnevaluatedGroupCode = "no_advisory_source"
+	UnknownRelease     ImageUnevaluatedGroupCode = "unknown_release"
+	Unmatchable        ImageUnevaluatedGroupCode = "unmatchable"
+	UnparseablePurl    ImageUnevaluatedGroupCode = "unparseable_purl"
+	UnparseableVersion ImageUnevaluatedGroupCode = "unparseable_version"
+)
+
+// Valid indicates whether the value is a known member of the ImageUnevaluatedGroupCode enum.
+func (e ImageUnevaluatedGroupCode) Valid() bool {
+	switch e {
+	case CoveredByOsPackage:
+		return true
+	case GenericBinary:
+		return true
+	case NoAdvisorySource:
+		return true
+	case UnknownRelease:
+		return true
+	case Unmatchable:
+		return true
+	case UnparseablePurl:
+		return true
+	case UnparseableVersion:
 		return true
 	default:
 		return false
@@ -654,6 +756,69 @@ func (e NuGetDeprecationRequestReasons) Valid() bool {
 	case Legacy:
 		return true
 	case Other:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OciBuildInfoMode.
+const (
+	OciBuildInfoModeCache OciBuildInfoMode = "cache"
+	OciBuildInfoModeFetch OciBuildInfoMode = "fetch"
+	OciBuildInfoModeOff   OciBuildInfoMode = "off"
+)
+
+// Valid indicates whether the value is a known member of the OciBuildInfoMode enum.
+func (e OciBuildInfoMode) Valid() bool {
+	switch e {
+	case OciBuildInfoModeCache:
+		return true
+	case OciBuildInfoModeFetch:
+		return true
+	case OciBuildInfoModeOff:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OciBuildInfoState.
+const (
+	OciBuildInfoStateError       OciBuildInfoState = "error"
+	OciBuildInfoStateFetched     OciBuildInfoState = "fetched"
+	OciBuildInfoStateMalformed   OciBuildInfoState = "malformed"
+	OciBuildInfoStateNone        OciBuildInfoState = "none"
+	OciBuildInfoStateNotCached   OciBuildInfoState = "not_cached"
+	OciBuildInfoStatePending     OciBuildInfoState = "pending"
+	OciBuildInfoStateSkipped     OciBuildInfoState = "skipped"
+	OciBuildInfoStateTooLarge    OciBuildInfoState = "too_large"
+	OciBuildInfoStateUnlinked    OciBuildInfoState = "unlinked"
+	OciBuildInfoStateUnsupported OciBuildInfoState = "unsupported"
+)
+
+// Valid indicates whether the value is a known member of the OciBuildInfoState enum.
+func (e OciBuildInfoState) Valid() bool {
+	switch e {
+	case OciBuildInfoStateError:
+		return true
+	case OciBuildInfoStateFetched:
+		return true
+	case OciBuildInfoStateMalformed:
+		return true
+	case OciBuildInfoStateNone:
+		return true
+	case OciBuildInfoStateNotCached:
+		return true
+	case OciBuildInfoStatePending:
+		return true
+	case OciBuildInfoStateSkipped:
+		return true
+	case OciBuildInfoStateTooLarge:
+		return true
+	case OciBuildInfoStateUnlinked:
+		return true
+	case OciBuildInfoStateUnsupported:
 		return true
 	default:
 		return false
@@ -999,72 +1164,6 @@ func (e SsoConnectionStatus) Valid() bool {
 	}
 }
 
-// Defines values for SsoPreviewGrantSource.
-const (
-	Default SsoPreviewGrantSource = "default"
-	Rule    SsoPreviewGrantSource = "rule"
-)
-
-// Valid indicates whether the value is a known member of the SsoPreviewGrantSource enum.
-func (e SsoPreviewGrantSource) Valid() bool {
-	switch e {
-	case Default:
-		return true
-	case Rule:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SsoPreviewSkippedReason.
-const (
-	GrantorLacksPermissions SsoPreviewSkippedReason = "grantor_lacks_permissions"
-	RoleUnavailable         SsoPreviewSkippedReason = "role_unavailable"
-	TenantUnavailable       SsoPreviewSkippedReason = "tenant_unavailable"
-)
-
-// Valid indicates whether the value is a known member of the SsoPreviewSkippedReason enum.
-func (e SsoPreviewSkippedReason) Valid() bool {
-	switch e {
-	case GrantorLacksPermissions:
-		return true
-	case RoleUnavailable:
-		return true
-	case TenantUnavailable:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for TenantRole.
-const (
-	RoleAdmin           TenantRole = "admin"
-	RoleAuditor         TenantRole = "auditor"
-	RolePublisher       TenantRole = "publisher"
-	RoleReader          TenantRole = "reader"
-	RoleSecurityManager TenantRole = "security_manager"
-)
-
-// Valid indicates whether the value is a known member of the TenantRole enum.
-func (e TenantRole) Valid() bool {
-	switch e {
-	case RoleAdmin:
-		return true
-	case RoleAuditor:
-		return true
-	case RolePublisher:
-		return true
-	case RoleReader:
-		return true
-	case RoleSecurityManager:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for TerraformAdminResultState.
 const (
 	TerraformAdminResultStatePurged  TerraformAdminResultState = "purged"
@@ -1248,6 +1347,30 @@ func (e InternalApiBlockedArtifactResponseGate) Valid() bool {
 	case InternalApiBlockedArtifactResponseGateReputation:
 		return true
 	case InternalApiBlockedArtifactResponseGateSignature:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InternalApiBlockedArtifactResponseResolution.
+const (
+	BlockRemoved InternalApiBlockedArtifactResponseResolution = "block_removed"
+	Exception    InternalApiBlockedArtifactResponseResolution = "exception"
+	Recheck      InternalApiBlockedArtifactResponseResolution = "recheck"
+	ReleaseAge   InternalApiBlockedArtifactResponseResolution = "release_age"
+)
+
+// Valid indicates whether the value is a known member of the InternalApiBlockedArtifactResponseResolution enum.
+func (e InternalApiBlockedArtifactResponseResolution) Valid() bool {
+	switch e {
+	case BlockRemoved:
+		return true
+	case Exception:
+		return true
+	case Recheck:
+		return true
+	case ReleaseAge:
 		return true
 	default:
 		return false
@@ -1639,6 +1762,15 @@ type AddUpstreamAllowlistEntryRequest struct {
 
 // AdvisoryDetail defines model for AdvisoryDetail.
 type AdvisoryDetail struct {
+	// Component Component is the component the package bundles that the advisory is
+	// against (a Homebrew formula's resource); omitted when it is against the
+	// package itself.
+	Component *string `json:"component,omitempty"`
+
+	// Confidence Confidence is how sure the advisory's source is that it applies to this
+	// package: low, medium or high. Omitted when the source states none.
+	Confidence *AdvisoryDetailConfidence `json:"confidence,omitempty"`
+
 	// Epss EPSS is the exploit-likelihood reading of the advisory's CVE; omitted
 	// when it has no CVE or none is scored.
 	Epss *ExploitPrediction `json:"epss,omitempty"`
@@ -1646,11 +1778,19 @@ type AdvisoryDetail struct {
 
 	// Kev KEV lists the advisory's CVEs that are on CISA's Known Exploited
 	// Vulnerabilities list; omitted when none is.
-	Kev      *[]KnownExploited `json:"kev,omitempty"`
-	Severity string            `json:"severity"`
-	Title    string            `json:"title"`
-	Url      string            `json:"url"`
+	Kev *[]KnownExploited `json:"kev,omitempty"`
+
+	// Packages Packages are, for a container image, the packages inside it the
+	// advisory affects and the releases that fix them.
+	Packages *[]ImagePackage `json:"packages,omitempty"`
+	Severity string          `json:"severity"`
+	Title    string          `json:"title"`
+	Url      string          `json:"url"`
 }
+
+// AdvisoryDetailConfidence Confidence is how sure the advisory's source is that it applies to this
+// package: low, medium or high. Omitted when the source states none.
+type AdvisoryDetailConfidence string
 
 // AdvisoryVerdict defines model for AdvisoryVerdict.
 type AdvisoryVerdict struct {
@@ -1691,7 +1831,7 @@ type ApiToken struct {
 	ExpiresAt *string `json:"expires_at,omitempty"`
 	Id        string  `json:"id"`
 
-	// LastUsedAt LastUsedAt is absent until this token is used for the first time.
+	// LastUsedAt LastUsedAt is absent until this token is first used, and trails its latest use by up to a minute.
 	LastUsedAt *string `json:"last_used_at,omitempty"`
 	Name       string  `json:"name"`
 	Plaintext  *string `json:"plaintext,omitempty"`
@@ -1874,6 +2014,7 @@ type ArtifactDetail struct {
 
 // ArtifactDownload defines model for ArtifactDownload.
 type ArtifactDownload struct {
+	// ExpiresAt ExpiresAt is when a presigned URL stops working; a download Kurra serves itself has none.
 	ExpiresAt *string `json:"expires_at,omitempty"`
 	Reason    *string `json:"reason,omitempty"`
 	Status    string  `json:"status"`
@@ -1891,8 +2032,11 @@ type ArtifactGovernanceBatchEntry struct {
 	Decision  *string `json:"decision,omitempty"`
 	Ecosystem string  `json:"ecosystem"`
 	ExpiresAt *string `json:"expires_at,omitempty"`
-	Name      string  `json:"name"`
-	Reason    *string `json:"reason,omitempty"`
+
+	// Hosted Hosted is that of the single POST.
+	Hosted *bool   `json:"hosted,omitempty"`
+	Name   string  `json:"name"`
+	Reason *string `json:"reason,omitempty"`
 
 	// Scope Scope, AcceptedAdvisoryIDs and ExpiresAt are those of the single POST
 	// and apply to a set of an allow only.
@@ -1913,6 +2057,7 @@ type ArtifactGovernanceBatchRequest struct {
 type ArtifactGovernanceBatchResult struct {
 	Action    string                      `json:"action"`
 	Ecosystem string                      `json:"ecosystem"`
+	Hosted    bool                        `json:"hosted"`
 	Index     int                         `json:"index"`
 	Name      string                      `json:"name"`
 	Override  *ArtifactGovernanceOverride `json:"override,omitempty"`
@@ -1944,8 +2089,12 @@ type ArtifactGovernanceOverride struct {
 	// FloorGates FloorGates are the gates this exception covers that the organization
 	// requires; absent when there are none.
 	FloorGates *[]string `json:"floor_gates,omitempty"`
-	Name       string    `json:"name"`
-	Reason     *string   `json:"reason,omitempty"`
+
+	// Hosted Hosted is true for an override of a package published to one of the
+	// tenant's hosted registries and false for one of a mirror's.
+	Hosted bool    `json:"hosted"`
+	Name   string  `json:"name"`
+	Reason *string `json:"reason,omitempty"`
 
 	// Scope Scope is the gate an allow is limited to, or all.
 	Scope ArtifactGovernanceOverrideScope `json:"scope"`
@@ -2041,12 +2190,15 @@ type AuditEvent struct {
 	Actor     string  `json:"actor"`
 	Artifact  *string `json:"artifact,omitempty"`
 	CreatedAt string  `json:"created_at"`
-	Detail    *string `json:"detail,omitempty"`
 
-	// Metadata Metadata is the event's structured context (for example ci_actor and
-	// service_principal_id on a workload identity exchange), without the
-	// request origin (ip, user_agent). Keys vary by action; absent when the
-	// event has none.
+	// Detail Detail is the free-text line of events recorded before metadata
+	// carried their context; newer events omit it.
+	Detail *string `json:"detail,omitempty"`
+
+	// Metadata Metadata is the event's context: the ids, names and values it
+	// touched, "changes" ({field: {old, new}}) for a settings or policy
+	// write, and the client "ip" for a request. The user agent is left
+	// out. Keys vary by action; absent when the event has none.
 	Metadata       *map[string]interface{} `json:"metadata,omitempty"`
 	OrganizationId *string                 `json:"organization_id,omitempty"`
 	TenantId       *string                 `json:"tenant_id,omitempty"`
@@ -2326,6 +2478,21 @@ type ControlCoverageEntryLevel string
 // ControlCoverageEntryNeeds defines model for ControlCoverageEntry.Needs.
 type ControlCoverageEntryNeeds string
 
+// CreateImageAdvisoryExceptionRequest defines model for CreateImageAdvisoryExceptionRequest.
+type CreateImageAdvisoryExceptionRequest struct {
+	// Component Component narrows the exception to one package: a purl without its
+	// version ("pkg:deb/debian/openssl"). Empty covers every package.
+	Component string `json:"component"`
+
+	// Digest Digest narrows it to one image manifest digest. Empty covers every image.
+	Digest    string `json:"digest"`
+	ExpiresAt string `json:"expires_at"`
+	Reason    string `json:"reason"`
+
+	// VulnerabilityId VulnerabilityID is a CVE or any id an advisory goes by (GHSA, DSA, GO-...).
+	VulnerabilityId string `json:"vulnerability_id"`
+}
+
 // CreateInviteRequest defines model for CreateInviteRequest.
 type CreateInviteRequest struct {
 	GithubLogin string `json:"github_login"`
@@ -2392,12 +2559,9 @@ type CreateRegistryRequest struct {
 	// match one, else the bundle is recorded as failed; the signer is the
 	// workflow its certificate names, else its source repository, else its
 	// subject. Changing the list is audited. A Docker mirror accepts "blob_fetch_mode":
-	// "cache_first" (the default: a layer is downloaded and checked against
-	// policy before it is served) or "direct" (the layer is streamed to the
-	// client while it is stored, so on the first pull of a layer the digest,
-	// signature and attestation checks run at the end of the stream, not
-	// before the first byte; a layer that fails one is not stored; changing
-	// it is audited). A Helm
+	// "cache_first", the only mode: a layer is downloaded and checked against
+	// policy before it is served. The retired "direct" is still accepted and
+	// means the same; a mirror that stores it reports "cache_first". A Helm
 	// registry accepts "oci": true, which gives it a hostname for helm push
 	// and helm pull oci:// (without it the registry is a path-addressed
 	// classic chart repository at /helm/{slug}/ only; either way a hosted
@@ -2479,17 +2643,25 @@ type CreateServicePrincipalTokenRequest struct {
 	RegistryScope GithubComKurraDevKurraInternalAuthRegistryScope `json:"registry_scope"`
 }
 
+// CreateSsoBindingsRequest defines model for CreateSsoBindingsRequest.
+type CreateSsoBindingsRequest struct {
+	// Attribute Attribute is the OIDC claim or SAML attribute to read, such as groups.
+	// Leave it and value empty for a catch-all.
+	Attribute *string `json:"attribute,omitempty"`
+
+	// Targets Targets are the tenants to bind and the role in each; one binding is
+	// stored per target.
+	Targets []SsoBindingTarget `json:"targets"`
+
+	// Value Value is compared byte for byte with each value the attribute holds.
+	Value *string `json:"value,omitempty"`
+}
+
 // CreateSsoConnectionRequest defines model for CreateSsoConnectionRequest.
 type CreateSsoConnectionRequest struct {
-	DefaultRole *string `json:"default_role,omitempty"`
-
-	// DefaultTenantId DefaultTenantID and DefaultRole are the default mapping, granted when
-	// no rule matches. Send both, or both empty to clear it (then no match
-	// means no access).
-	DefaultTenantId *string `json:"default_tenant_id,omitempty"`
-	Enabled         *bool   `json:"enabled,omitempty"`
-	Name            *string `json:"name,omitempty"`
-	OidcClientId    *string `json:"oidc_client_id,omitempty"`
+	Enabled      *bool   `json:"enabled,omitempty"`
+	Name         *string `json:"name,omitempty"`
+	OidcClientId *string `json:"oidc_client_id,omitempty"`
 
 	// OidcClientSecret OIDCClientSecret is write-only, required for oidc.
 	OidcClientSecret   *string   `json:"oidc_client_secret,omitempty"`
@@ -2501,22 +2673,6 @@ type CreateSsoConnectionRequest struct {
 	SamlIdpMetadataXml *string   `json:"saml_idp_metadata_xml,omitempty"`
 	SamlIdpSsoUrl      *string   `json:"saml_idp_sso_url,omitempty"`
 	SamlSpEntityId     *string   `json:"saml_sp_entity_id,omitempty"`
-}
-
-// CreateSsoMappingRulesRequest defines model for CreateSsoMappingRulesRequest.
-type CreateSsoMappingRulesRequest struct {
-	// Attribute Attribute is the OIDC claim or SAML attribute to read, such as groups.
-	Attribute string `json:"attribute"`
-
-	// Match Match is "exact" (the default).
-	Match *string `json:"match,omitempty"`
-
-	// Targets Targets are the (tenant, role) pairs the value grants; one rule is
-	// stored per target.
-	Targets []SsoMappingTarget `json:"targets"`
-
-	// Value Value is compared byte for byte with each value the attribute holds.
-	Value string `json:"value"`
 }
 
 // CreateTenantRequest defines model for CreateTenantRequest.
@@ -2549,9 +2705,14 @@ type CreateUpstreamCredentialRequest struct {
 	Name             string   `json:"name"`
 
 	// Scheme "basic" | "bearer" | "raw"
-	Scheme   string  `json:"scheme"`
-	Secret   string  `json:"secret"`
-	Username *string `json:"username,omitempty"`
+	Scheme string `json:"scheme"`
+	Secret string `json:"secret"`
+
+	// UpstreamRateLimit UpstreamRateLimit caps the calls kurra makes with the credential, from
+	// every mirror that uses it, artifact fetches and metadata reads together.
+	// It only lowers what kurra sends.
+	UpstreamRateLimit *UpstreamRateLimitRequest `json:"upstream_rate_limit,omitempty"`
+	Username          *string                   `json:"username,omitempty"`
 }
 
 // CreateWorkloadIdentityTrustPolicyRequest defines model for CreateWorkloadIdentityTrustPolicyRequest.
@@ -2576,11 +2737,8 @@ type CreateWorkloadIdentityTrustPolicyRequest struct {
 	RepositoryOwnerId *string `json:"repository_owner_id,omitempty"`
 
 	// ServicePrincipalId ServicePrincipalID owns every token the policy mints; a service
-	// principal of tenant_id.
+	// principal of the tenant.
 	ServicePrincipalId string `json:"service_principal_id"`
-
-	// TenantId TenantID must be the caller's current tenant.
-	TenantId string `json:"tenant_id"`
 }
 
 // CreatedTenant defines model for CreatedTenant.
@@ -2658,6 +2816,12 @@ type Discovery struct {
 	// trailing slash: the origin path-addressed registries are served on
 	// (<base_url>/<ecosystem>/<slug>/).
 	BaseUrl string `json:"base_url"`
+
+	// HomebrewMetadata HomebrewMetadata says whether <base_url>/homebrew/api/ serves Homebrew's
+	// signed metadata (KURRA_HOMEBREW_METADATA_ENABLED). When it does not,
+	// brew reads that from formulae.brew.sh, and only bottles come through
+	// kurra.
+	HomebrewMetadata bool `json:"homebrew_metadata"`
 
 	// RegistryBaseDomain RegistryBaseDomain is the domain hostname-addressed registries live
 	// under (<slug>.<registry_base_domain>). Empty when none is configured,
@@ -2945,6 +3109,123 @@ type HelmChartVersion struct {
 	Version    string              `json:"version"`
 }
 
+// ImageAdvisoryExceptions defines model for ImageAdvisoryExceptions.
+type ImageAdvisoryExceptions struct {
+	Exceptions []ImageadvisoryException `json:"exceptions"`
+}
+
+// ImageAdvisoryReport defines model for ImageAdvisoryReport.
+type ImageAdvisoryReport struct {
+	// Awaiting Awaiting are the packages whose advisory data has not finished syncing.
+	Awaiting    []string `json:"awaiting"`
+	EvaluatedAt *string  `json:"evaluated_at,omitempty"`
+
+	// Floor Floor is the severity at or above which a fixable vulnerability blocks
+	// in block mode: advisory_block_severity, else high.
+	Floor string `json:"floor"`
+
+	// Mode Mode is the tenant's advisory_image_mode: off, report or block.
+	Mode string `json:"mode"`
+
+	// Reason Reason says why the state is not_evaluated or pending: no_sbom,
+	// sbom_pending, sbom_failed or queued.
+	Reason *string `json:"reason,omitempty"`
+
+	// State State is not_evaluated, pending, evaluated or stale (the advisory data
+	// changed since; the findings are the last evaluation's).
+	State   string                `json:"state"`
+	Summary *ImageadvisorySummary `json:"summary,omitempty"`
+
+	// Unevaluated Unevaluated are the packages that cannot be evaluated, by reason.
+	Unevaluated []ImageAdvisoryUnevaluated `json:"unevaluated"`
+
+	// Vulnerabilities Vulnerabilities are counted once each, by CVE where there is one, most
+	// severe first.
+	Vulnerabilities []ImageAdvisoryVulnerability `json:"vulnerabilities"`
+}
+
+// ImageAdvisoryUnevaluated defines model for ImageAdvisoryUnevaluated.
+type ImageAdvisoryUnevaluated struct {
+	// Code Code is no_advisory_source, unmatchable, unknown_release,
+	// generic_binary, unparseable_version or unparseable_purl; Detail what it
+	// is about (amzn, redhat, python).
+	Code   string   `json:"code"`
+	Detail *string  `json:"detail,omitempty"`
+	Purls  []string `json:"purls"`
+}
+
+// ImageAdvisoryVulnerability defines model for ImageAdvisoryVulnerability.
+type ImageAdvisoryVulnerability struct {
+	Aliases []string `json:"aliases"`
+
+	// Blocks Blocks says it refuses a pull of this image in block mode; Excepted
+	// that it would, but exceptions cover every package with a fix.
+	Blocks   bool `json:"blocks"`
+	Excepted bool `json:"excepted"`
+
+	// Fixable Fixable says a fixed release is newer than what the image has, for at
+	// least one package.
+	Fixable bool `json:"fixable"`
+
+	// Id ID is the CVE when its advisories name one, else the advisory's id
+	// (Finding.Key); Aliases the other ids they go by.
+	Id string `json:"id"`
+
+	// Packages Packages are the image's packages it affects, with the fixed release
+	// newer than each one's, if any advisory gives one.
+	Packages []ImageadvisoryAffectedPackage `json:"packages"`
+
+	// Severity the highest any advisory gives
+	Severity string `json:"severity"`
+	Summary  string `json:"summary"`
+}
+
+// ImageEvaluation defines model for ImageEvaluation.
+type ImageEvaluation struct {
+	// Awaiting Awaiting are the purls of the packages not checked yet because their
+	// advisory data is still syncing.
+	Awaiting *[]string `json:"awaiting,omitempty"`
+
+	// Reason Reason says why for not_evaluated and pending.
+	Reason *ImageEvaluationReason `json:"reason,omitempty"`
+
+	// State State is not_evaluated (nothing is known, never that the image is
+	// clean), pending, evaluated, or stale (the advisory data changed and it
+	// is being checked again; the advisories are the last results).
+	State ImageEvaluationState `json:"state"`
+
+	// Unevaluated Unevaluated are the packages that cannot be checked, by reason, most
+	// packages first.
+	Unevaluated *[]ImageUnevaluatedGroup `json:"unevaluated,omitempty"`
+}
+
+// ImageEvaluationReason Reason says why for not_evaluated and pending.
+type ImageEvaluationReason string
+
+// ImageEvaluationState State is not_evaluated (nothing is known, never that the image is
+// clean), pending, evaluated, or stale (the advisory data changed and it
+// is being checked again; the advisories are the last results).
+type ImageEvaluationState string
+
+// ImagePackage defines model for ImagePackage.
+type ImagePackage struct {
+	FixedIn *string `json:"fixed_in,omitempty"`
+	Layer   *string `json:"layer,omitempty"`
+	Name    string  `json:"name"`
+	Purl    string  `json:"purl"`
+	Version string  `json:"version"`
+}
+
+// ImageUnevaluatedGroup defines model for ImageUnevaluatedGroup.
+type ImageUnevaluatedGroup struct {
+	Code   ImageUnevaluatedGroupCode `json:"code"`
+	Detail *string                   `json:"detail,omitempty"`
+	Purls  []string                  `json:"purls"`
+}
+
+// ImageUnevaluatedGroupCode defines model for ImageUnevaluatedGroup.Code.
+type ImageUnevaluatedGroupCode string
+
 // IntegrityStatus defines model for IntegrityStatus.
 type IntegrityStatus struct {
 	// Digest Digest is the sha256 the index gave, when it gave one.
@@ -3074,12 +3355,19 @@ type Me struct {
 	// the caller has no resolved permissions), so callers can distinguish
 	// "no permissions" from a missing field.
 	Permissions []string `json:"permissions"`
-	Role        string   `json:"role"`
+
+	// Role Role is the caller's role in its current tenant; null for an
+	// organization session, which has no tenant.
+	Role *string `json:"role"`
 
 	// ServicePrincipalId ServicePrincipalID is set when the caller is a service principal's
 	// token; user_id is then empty.
-	ServicePrincipalId *string  `json:"service_principal_id,omitempty"`
-	Tenant             MeTenant `json:"tenant"`
+	ServicePrincipalId *string `json:"service_principal_id,omitempty"`
+
+	// Tenant Tenant is the tenant the caller is working in; null for an
+	// organization session: someone with an organization role and no
+	// tenant membership, who can use only the organization's own routes.
+	Tenant *MeTenant `json:"tenant"`
 
 	// TokenLifetime The personal-token lifetime that applies in the caller's current
 	// tenant (tenant setting capped by the organization's).
@@ -3125,11 +3413,15 @@ type MemberSession struct {
 
 // MyActivityEvent defines model for MyActivityEvent.
 type MyActivityEvent struct {
-	Action     string  `json:"action"`
-	Artifact   *string `json:"artifact,omitempty"`
-	CreatedAt  string  `json:"created_at"`
-	Detail     *string `json:"detail,omitempty"`
-	TenantName *string `json:"tenant_name,omitempty"`
+	Action    string  `json:"action"`
+	Artifact  *string `json:"artifact,omitempty"`
+	CreatedAt string  `json:"created_at"`
+	Detail    *string `json:"detail,omitempty"`
+
+	// Metadata Metadata is the event's context, as in the audit feeds (ip included,
+	// user agent left out); absent when the event has none.
+	Metadata   *map[string]interface{} `json:"metadata,omitempty"`
+	TenantName *string                 `json:"tenant_name,omitempty"`
 }
 
 // MyActivityMeta defines model for MyActivityMeta.
@@ -3178,7 +3470,7 @@ type MyToken struct {
 	ExpiresAt *string `json:"expires_at,omitempty"`
 	Id        string  `json:"id"`
 
-	// LastUsedAt LastUsedAt is absent until this token is used for the first time.
+	// LastUsedAt LastUsedAt is absent until this token is first used, and trails its latest use by up to a minute.
 	LastUsedAt *string `json:"last_used_at,omitempty"`
 	Name       string  `json:"name"`
 	Plaintext  *string `json:"plaintext,omitempty"`
@@ -3324,6 +3616,71 @@ type NuGetDeprecationResponse struct {
 	Version string `json:"version"`
 }
 
+// OciBuildAnnotations defines model for OciBuildAnnotations.
+type OciBuildAnnotations struct {
+	BaseDigest *string `json:"base_digest,omitempty"`
+	BaseName   *string `json:"base_name,omitempty"`
+	Revision   *string `json:"revision,omitempty"`
+	Source     *string `json:"source,omitempty"`
+}
+
+// OciBuildAttestation defines model for OciBuildAttestation.
+type OciBuildAttestation struct {
+	AttestationDigest string  `json:"attestation_digest"`
+	BuilderId         *string `json:"builder_id,omitempty"`
+
+	// Dockerfile Dockerfile is the Dockerfile text the build embedded; absent when the
+	// provenance carries none.
+	Dockerfile          *string            `json:"dockerfile,omitempty"`
+	DockerfileTruncated bool               `json:"dockerfile_truncated"`
+	Materials           []OciBuildMaterial `json:"materials"`
+	PredicateType       string             `json:"predicate_type"`
+	SourcePath          *string            `json:"source_path,omitempty"`
+	SourceRef           *string            `json:"source_ref,omitempty"`
+	SourceRepository    *string            `json:"source_repository,omitempty"`
+	StatementDigest     string             `json:"statement_digest"`
+
+	// SubjectMatches SubjectMatches reports whether the provenance names this image's
+	// digest as its subject.
+	SubjectMatches bool `json:"subject_matches"`
+}
+
+// OciBuildInfo defines model for OciBuildInfo.
+type OciBuildInfo struct {
+	Annotations OciBuildAnnotations  `json:"annotations"`
+	Attestation *OciBuildAttestation `json:"attestation,omitempty"`
+	CheckedAt   *string              `json:"checked_at,omitempty"`
+
+	// Mode Mode is the mirror's build_info setting with auto resolved: fetch,
+	// cache or off.
+	Mode       OciBuildInfoMode `json:"mode"`
+	Reason     *string          `json:"reason,omitempty"`
+	RegistryId string           `json:"registry_id"`
+
+	// ReportedBy ReportedBy is the upstream registry host the information came from.
+	ReportedBy string `json:"reported_by"`
+
+	// State State is where reading the provenance stands.
+	State OciBuildInfoState `json:"state"`
+}
+
+// OciBuildInfoMode Mode is the mirror's build_info setting with auto resolved: fetch,
+// cache or off.
+type OciBuildInfoMode string
+
+// OciBuildInfoState State is where reading the provenance stands.
+type OciBuildInfoState string
+
+// OciBuildMaterial defines model for OciBuildMaterial.
+type OciBuildMaterial struct {
+	Digest *string `json:"digest,omitempty"`
+
+	// Frontend Frontend marks the BuildKit frontend (the Dockerfile syntax) image.
+	Frontend bool    `json:"frontend"`
+	Platform *string `json:"platform,omitempty"`
+	Ref      string  `json:"ref"`
+}
+
 // OciChartDependency defines model for OciChartDependency.
 type OciChartDependency struct {
 	Name       string `json:"name"`
@@ -3411,6 +3768,14 @@ type OrgMembership struct {
 
 // OrgRole defines model for OrgRole.
 type OrgRole string
+
+// OrgRoleDefinition defines model for OrgRoleDefinition.
+type OrgRoleDefinition struct {
+	// Licensed Licensed reports whether this organization may assign the role.
+	Licensed    bool     `json:"licensed"`
+	Permissions []string `json:"permissions"`
+	Role        OrgRole  `json:"role"`
+}
 
 // OrgTenant defines model for OrgTenant.
 type OrgTenant struct {
@@ -3518,12 +3883,6 @@ type PermissionScope string
 // PermissionVerbClass VerbClass is the kind of action the permission grants.
 type PermissionVerbClass string
 
-// PreviewSsoMappingRequest defines model for PreviewSsoMappingRequest.
-type PreviewSsoMappingRequest struct {
-	// Attributes Attributes is a sample login: attribute name to the values it holds.
-	Attributes *map[string][]string `json:"attributes,omitempty"`
-}
-
 // ProvenanceBuilder defines model for ProvenanceBuilder.
 type ProvenanceBuilder struct {
 	Id               *string `json:"id,omitempty"`
@@ -3535,19 +3894,23 @@ type ProvenanceBuilder struct {
 
 // ProvenanceStatement defines model for ProvenanceStatement.
 type ProvenanceStatement struct {
-	Builder       *ProvenanceBuilder `json:"builder,omitempty"`
-	CreatedAt     string             `json:"created_at"`
-	Digest        string             `json:"digest"`
-	Ecosystem     string             `json:"ecosystem"`
-	Error         *string            `json:"error,omitempty"`
-	Id            string             `json:"id"`
-	Name          string             `json:"name"`
-	PredicateType *string            `json:"predicate_type,omitempty"`
-	Scheme        string             `json:"scheme"`
-	SigningKeyId  *string            `json:"signing_key_id,omitempty"`
-	Status        string             `json:"status"`
-	TrustRoot     *string            `json:"trust_root,omitempty"`
-	VerifiedAt    *string            `json:"verified_at,omitempty"`
+	Builder   *ProvenanceBuilder `json:"builder,omitempty"`
+	CreatedAt string             `json:"created_at"`
+	Digest    string             `json:"digest"`
+	Ecosystem string             `json:"ecosystem"`
+	Error     *string            `json:"error,omitempty"`
+
+	// Hosted Hosted is true for a statement about a package published to one of
+	// the tenant's hosted registries and false for one of a mirror's.
+	Hosted        bool    `json:"hosted"`
+	Id            string  `json:"id"`
+	Name          string  `json:"name"`
+	PredicateType *string `json:"predicate_type,omitempty"`
+	Scheme        string  `json:"scheme"`
+	SigningKeyId  *string `json:"signing_key_id,omitempty"`
+	Status        string  `json:"status"`
+	TrustRoot     *string `json:"trust_root,omitempty"`
+	VerifiedAt    *string `json:"verified_at,omitempty"`
 }
 
 // ProvenanceStatus defines model for ProvenanceStatus.
@@ -3969,6 +4332,50 @@ type RubyGemsAdminResult struct {
 // RubyGemsAdminResultState State is the state the listed versions are in now.
 type RubyGemsAdminResultState string
 
+// SSOArmUnclaimedRequest defines model for SSOArmUnclaimedRequest.
+type SSOArmUnclaimedRequest struct {
+	// ExpiresInHours ExpiresInHours is each link's lifetime: 1 to 720, 168 when omitted.
+	ExpiresInHours *int `json:"expires_in_hours,omitempty"`
+}
+
+// SSOPendingLink defines model for SSOPendingLink.
+type SSOPendingLink struct {
+	ConnectionId string `json:"connection_id"`
+	CreatedAt    string `json:"created_at"`
+
+	// CreatedBy CreatedBy is the owner who armed the link; empty when the operator did
+	// from the command line.
+	CreatedBy       string `json:"created_by"`
+	ExpiresAt       string `json:"expires_at"`
+	ExternalSubject string `json:"external_subject"`
+	Id              string `json:"id"`
+	UserEmail       string `json:"user_email"`
+	UserId          string `json:"user_id"`
+}
+
+// SSOPendingLinkRequest defines model for SSOPendingLinkRequest.
+type SSOPendingLinkRequest struct {
+	// Email Email names the existing user by their email instead.
+	Email *string `json:"email,omitempty"`
+
+	// ExpiresInHours ExpiresInHours is the link's lifetime: 1 to 720, 168 when omitted.
+	ExpiresInHours *int `json:"expires_in_hours,omitempty"`
+
+	// ExternalSubject ExternalSubject, when set, is the only IdP subject (OIDC sub, SAML
+	// NameID) that may use the link.
+	ExternalSubject *string `json:"external_subject,omitempty"`
+
+	// UserId UserID is the existing user the next new subject signing in with their
+	// email becomes. Give it or Email, not both.
+	UserId *string `json:"user_id,omitempty"`
+}
+
+// SSOUnclaimedAccount defines model for SSOUnclaimedAccount.
+type SSOUnclaimedAccount struct {
+	Email string `json:"email"`
+	Id    string `json:"id"`
+}
+
 // SbomDownloadResponse defines model for SbomDownloadResponse.
 type SbomDownloadResponse struct {
 	ExpiresAt *string `json:"expires_at,omitempty"`
@@ -4007,10 +4414,23 @@ type SecurityAdvisory struct {
 	// override is honored here too.
 	Decision      *string `json:"decision,omitempty"`
 	Ecosystem     string  `json:"ecosystem"`
+	FixableCount  *int    `json:"fixable_count,omitempty"`
 	KevCount      *int    `json:"kev_count,omitempty"`
 	KevRansomware *bool   `json:"kev_ransomware,omitempty"`
-	Name          string  `json:"name"`
-	Version       string  `json:"version"`
+
+	// Kind Kind is "package" for a cached package version, "image" for a
+	// container image digest whose packages have advisories; an image's
+	// version is its manifest digest.
+	Kind string `json:"kind"`
+	Name string `json:"name"`
+
+	// PackageCount PackageCount and FixableCount are an image's: how many of its packages
+	// the advisories affect, and how many have a fixed release newer than
+	// the image's. Stale says the advisory data changed since the image was
+	// evaluated and a new evaluation is queued. Omitted on package rows.
+	PackageCount *int   `json:"package_count,omitempty"`
+	Stale        *bool  `json:"stale,omitempty"`
+	Version      string `json:"version"`
 
 	// WorstEpss WorstEPSS is the highest-probability EPSS reading among all of the
 	// row's advisories, not only the listed ones; omitted when none is scored.
@@ -4046,10 +4466,14 @@ type SecurityAdvisoryItem struct {
 
 	// Epss EPSS is the exploit-likelihood reading of the advisory's CVE; omitted
 	// when it has no CVE or none is scored.
-	Epss            *ExploitPrediction `json:"epss,omitempty"`
-	Id              string             `json:"id"`
-	Modified        *string            `json:"modified,omitempty"`
-	PatchedVersions *string            `json:"patched_versions,omitempty"`
+	Epss     *ExploitPrediction `json:"epss,omitempty"`
+	Id       string             `json:"id"`
+	Modified *string            `json:"modified,omitempty"`
+
+	// Packages Packages are, on an image row, the packages inside the image the
+	// advisory affects and the releases that fix them.
+	Packages        *[]ImagePackage `json:"packages,omitempty"`
+	PatchedVersions *string         `json:"patched_versions,omitempty"`
 
 	// Published Published and Modified are RFC 3339 UTC, present only when the
 	// source gave them (npm's bulk feed does not).
@@ -4135,8 +4559,12 @@ type SetArtifactGovernanceOverrideRequest struct {
 
 	// ExpiresAt ExpiresAt ends the override; it must be in the future.
 	ExpiresAt *string `json:"expires_at,omitempty"`
-	Name      string  `json:"name"`
-	Reason    *string `json:"reason,omitempty"`
+
+	// Hosted Hosted names the package published to one of the tenant's hosted
+	// registries rather than the mirrors' package of that name.
+	Hosted *bool   `json:"hosted,omitempty"`
+	Name   string  `json:"name"`
+	Reason *string `json:"reason,omitempty"`
 
 	// Scope Scope limits an allow (an exception) to one gate: all (default),
 	// advisory, license, min_age (minimum release age) or reputation
@@ -4256,23 +4684,73 @@ type SlsaProvenanceDetail struct {
 	WorkflowRef      *string `json:"workflow_ref,omitempty"`
 }
 
+// SsoBinding defines model for SsoBinding.
+type SsoBinding struct {
+	// Attribute Attribute and Value are both empty for the tenant's catch-all.
+	Attribute    string  `json:"attribute"`
+	CatchAll     bool    `json:"catch_all"`
+	ConnectionId string  `json:"connection_id"`
+	CreatedAt    string  `json:"created_at"`
+	CreatedBy    *string `json:"created_by,omitempty"`
+	Id           string  `json:"id"`
+
+	// Position Position orders the tenant's explicit bindings from 1: a sign-in
+	// matching several gets the first. The catch-all is 0 and applies only
+	// when none matches.
+	Position  int              `json:"position"`
+	Role      SsoBindingRole   `json:"role"`
+	Tenant    SsoBindingTenant `json:"tenant"`
+	UpdatedAt string           `json:"updated_at"`
+	Value     string           `json:"value"`
+}
+
+// SsoBindingOrderRequest defines model for SsoBindingOrderRequest.
+type SsoBindingOrderRequest struct {
+	// BindingIds BindingIDs lists each of the tenant's explicit bindings once, first
+	// match first.
+	BindingIds []string `json:"binding_ids"`
+}
+
+// SsoBindingRole defines model for SsoBindingRole.
+type SsoBindingRole struct {
+	Id   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// SsoBindingTarget defines model for SsoBindingTarget.
+type SsoBindingTarget struct {
+	// Role Role is a system role or one of the tenant's own custom roles, by
+	// name. The binding keeps the role itself: renaming it keeps the
+	// binding, and deleting it deletes the binding.
+	Role     string `json:"role"`
+	TenantId string `json:"tenant_id"`
+}
+
+// SsoBindingTenant defines model for SsoBindingTenant.
+type SsoBindingTenant struct {
+	Id   string `json:"id"`
+	Name string `json:"name"`
+}
+
 // SsoConnection defines model for SsoConnection.
 type SsoConnection struct {
 	// AcsUrl saml assertion consumer service URL
 	AcsUrl *string `json:"acs_url,omitempty"`
 
 	// CallbackUrl oidc redirect URI
-	CallbackUrl     *string     `json:"callback_url,omitempty"`
-	CreatedAt       string      `json:"created_at"`
-	CreatedBy       *string     `json:"created_by,omitempty"`
-	DefaultRole     *TenantRole `json:"default_role,omitempty"`
-	DefaultTenantId *string     `json:"default_tenant_id,omitempty"`
-	Enabled         bool        `json:"enabled"`
-	HasClientSecret bool        `json:"has_client_secret"`
-	Id              string      `json:"id"`
+	CallbackUrl     *string `json:"callback_url,omitempty"`
+	CreatedAt       string  `json:"created_at"`
+	CreatedBy       *string `json:"created_by,omitempty"`
+	Enabled         bool    `json:"enabled"`
+	HasClientSecret bool    `json:"has_client_secret"`
+	Id              string  `json:"id"`
 
 	// LoginUrl The values the administrator enters at the identity provider.
 	LoginUrl string `json:"login_url"`
+
+	// Managed Managed is the connection a self-hosted instance's config file defines;
+	// outside SaaS no other connection signs anyone in.
+	Managed bool `json:"managed"`
 
 	// MetadataUrl saml service provider metadata
 	MetadataUrl    *string               `json:"metadata_url,omitempty"`
@@ -4304,71 +4782,12 @@ type SsoConnectionProtocol string
 // SsoConnectionStatus Status is "active", or "disabled" when Enabled is false.
 type SsoConnectionStatus string
 
-// SsoMappingPreview defines model for SsoMappingPreview.
-type SsoMappingPreview struct {
-	// Access Access is false when the login would be refused.
-	Access bool              `json:"access"`
-	Grants []SsoPreviewGrant `json:"grants"`
-
-	// MatchedRuleIds MatchedRuleIDs lists every rule that matched, including those whose
-	// role lost to a broader role in the same tenant.
-	MatchedRuleIds []string            `json:"matched_rule_ids"`
-	Skipped        []SsoPreviewSkipped `json:"skipped"`
-	UsedDefault    bool                `json:"used_default"`
-
-	// WouldSkip WouldSkip lists grants whose author no longer holds the permissions of
-	// the role (reason grantor_lacks_permissions) while the deployment only
-	// checks and does not enforce. They are still in grants; once enforced
-	// they move to skipped.
-	WouldSkip []SsoPreviewSkipped `json:"would_skip"`
+// SsoOrgRoleRule defines model for SsoOrgRoleRule.
+type SsoOrgRoleRule struct {
+	Attribute string  `json:"attribute"`
+	OrgRole   OrgRole `json:"org_role"`
+	Value     string  `json:"value"`
 }
-
-// SsoMappingRule defines model for SsoMappingRule.
-type SsoMappingRule struct {
-	Attribute      string  `json:"attribute"`
-	ConnectionId   string  `json:"connection_id"`
-	CreatedAt      string  `json:"created_at"`
-	CreatedBy      *string `json:"created_by,omitempty"`
-	Id             string  `json:"id"`
-	Match          string  `json:"match"`
-	OrganizationId string  `json:"organization_id"`
-	Role           string  `json:"role"`
-	TenantId       string  `json:"tenant_id"`
-	Value          string  `json:"value"`
-}
-
-// SsoMappingTarget defines model for SsoMappingTarget.
-type SsoMappingTarget struct {
-	Role     string `json:"role"`
-	TenantId string `json:"tenant_id"`
-}
-
-// SsoPreviewGrant defines model for SsoPreviewGrant.
-type SsoPreviewGrant struct {
-	Role    string   `json:"role"`
-	RuleIds []string `json:"rule_ids"`
-
-	// Source Source is "rule" or "default".
-	Source   SsoPreviewGrantSource `json:"source"`
-	TenantId string                `json:"tenant_id"`
-}
-
-// SsoPreviewGrantSource Source is "rule" or "default".
-type SsoPreviewGrantSource string
-
-// SsoPreviewSkipped defines model for SsoPreviewSkipped.
-type SsoPreviewSkipped struct {
-	Reason SsoPreviewSkippedReason `json:"reason"`
-	Role   string                  `json:"role"`
-
-	// RuleIds RuleIDs are the rules that produced the grant; empty for the default
-	// mapping.
-	RuleIds  *[]string `json:"rule_ids,omitempty"`
-	TenantId string    `json:"tenant_id"`
-}
-
-// SsoPreviewSkippedReason defines model for SsoPreviewSkipped.Reason.
-type SsoPreviewSkippedReason string
 
 // SubmitProvenanceRequest defines model for SubmitProvenanceRequest.
 type SubmitProvenanceRequest struct {
@@ -4377,8 +4796,12 @@ type SubmitProvenanceRequest struct {
 
 	// Evidence base64, format depends on Scheme
 	Evidence string `json:"evidence"`
-	Name     string `json:"name"`
-	Scheme   string `json:"scheme"`
+
+	// Hosted Hosted names the package published to one of the tenant's hosted
+	// registries rather than the mirrors' package of that name.
+	Hosted *bool  `json:"hosted,omitempty"`
+	Name   string `json:"name"`
+	Scheme string `json:"scheme"`
 }
 
 // SwitchTenantResponse defines model for SwitchTenantResponse.
@@ -4459,8 +4882,36 @@ type TenantMembership struct {
 	UserId   string `json:"user_id"`
 }
 
-// TenantRole defines model for TenantRole.
-type TenantRole string
+// TenantSigningKey defines model for TenantSigningKey.
+type TenantSigningKey struct {
+	Algorithm    string  `json:"algorithm"`
+	Bits         int     `json:"bits"`
+	ExpiresAtKey *string `json:"expires_at_key"`
+	Fingerprint  string  `json:"fingerprint"`
+	KeyId        string  `json:"key_id"`
+	KeyType      string  `json:"key_type"`
+
+	// Registries Registries lists where the key is registered, revoked rows included,
+	// ordered by registry name.
+	Registries []TenantSigningKeyRegistry `json:"registries"`
+}
+
+// TenantSigningKeyRegistry defines model for TenantSigningKeyRegistry.
+type TenantSigningKeyRegistry struct {
+	AddedAt     string `json:"added_at"`
+	DisplayName string `json:"display_name"`
+	Ecosystem   string `json:"ecosystem"`
+
+	// KeyId KeyID is the id of the key's row on this registry, the one to revoke there.
+	KeyId      string                                       `json:"key_id"`
+	Kind       GithubComKurraDevKurraInternalRegistriesKind `json:"kind"`
+	Label      string                                       `json:"label"`
+	RegistryId string                                       `json:"registry_id"`
+
+	// RevokedAt RevokedAt is set when the key was revoked on this registry only.
+	RevokedAt *string `json:"revoked_at"`
+	Slug      string  `json:"slug"`
+}
 
 // TenantUser defines model for TenantUser.
 type TenantUser struct {
@@ -4483,6 +4934,10 @@ type TenantUser struct {
 	// SessionCount SessionCount is the member's live sessions in this tenant; absent
 	// when sessions are not kept in Postgres.
 	SessionCount *int `json:"session_count,omitempty"`
+
+	// SsoConnection SSOConnection names the single sign-on connection whose rules granted
+	// this membership at its current role; absent when it was added by hand.
+	SsoConnection *string `json:"sso_connection,omitempty"`
 
 	// Status Status is active (the member has signed in or used a credential) or
 	// pending (neither yet). There is no disabled state.
@@ -4580,7 +5035,7 @@ type TestWorkloadIdentityTrustPolicyResponse struct {
 	Matched bool                                    `json:"matched"`
 	Results []TestWorkloadIdentityTrustPolicyResult `json:"results"`
 
-	// Winner Winner is that policy.
+	// Winner Winner is that policy; null when none matches.
 	Winner *WorkloadIdentityTrustPolicy `json:"winner"`
 }
 
@@ -4660,14 +5115,15 @@ type UpdateServicePrincipalRequest struct {
 	Role        *string `json:"role,omitempty"`
 }
 
+// UpdateSsoBindingRequest defines model for UpdateSsoBindingRequest.
+type UpdateSsoBindingRequest struct {
+	Attribute *string `json:"attribute,omitempty"`
+	Role      *string `json:"role,omitempty"`
+	Value     *string `json:"value,omitempty"`
+}
+
 // UpdateSsoConnectionRequest defines model for UpdateSsoConnectionRequest.
 type UpdateSsoConnectionRequest struct {
-	DefaultRole *string `json:"default_role,omitempty"`
-
-	// DefaultTenantId DefaultTenantID and DefaultRole are the default mapping, granted when
-	// no rule matches. Send both, or both empty to clear it (then no match
-	// means no access).
-	DefaultTenantId    *string   `json:"default_tenant_id,omitempty"`
 	Enabled            *bool     `json:"enabled,omitempty"`
 	Name               *string   `json:"name,omitempty"`
 	OidcClientId       *string   `json:"oidc_client_id,omitempty"`
@@ -4692,7 +5148,10 @@ type UpdateUpstreamCredentialRequest struct {
 	Name             *string   `json:"name,omitempty"`
 	Scheme           *string   `json:"scheme,omitempty"`
 	Secret           *string   `json:"secret,omitempty"`
-	Username         *string   `json:"username,omitempty"`
+
+	// UpstreamRateLimit UpstreamRateLimit replaces the credential's rate limit; null removes it.
+	UpstreamRateLimit *UpstreamRateLimitRequest `json:"upstream_rate_limit,omitempty"`
+	Username          *string                   `json:"username,omitempty"`
 }
 
 // UpdateWorkloadIdentityTrustPolicyRequest defines model for UpdateWorkloadIdentityTrustPolicyRequest.
@@ -4712,8 +5171,7 @@ type UpdateWorkloadIdentityTrustPolicyRequest struct {
 	RepositoryOwnerId *string `json:"repository_owner_id,omitempty"`
 
 	// ServicePrincipalId ServicePrincipalID, Permissions, RegistryScope and RegistryIDs are
-	// checked as on create (the policy's tenant is the caller's current one)
-	// when any of them changes.
+	// checked as on create when any of them changes.
 	ServicePrincipalId *string `json:"service_principal_id,omitempty"`
 }
 
@@ -4751,6 +5209,10 @@ type UpstreamCredential struct {
 	TenantId        string `json:"tenant_id"`
 	UpdatedAt       string `json:"updated_at"`
 
+	// UpstreamRateLimit UpstreamRateLimit caps the calls made with the credential, from every
+	// mirror that uses it; absent is no cap of its own.
+	UpstreamRateLimit *UpstreamRateLimit `json:"upstream_rate_limit,omitempty"`
+
 	// UsedByCount UsedByCount is how many of Registries are active.
 	UsedByCount int `json:"used_by_count"`
 
@@ -4771,6 +5233,27 @@ type UpstreamCredentialListMeta struct {
 type UpstreamCredentialRegistryRef struct {
 	Id    string `json:"id"`
 	State string `json:"state"`
+}
+
+// UpstreamRateLimit defines model for UpstreamRateLimit.
+type UpstreamRateLimit struct {
+	// Burst Burst is how many calls may go at once after a quiet spell.
+	Burst int `json:"burst"`
+
+	// RequestsPerSecond RequestsPerSecond is the sustained rate, fractions allowed (0.5 is one
+	// call every two seconds).
+	RequestsPerSecond float32 `json:"requests_per_second"`
+}
+
+// UpstreamRateLimitRequest defines model for UpstreamRateLimitRequest.
+type UpstreamRateLimitRequest struct {
+	// Burst Burst is how many calls may go at once after a quiet spell, 1 to
+	// 10000. It defaults to requests_per_second rounded up.
+	Burst *int `json:"burst,omitempty"`
+
+	// RequestsPerSecond RequestsPerSecond is the sustained rate: more than 0, at most 10000,
+	// fractions allowed (0.5 is one call every two seconds).
+	RequestsPerSecond float32 `json:"requests_per_second"`
 }
 
 // UsageCounters defines model for UsageCounters.
@@ -4831,6 +5314,10 @@ type VulnerabilityStatus struct {
 	// "checked", and each is omitted when not known.
 	EpssAsOf     *string `json:"epss_as_of,omitempty"`
 	EpssSyncedAt *string `json:"epss_synced_at,omitempty"`
+
+	// Image Image is where a mirrored image's evaluation stands; only on a docker
+	// image manifest whose edition evaluates images.
+	Image *ImageEvaluation `json:"image,omitempty"`
 
 	// KevAsOf KEVAsOf is the UTC date of the CISA catalogue in use and KEVSyncedAt when
 	// it was last confirmed current; omitted when the catalogue is unavailable.
@@ -4979,6 +5466,50 @@ type GithubComKurraDevKurraInternalReservationsWarningKind string
 // GithubComKurraDevKurraInternalTombstonesKind defines model for github_com_kurra-dev_kurra_internal_tombstones.Kind.
 type GithubComKurraDevKurraInternalTombstonesKind string
 
+// ImageadvisoryAffectedPackage defines model for imageadvisory.AffectedPackage.
+type ImageadvisoryAffectedPackage struct {
+	FixedIn *string `json:"fixed_in,omitempty"`
+
+	// Layer Layer is the digest of the image layer the package is in, when known.
+	Layer *string `json:"layer,omitempty"`
+	Purl  string  `json:"purl"`
+}
+
+// ImageadvisoryException defines model for imageadvisory.Exception.
+type ImageadvisoryException struct {
+	Component       *string `json:"component,omitempty"`
+	CreatedAt       string  `json:"created_at"`
+	CreatedBy       *string `json:"created_by,omitempty"`
+	Digest          *string `json:"digest,omitempty"`
+	ExpiresAt       string  `json:"expires_at"`
+	Id              string  `json:"id"`
+	Reason          string  `json:"reason"`
+	TenantId        string  `json:"tenant_id"`
+	VulnerabilityId string  `json:"vulnerability_id"`
+}
+
+// ImageadvisorySummary defines model for imageadvisory.Summary.
+type ImageadvisorySummary struct {
+	Awaiting   int            `json:"awaiting"`
+	BySeverity map[string]int `json:"by_severity"`
+
+	// Components Components are the packages that can be evaluated; Awaiting those whose
+	// OSV family has not finished syncing, so are not evaluated yet.
+	Components int `json:"components"`
+
+	// Fixable Fixable are the vulnerabilities with a fixed release newer than what
+	// the image has, for at least one package they affect.
+	Fixable int `json:"fixable"`
+
+	// Undecided Undecided counts records that named a package but whose versions could
+	// not be compared with it.
+	Undecided int `json:"undecided"`
+
+	// Unevaluated Unevaluated counts the packages that cannot be evaluated, by Reason.
+	Unevaluated     map[string]int `json:"unevaluated"`
+	Vulnerabilities int            `json:"vulnerabilities"`
+}
+
 // InternalApiBlockedArtifactListResponse defines model for internal_api.blockedArtifactListResponse.
 type InternalApiBlockedArtifactListResponse struct {
 	Data []InternalApiBlockedArtifactResponse `json:"data"`
@@ -4996,30 +5527,59 @@ type InternalApiBlockedArtifactResponse struct {
 	AvailableAt *string `json:"available_at,omitempty"`
 
 	// BlockCount BlockCount counts refused downloads.
-	BlockCount     int    `json:"block_count"`
-	Ecosystem      string `json:"ecosystem"`
-	FirstBlockedAt string `json:"first_blocked_at"`
+	BlockCount int `json:"block_count"`
+
+	// BlockedById BlockedByID is the user who set a manual block (the governance gate)
+	// and BlockedByName their email; absent for an automated gate and for
+	// an entry recorded before blockers were.
+	BlockedById    *string `json:"blocked_by_id,omitempty"`
+	BlockedByName  *string `json:"blocked_by_name,omitempty"`
+	Ecosystem      string  `json:"ecosystem"`
+	FirstBlockedAt string  `json:"first_blocked_at"`
 
 	// Gate Gate is the check that refused the artifact.
-	Gate          InternalApiBlockedArtifactResponseGate `json:"gate"`
-	Id            string                                 `json:"id"`
-	LastBlockedAt string                                 `json:"last_blocked_at"`
-	Name          string                                 `json:"name"`
-	Path          *string                                `json:"path,omitempty"`
-	Reasons       []string                               `json:"reasons"`
-	ReferenceIds  []string                               `json:"reference_ids"`
+	Gate InternalApiBlockedArtifactResponseGate `json:"gate"`
+
+	// Hosted Hosted is true for a package published to one of the tenant's hosted
+	// registries and false for one of a mirror's.
+	Hosted        bool     `json:"hosted"`
+	Id            string   `json:"id"`
+	LastBlockedAt string   `json:"last_blocked_at"`
+	Name          string   `json:"name"`
+	Path          *string  `json:"path,omitempty"`
+	Reasons       []string `json:"reasons"`
+	ReferenceIds  []string `json:"reference_ids"`
 
 	// References References describes each reference id (title, severity and a link),
 	// on the single-entry and re-check routes only.
-	References *[]InternalApiBlockedReferenceResponse   `json:"references,omitempty"`
-	ResolvedAt *string                                  `json:"resolved_at,omitempty"`
-	Status     InternalApiBlockedArtifactResponseStatus `json:"status"`
-	TenantId   string                                   `json:"tenant_id"`
-	Version    *string                                  `json:"version,omitempty"`
+	References *[]InternalApiBlockedReferenceResponse `json:"references,omitempty"`
+
+	// Resolution Resolution is what moved the entry out of active: the manual block
+	// was removed, an exception was set, a re-check found it no longer
+	// refused (or excepted), or the minimum release age passed. Absent while
+	// active and on entries changed before causes were recorded.
+	Resolution *InternalApiBlockedArtifactResponseResolution `json:"resolution,omitempty"`
+	ResolvedAt *string                                       `json:"resolved_at,omitempty"`
+
+	// ResolvedById ResolvedByID is the actor whose action resolved or excepted the entry
+	// (a user id, or a service principal or token reference) and
+	// ResolvedByName their display name when known; absent when the system
+	// did it or nobody was recorded.
+	ResolvedById   *string                                  `json:"resolved_by_id,omitempty"`
+	ResolvedByName *string                                  `json:"resolved_by_name,omitempty"`
+	Status         InternalApiBlockedArtifactResponseStatus `json:"status"`
+	TenantId       string                                   `json:"tenant_id"`
+	Version        *string                                  `json:"version,omitempty"`
 }
 
 // InternalApiBlockedArtifactResponseGate Gate is the check that refused the artifact.
 type InternalApiBlockedArtifactResponseGate string
+
+// InternalApiBlockedArtifactResponseResolution Resolution is what moved the entry out of active: the manual block
+// was removed, an exception was set, a re-check found it no longer
+// refused (or excepted), or the minimum release age passed. Absent while
+// active and on entries changed before causes were recorded.
+type InternalApiBlockedArtifactResponseResolution string
 
 // InternalApiBlockedArtifactResponseStatus defines model for InternalApiBlockedArtifactResponse.Status.
 type InternalApiBlockedArtifactResponseStatus string
@@ -5273,6 +5833,9 @@ type GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParams struct {
 	// Ecosystem Ecosystems
 	Ecosystem *string `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
 
+	// Hosted true for packages published to a hosted registry only, false for mirrors' only
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
+
 	// Q Substring of the package name
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
 
@@ -5307,24 +5870,6 @@ type GetApiV1OrganizationsOrgIdTenantsMineParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// Limit Page size (default 50, max 200)
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams defines parameters for GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies.
-type GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams struct {
-	// Provider Keep only these providers (repeatable or comma list)
-	Provider *string `form:"provider,omitempty" json:"provider,omitempty"`
-
-	// TenantId Keep only this tenant's policies
-	TenantId *string `form:"tenant_id,omitempty" json:"tenant_id,omitempty"`
-
-	// Q Case-insensitive substring of a pattern, the service principal's name or the tenant's name (max 200)
-	Q *string `form:"q,omitempty" json:"q,omitempty"`
-
-	// Cursor Opaque pagination cursor from a prior response's meta.next_cursor
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// Limit Page size (default 50, max 200); sending it selects paged mode
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
@@ -5431,12 +5976,18 @@ type GetApiV1TenantsTenantIdArtifactsDownloadParams struct {
 
 	// StorageKey The file's storage_key, to pick one when two registries cached the same path
 	StorageKey *string `form:"storage_key,omitempty" json:"storage_key,omitempty"`
+
+	// Stream true to receive the file itself, as an attachment, instead of the JSON answer. The JSON answer's url is this request with stream=true when the tenant's bucket has no public endpoint, because a presigned URL could then only be signed for the address Kurra dials
+	Stream *bool `form:"stream,omitempty" json:"stream,omitempty"`
 }
 
 // DeleteApiV1TenantsTenantIdArtifactsGovernanceParams defines parameters for DeleteApiV1TenantsTenantIdArtifactsGovernance.
 type DeleteApiV1TenantsTenantIdArtifactsGovernanceParams struct {
 	// Ecosystem Ecosystem
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Hosted true for the package published to a hosted registry, false (the default) for the mirrors' package of that name
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Package name
 	Name string `form:"name" json:"name"`
@@ -5455,6 +6006,9 @@ type GetApiV1TenantsTenantIdArtifactsGovernanceParams struct {
 
 	// Ecosystem Filter by ecosystem, comma-separated or repeated
 	Ecosystem *string `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
+
+	// Hosted true for overrides of packages published to a hosted registry only, false for mirrors' only
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Q Substring of name or reason
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
@@ -5500,6 +6054,9 @@ type GetApiV1TenantsTenantIdArtifactsLookupParams struct {
 type GetApiV1TenantsTenantIdArtifactsProvenanceParams struct {
 	// Ecosystem Filter by ecosystem
 	Ecosystem *string `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
+
+	// Hosted true for packages published to a hosted registry only, false for mirrors' only
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Filter by package/repo name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
@@ -5586,10 +6143,34 @@ type GetApiV1TenantsTenantIdEverHostedParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// GetApiV1TenantsTenantIdImageAdvisoriesParams defines parameters for GetApiV1TenantsTenantIdImageAdvisories.
+type GetApiV1TenantsTenantIdImageAdvisoriesParams struct {
+	// Name Repository name
+	Name string `form:"name" json:"name"`
+
+	// Digest Image manifest digest
+	Digest string `form:"digest" json:"digest"`
+}
+
+// GetApiV1TenantsTenantIdOciImagesBuildInfoParams defines parameters for GetApiV1TenantsTenantIdOciImagesBuildInfo.
+type GetApiV1TenantsTenantIdOciImagesBuildInfoParams struct {
+	// Name Repository name
+	Name string `form:"name" json:"name"`
+
+	// Digest Platform manifest digest (sha256:<hex>)
+	Digest string `form:"digest" json:"digest"`
+
+	// RegistryId Only this mirror registry's entry
+	RegistryId *string `form:"registry_id,omitempty" json:"registry_id,omitempty"`
+}
+
 // GetApiV1TenantsTenantIdOciImagesChartMetadataParams defines parameters for GetApiV1TenantsTenantIdOciImagesChartMetadata.
 type GetApiV1TenantsTenantIdOciImagesChartMetadataParams struct {
 	// Ecosystem Ecosystem
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Hosted true for a chart pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Repository name
 	Name string `form:"name" json:"name"`
@@ -5603,6 +6184,9 @@ type GetApiV1TenantsTenantIdOciImagesHistoryParams struct {
 	// Ecosystem Ecosystem
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
 
+	// Hosted true for a repository pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
+
 	// Name Repository name
 	Name string `form:"name" json:"name"`
 
@@ -5615,6 +6199,9 @@ type GetApiV1TenantsTenantIdOciImagesManifestParams struct {
 	// Ecosystem Ecosystem
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
 
+	// Hosted true for a repository pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
+
 	// Name Repository name
 	Name string `form:"name" json:"name"`
 
@@ -5626,6 +6213,9 @@ type GetApiV1TenantsTenantIdOciImagesManifestParams struct {
 type GetApiV1TenantsTenantIdOciImagesTagsParams struct {
 	// Ecosystem Ecosystem
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Hosted true for a repository pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Repository name
 	Name string `form:"name" json:"name"`
@@ -5861,37 +6451,46 @@ type DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams struct {
 
 // GetApiV1TenantsTenantIdSbomParams defines parameters for GetApiV1TenantsTenantIdSbom.
 type GetApiV1TenantsTenantIdSbomParams struct {
-	// Ecosystem Ecosystem: docker or helm; docker-published or helm-published for an image or chart pushed to a hosted registry
+	// Ecosystem Ecosystem: docker, helm or homebrew
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Hosted true for an image or chart pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Repository name
 	Name string `form:"name" json:"name"`
 
-	// Digest Manifest digest
+	// Digest Manifest digest, or a homebrew bottle's digest
 	Digest string `form:"digest" json:"digest"`
 }
 
 // GetApiV1TenantsTenantIdSbomDownloadParams defines parameters for GetApiV1TenantsTenantIdSbomDownload.
 type GetApiV1TenantsTenantIdSbomDownloadParams struct {
-	// Ecosystem Ecosystem: docker or helm; docker-published or helm-published for an image or chart pushed to a hosted registry
+	// Ecosystem Ecosystem: docker, helm or homebrew
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Hosted true for an image or chart pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Repository name
 	Name string `form:"name" json:"name"`
 
-	// Digest Manifest digest
+	// Digest Manifest digest, or a homebrew bottle's digest
 	Digest string `form:"digest" json:"digest"`
 }
 
 // PostApiV1TenantsTenantIdSbomRetryParams defines parameters for PostApiV1TenantsTenantIdSbomRetry.
 type PostApiV1TenantsTenantIdSbomRetryParams struct {
-	// Ecosystem Ecosystem: docker or helm; docker-published or helm-published for an image or chart pushed to a hosted registry
+	// Ecosystem Ecosystem: docker, helm or homebrew
 	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Hosted true for an image or chart pushed to a hosted registry, false (the default) for a mirror's
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Name Repository name
 	Name string `form:"name" json:"name"`
 
-	// Digest Manifest digest
+	// Digest Manifest digest, or a homebrew bottle's digest
 	Digest string `form:"digest" json:"digest"`
 }
 
@@ -5913,6 +6512,18 @@ type GetApiV1TenantsTenantIdSecurityAdvisoriesParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams defines parameters for GetApiV1TenantsTenantIdSecurityAdvisoriesRow.
+type GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams struct {
+	// Ecosystem Ecosystem
+	Ecosystem string `form:"ecosystem" json:"ecosystem"`
+
+	// Name Package or repository name
+	Name string `form:"name" json:"name"`
+
+	// Version Version, or an image's manifest digest
+	Version string `form:"version" json:"version"`
+}
+
 // GetApiV1TenantsTenantIdSecurityBlockedArtifactsParams defines parameters for GetApiV1TenantsTenantIdSecurityBlockedArtifacts.
 type GetApiV1TenantsTenantIdSecurityBlockedArtifactsParams struct {
 	// Status Statuses
@@ -5923,6 +6534,9 @@ type GetApiV1TenantsTenantIdSecurityBlockedArtifactsParams struct {
 
 	// Ecosystem Ecosystems
 	Ecosystem *string `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
+
+	// Hosted true for packages published to a hosted registry only, false for mirrors' only
+	Hosted *bool `form:"hosted,omitempty" json:"hosted,omitempty"`
 
 	// Q Substring of the package name
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
@@ -6018,6 +6632,21 @@ type GetApiV1TenantsTenantIdUsersParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// Limit Page size (default 50, max 200); with neither limit nor cursor the whole list (max 1000)
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams defines parameters for GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies.
+type GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams struct {
+	// Provider Keep only these providers (repeatable or comma list)
+	Provider *string `form:"provider,omitempty" json:"provider,omitempty"`
+
+	// Q Case-insensitive substring of a pattern or the service principal's name (max 200)
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Cursor Opaque pagination cursor from a prior response's meta.next_cursor
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size (default 50, max 200); sending it selects paged mode
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
@@ -6195,14 +6824,23 @@ type PostApiV1OrganizationsOrgIdSsoConnectionsJSONRequestBody = CreateSsoConnect
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdJSONRequestBody defines body for PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId for application/json ContentType.
 type PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdJSONRequestBody = UpdateSsoConnectionRequest
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody defines body for PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview for application/json ContentType.
-type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody = PreviewSsoMappingRequest
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody defines body for PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings for application/json ContentType.
+type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody = CreateSsoBindingsRequest
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody defines body for PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules for application/json ContentType.
-type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody = CreateSsoMappingRulesRequest
+// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody defines body for PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId for application/json ContentType.
+type PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody = UpdateSsoBindingRequest
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody defines body for PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks for application/json ContentType.
+type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody = SSOPendingLinkRequest
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody defines body for PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed for application/json ContentType.
+type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody = SSOArmUnclaimedRequest
 
 // PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretJSONRequestBody defines body for PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecret for application/json ContentType.
 type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretJSONRequestBody = RotateSsoSecretRequest
+
+// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody defines body for PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder for application/json ContentType.
+type PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody = SsoBindingOrderRequest
 
 // PostApiV1OrganizationsOrgIdTenantsJSONRequestBody defines body for PostApiV1OrganizationsOrgIdTenants for application/json ContentType.
 type PostApiV1OrganizationsOrgIdTenantsJSONRequestBody = CreateTenantRequest
@@ -6215,18 +6853,6 @@ type PostApiV1OrganizationsOrgIdTenantsTenantIdMembersJSONRequestBody = GrantTen
 
 // PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreJSONRequestBody defines body for PostApiV1OrganizationsOrgIdTenantsTenantIdRestore for application/json ContentType.
 type PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreJSONRequestBody = RestoreTenantRequest
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody defines body for PostApiV1OrganizationsOrgIdWorkloadIdentityExchange for application/json ContentType.
-type PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody = WorkloadIdentityExchangeRequest
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody defines body for PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies for application/json ContentType.
-type PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody = CreateWorkloadIdentityTrustPolicyRequest
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody defines body for PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest for application/json ContentType.
-type PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody = TestWorkloadIdentityTrustPolicyRequest
-
-// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody defines body for PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId for application/json ContentType.
-type PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody = UpdateWorkloadIdentityTrustPolicyRequest
 
 // PutApiV1TenantsTenantIdJSONRequestBody defines body for PutApiV1TenantsTenantId for application/json ContentType.
 type PutApiV1TenantsTenantIdJSONRequestBody = UpdateTenantRequest
@@ -6242,6 +6868,9 @@ type PostApiV1TenantsTenantIdArtifactsProvenanceJSONRequestBody = SubmitProvenan
 
 // PutApiV1TenantsTenantIdBucketJSONRequestBody defines body for PutApiV1TenantsTenantIdBucket for application/json ContentType.
 type PutApiV1TenantsTenantIdBucketJSONRequestBody = SetBucketRequest
+
+// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody defines body for PostApiV1TenantsTenantIdImageAdvisoriesExceptions for application/json ContentType.
+type PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody = CreateImageAdvisoryExceptionRequest
 
 // PostApiV1TenantsTenantIdInvitesJSONRequestBody defines body for PostApiV1TenantsTenantIdInvites for application/json ContentType.
 type PostApiV1TenantsTenantIdInvitesJSONRequestBody = CreateInviteRequest
@@ -6441,6 +7070,18 @@ type PostApiV1TenantsTenantIdUsersJSONRequestBody = CreateTenantUserRequest
 // PutApiV1TenantsTenantIdUsersUserIdRoleJSONRequestBody defines body for PutApiV1TenantsTenantIdUsersUserIdRole for application/json ContentType.
 type PutApiV1TenantsTenantIdUsersUserIdRoleJSONRequestBody = SetTenantUserRoleRequest
 
+// PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody defines body for PostApiV1TenantsTenantIdWorkloadIdentityExchange for application/json ContentType.
+type PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody = WorkloadIdentityExchangeRequest
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody defines body for PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies for application/json ContentType.
+type PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody = CreateWorkloadIdentityTrustPolicyRequest
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody defines body for PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest for application/json ContentType.
+type PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody = TestWorkloadIdentityTrustPolicyRequest
+
+// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody defines body for PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId for application/json ContentType.
+type PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody = UpdateWorkloadIdentityTrustPolicyRequest
+
 // PostHelmSlugApiChartsMultipartRequestBody defines body for PostHelmSlugApiCharts for multipart/form-data ContentType.
 type PostHelmSlugApiChartsMultipartRequestBody PostHelmSlugApiChartsMultipartBody
 
@@ -6576,7 +7217,7 @@ type ClientInterface interface {
 	// Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 	// registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
 	// are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
-	// custom hostname outside that domain is verified (`cname` or `off`).
+	// custom hostname outside that domain is verified (`cname` or `off`), and whether Homebrew's metadata is served.
 	//
 	// Corresponds with GET /api/v1/discovery (the `GetApiV1Discovery` operationId).
 	GetApiV1Discovery(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6598,8 +7239,8 @@ type ClientInterface interface {
 	// Browser session only, any role (403 for a bearer token): never anyone
 	// else's activity, regardless of whether the caller separately holds the
 	// `audit:read` permission. Aggregates across every tenant of the caller's
-	// own organization where they have an account. Newest first. Events carry no
-	// `metadata`: it can name other members (a role change's target, for example).
+	// own organization where they have an account. Newest first. Events carry
+	// their `metadata` as the audit feeds do: the client ip, but no user agent.
 	//
 	// Corresponds with GET /api/v1/me/activity (the `GetApiV1MeActivity` operationId).
 	GetApiV1MeActivity(ctx context.Context, params *GetApiV1MeActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7045,6 +7686,14 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/organizations/{org_id}/periodic-jobs/{kind}/runs (the `PostApiV1OrganizationsOrgIdPeriodicJobsKindRuns` operationId).
 	PostApiV1OrganizationsOrgIdPeriodicJobsKindRuns(ctx context.Context, orgId string, kind string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiV1OrganizationsOrgIdRoles List organization roles
+	//
+	// Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+	// Organization roles are built in. `licensed` is false for a role that needs the advanced RBAC entitlement this organization lacks.
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/roles (the `GetApiV1OrganizationsOrgIdRoles` operationId).
+	GetApiV1OrganizationsOrgIdRoles(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiV1OrganizationsOrgIdSecurityBlockedArtifacts List blocked artifacts across an organization
 	//
 	// Requires `org_security:read` (owner and auditor organization roles). The tenant route's list across
@@ -7122,8 +7771,7 @@ type ClientInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsWithBody Create an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-	// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7133,8 +7781,7 @@ type ClientInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnections Create an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-	// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7143,7 +7790,7 @@ type ClientInterface interface {
 
 	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionId Delete an SSO connection
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its mapping rules go with it; members it provisioned keep their memberships, which then count as granted by hand.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its bindings go with it; members it provisioned keep their memberships, which then count as granted by hand.
 	//
 	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionId` operationId).
 	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7158,7 +7805,6 @@ type ClientInterface interface {
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBody Update an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7168,66 +7814,142 @@ type ClientInterface interface {
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId Update an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId` operationId).
 	PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx context.Context, orgId string, connectionId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody Preview what a sign-in would receive
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings List a connection's tenant bindings
 	//
-	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 bindings per connection: not paged.
+	// Ordered by tenant name, then each tenant's explicit bindings by position (first match wins), its catch-all last.
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBody Bind an attribute value to tenants and roles
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview Preview what a sign-in would receive
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings Bind an attribute value to tenants and roles
 	//
-	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules List a connection's mapping rules
+	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId Delete a tenant binding
 	//
-	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 rules per connection: not paged. Ordered by attribute, then value.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. The memberships the binding granted are removed at once; people who match another binding of the tenant get theirs at their next sign-in. A membership whose role was changed by hand, or that another connection also grants, is left alone.
 	//
-	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId(ctx context.Context, orgId string, connectionId string, bindingId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBody Map an attribute value to tenants and roles
+	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBody Change a tenant binding
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+	// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+	// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+	PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBody(ctx context.Context, orgId string, connectionId string, bindingId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules Map an attribute value to tenants and roles
+	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId Change a tenant binding
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+	// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+	// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+	PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId(ctx context.Context, orgId string, connectionId string, bindingId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId Delete a mapping rule
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules List a connection's organization role rules
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Members already provisioned by the rule lose that access at their next sign-in, when the connection's grants are reconciled; manually granted memberships are never touched.
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Only a connection from a self-hosted instance's config file has them (auth.mapping.org_roles); any other connection answers an empty list. Ordered by attribute, value, then role.
 	//
-	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules/{rule_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId` operationId).
-	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId(ctx context.Context, orgId string, connectionId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/org-role-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks List a connection's pending account links
+	//
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the live, unexpired links, newest first.
+	// A new identity provider subject whose email names an existing user signs in as that user only through such a link: an email match alone never does.
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBody Link an existing user to a connection
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+	// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks Link an existing user to a connection
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+	// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed List the accounts that have never signed in
+	//
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the organization's accounts that have never signed in (no single sign-on identity on any connection, no GitHub identity), by email: an admin added them, and nobody has signed in as them yet.
+	// A new identity provider subject with one of these emails signs in as the account only through a link (see the pending-links routes).
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBody Link every account that has never signed in
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+	// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed Link every account that has never signed in
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+	// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId Revoke a pending account link
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. A link already used, expired or revoked is not found.
+	//
+	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/{link_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId` operationId).
+	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId(ctx context.Context, orgId string, connectionId string, linkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretWithBody Rotate an SSO connection's client secret
 	//
@@ -7247,6 +7969,26 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/rotate-secret (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecret` operationId).
 	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecret(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBody Order a tenant's bindings
+	//
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+	// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+	PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBody(ctx context.Context, orgId string, connectionId string, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder Order a tenant's bindings
+	//
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+	// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+	PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder(ctx context.Context, orgId string, connectionId string, tenantId string, body PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiV1OrganizationsOrgIdTenants List an organization's tenants
 	//
 	// Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
@@ -7262,7 +8004,7 @@ type ClientInterface interface {
 	// Creating an organization itself isn't self-serve.
 	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+	// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7275,7 +8017,7 @@ type ClientInterface interface {
 	// Creating an organization itself isn't self-serve.
 	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+	// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7381,172 +8123,12 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/organizations/{org_id}/tenants/{tenant_id}/restore (the `PostApiV1OrganizationsOrgIdTenantsTenantIdRestore` operationId).
 	PostApiV1OrganizationsOrgIdTenantsTenantIdRestore(ctx context.Context, orgId string, tenantId string, body PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBody Exchange a CI-issued identity token for a kurra token
+	// GetApiV1OrganizationsOrgIdTenantsTenantIdRoles List a tenant's roles, from its organization
 	//
-	// No kurra credential required — that's the point. The presented token is verified
-	// against the named provider's own issuer/audience/signature, matched against this
-	// organization's configured trust policies (most-specific match wins; a policy whose
-	// service principal is deleted never matches), and exchanged for a short-lived token
-	// owned by the policy's service principal, holding exactly the policy's permissions and
-	// registry scope. Like every token of that principal, it is bounded by the principal's
-	// live role and stops working when the principal is disabled or deleted. The lifetime is
-	// the organization's workload-identity token TTL. Refused (403, audited) when the
-	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. A token that fails verification,
-	// or matches no trust policy, is refused without an audit entry. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-	// endpoint is rate limited per client address and per organization.
+	// Every system role plus `tenant_id`'s own custom roles, as GET /tenants/{tenant_id}/roles answers. Requires the `org_tenants:read` permission on `org_id`; works from any tenant of the organization, or none.
 	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityExchange Exchange a CI-issued identity token for a kurra token
-	//
-	// No kurra credential required — that's the point. The presented token is verified
-	// against the named provider's own issuer/audience/signature, matched against this
-	// organization's configured trust policies (most-specific match wins; a policy whose
-	// service principal is deleted never matches), and exchanged for a short-lived token
-	// owned by the policy's service principal, holding exactly the policy's permissions and
-	// registry scope. Like every token of that principal, it is bounded by the principal's
-	// live role and stops working when the principal is disabled or deleted. The lifetime is
-	// the organization's workload-identity token TTL. Refused (403, audited) when the
-	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. A token that fails verification,
-	// or matches no trust policy, is refused without an audit entry. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-	// endpoint is rate limited per client address and per organization.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityExchange(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetApiV1OrganizationsOrgIdWorkloadIdentityProviders List the CI providers trust policies can name
-	//
-	// Requires the `workload_identity:read` permission on `org_id` and the workload_identity entitlement.
-	// Only providers this server has registered are listed. Each carries its issuer, the audience
-	// every token must be requested with, what each policy field means for it and an example.
-	//
-	// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/providers (the `GetApiV1OrganizationsOrgIdWorkloadIdentityProviders` operationId).
-	GetApiV1OrganizationsOrgIdWorkloadIdentityProviders(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies List an organization's CI workload-identity trust policies
-	//
-	// Requires the `workload_identity:read` permission on `org_id`, held by the owner and auditor organization roles.
-	// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
-	// `meta.total` (the filtered count) is always present. Each policy carries the names of its tenant, service principal and creator.
-	//
-	// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-	GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies(ctx context.Context, orgId string, params *GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBody Add a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in `tenant_id`, which must be the caller's current
-	// tenant: an owner manages another tenant's policies by switching to it.
-	// A matching workload gets a token owned by `service_principal_id` (a service principal
-	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-	// registry permissions only, each held by the caller (403 permission_escalation
-	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-	// `role` is no longer accepted (422).
-	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-	// one's specificity score while still able to match overlapping claims is rejected.
-	// Every refusal after the organization checks is audited as
-	// `workload_identity.trust_policy.create_refused`.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies Add a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in `tenant_id`, which must be the caller's current
-	// tenant: an owner manages another tenant's policies by switching to it.
-	// A matching workload gets a token owned by `service_principal_id` (a service principal
-	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-	// registry permissions only, each held by the caller (403 permission_escalation
-	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-	// `role` is no longer accepted (422).
-	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-	// one's specificity score while still able to match overlapping claims is rejected.
-	// Every refusal after the organization checks is audited as
-	// `workload_identity.trust_policy.create_refused`.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBody Try claims against the trust policies
-	//
-	// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-	// token: it runs the sample claims through the same matching an exchange uses and reports, per
-	// policy of the provider, whether it matches and the first condition that fails, plus the
-	// winning policy. Not audited.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest Try claims against the trust policies
-	//
-	// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-	// token: it runs the sample claims through the same matching an exchange uses and reports, per
-	// policy of the provider, whether it matches and the first condition that fails, plus the
-	// winning policy. Not audited.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId Remove a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id`, held by the owner organization role.
-	//
-	// Corresponds with DELETE /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-	DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, orgId string, policyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBody Change a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in the policy's tenant, which must be the caller's current
-	// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-	// policy cannot change (422): delete it and add another. The same validation as on create
-	// applies, and the scope fields (service principal, permissions, registry scope, registries)
-	// are held to the escalation rules only when one of them changes. Audited as
-	// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-	PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBody(ctx context.Context, orgId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId Change a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in the policy's tenant, which must be the caller's current
-	// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-	// policy cannot change (422): delete it and add another. The same validation as on create
-	// applies, and the scope fields (service principal, permissions, registry scope, registries)
-	// are held to the escalation rules only when one of them changes. Audited as
-	// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-	PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, orgId string, policyId string, body PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/v1/organizations/{org_id}/tenants/{tenant_id}/roles (the `GetApiV1OrganizationsOrgIdTenantsTenantIdRoles` operationId).
+	GetApiV1OrganizationsOrgIdTenantsTenantIdRoles(ctx context.Context, orgId string, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiV1Permissions List the permission catalog
 	//
@@ -7619,7 +8201,7 @@ type ClientInterface interface {
 	//
 	// Requires the `governance:read` permission on `tenant_id` (held by the `admin`, `security_manager` and `auditor` roles).
 	// With no query parameters, every override is returned (the original behaviour); `meta` is always present (total, batch) and `has_more` is false.
-	// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
+	// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated; covers the ecosystem's mirrors' packages and those published to its hosted registries), hosted (true or false narrows to one of the two; alone it covers every ecosystem), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
 	// sort is set_at (default) or name; dir (alias order) is asc or desc (default desc). Rows are only truncated when limit or cursor is given: limit (default 50 once paging, max 200) with the opaque cursor from meta.next_cursor. meta.total counts every row matching the filters, so limit=1&decision=block is a cheap count.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/artifacts/governance (the `GetApiV1TenantsTenantIdArtifactsGovernance` operationId).
@@ -7670,7 +8252,7 @@ type ClientInterface interface {
 
 	// GetApiV1TenantsTenantIdArtifactsProvenance List a tenant's recorded provenance statements
 	//
-	// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name.
+	// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name. An ecosystem covers its mirrors' packages and those published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every ecosystem.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/artifacts/provenance (the `GetApiV1TenantsTenantIdArtifactsProvenance` operationId).
 	GetApiV1TenantsTenantIdArtifactsProvenance(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdArtifactsProvenanceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7842,6 +8424,54 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/ever-hosted (the `GetApiV1TenantsTenantIdEverHosted` operationId).
 	GetApiV1TenantsTenantIdEverHosted(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdEverHostedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiV1TenantsTenantIdImageAdvisories Get a mirrored image's advisory evaluation
+	//
+	// Requires the `sbom:read` permission on `tenant_id`. The packages an image's SBOM lists, checked
+	// against OSV advisories in the background after the image is cached. state not_evaluated (with
+	// a reason) means nothing is known yet, never that the image is clean; stale means the advisory
+	// data changed since and a new evaluation is queued. Packages that cannot be checked are listed
+	// in unevaluated, by reason. blocks marks the vulnerabilities that refuse a later pull in block mode.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories (the `GetApiV1TenantsTenantIdImageAdvisories` operationId).
+	GetApiV1TenantsTenantIdImageAdvisories(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdImageAdvisoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1TenantsTenantIdImageAdvisoriesExceptions List a tenant's image advisory exceptions
+	//
+	// Requires the `governance:read` permission on `tenant_id`. Expired exceptions are listed too;
+	// they no longer let anything through.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `GetApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+	GetApiV1TenantsTenantIdImageAdvisoriesExceptions(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBody Let a vulnerability through image advisory blocking
+	//
+	// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+	// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+	// package or only component (a purl without its version). reason is required.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+	PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdImageAdvisoriesExceptions Let a vulnerability through image advisory blocking
+	//
+	// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+	// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+	// package or only component (a purl without its version). reason is required.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+	PostApiV1TenantsTenantIdImageAdvisoriesExceptions(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId Remove an image advisory exception
+	//
+	// Requires the `governance:write` permission on `tenant_id`.
+	//
+	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/image-advisories/exceptions/{exception_id} (the `DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId` operationId).
+	DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId(ctx context.Context, tenantId string, exceptionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiV1TenantsTenantIdInvites List pending GitHub invites
 	//
 	// Requires the `users:read` permission on `tenant_id`. Live (not yet accepted) invites
@@ -7929,6 +8559,13 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/v1/tenants/{tenant_id}/license-policy (the `PutApiV1TenantsTenantIdLicensePolicy` operationId).
 	PutApiV1TenantsTenantIdLicensePolicy(ctx context.Context, tenantId string, body PutApiV1TenantsTenantIdLicensePolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiV1TenantsTenantIdOciImagesBuildInfo Get a mirrored image's build info
+	//
+	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's build info: the base image, source and revision annotations of one platform image pulled through a Docker mirror, and what its BuildKit SLSA provenance says (builder, source, the images the build pulled in, the Dockerfile). One entry per mirror the image was pulled through, leaving out any the caller may not reach. The upstream reports all of it and none of it is verified. Empty (not 404) for an image no Docker mirror has recorded.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/oci-images/build-info (the `GetApiV1TenantsTenantIdOciImagesBuildInfo` operationId).
+	GetApiV1TenantsTenantIdOciImagesBuildInfo(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdOciImagesBuildInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiV1TenantsTenantIdOciImagesChartMetadata Get one Helm chart's Chart.yaml-derived metadata
 	//
 	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Chart metadata card: chart/app version, description, dependencies, and maintainers, extracted from the chart config blob's own JSON body, recorded the first time kurra downloaded that config blob from upstream. found is false (not 404) for a config digest kurra has never downloaded, downloaded before this was recorded, or that isn't a Helm chart config at all.
@@ -7938,7 +8575,7 @@ type ClientInterface interface {
 
 	// GetApiV1TenantsTenantIdOciImagesHistory Get one image config's build history
 	//
-	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream. Empty (not 404) for a config digest kurra has never downloaded, or downloaded before this was recorded.
+	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream, or read back from the tenant's cache the first time it is asked for. Empty (not 404) for a config digest this tenant has not cached.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/oci-images/history (the `GetApiV1TenantsTenantIdOciImagesHistory` operationId).
 	GetApiV1TenantsTenantIdOciImagesHistory(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdOciImagesHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8061,32 +8698,32 @@ type ClientInterface interface {
 	// Corresponds with PATCH /api/v1/tenants/{tenant_id}/registries/{registry_id} (the `PatchApiV1TenantsTenantIdRegistriesRegistryId` operationId).
 	PatchApiV1TenantsTenantIdRegistriesRegistryId(ctx context.Context, tenantId string, registryId string, body PatchApiV1TenantsTenantIdRegistriesRegistryIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Remove a mirror registry IP allowlist entry
+	// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Remove a registry client IP allowlist entry
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(ctx context.Context, tenantId string, registryId string, params *DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist List a mirror registry's IP allowlist entries
+	// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist List a registry's client IP allowlist entries
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBody Add a mirror registry IP allowlist entry
+	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBody Add a registry client IP allowlist entry
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBody(ctx context.Context, tenantId string, registryId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Add a mirror registry IP allowlist entry
+	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Add a registry client IP allowlist entry
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10152,8 +10789,10 @@ type ClientInterface interface {
 	// GetApiV1TenantsTenantIdSbom Get an artifact's SBOM status
 	//
 	// Requires the `sbom:read` permission on `tenant_id`. digest is a manifest digest (docker or
-	// helm only). status "not_available" (a 200, not a 404) means generation was never
-	// triggered for this artifact at all.
+	// helm), whose SBOM kurra generates in CycloneDX, or a homebrew bottle's digest, whose SBOM
+	// is the SPDX one the bottle embeds. status "not_available" (a 200, not a 404) means generation
+	// was never triggered for this artifact at all; "absent" means the bottle has no SBOM kurra can
+	// read, with the reason in error.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/sbom (the `GetApiV1TenantsTenantIdSbom` operationId).
 	GetApiV1TenantsTenantIdSbom(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSbomParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10167,11 +10806,12 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/sbom/download (the `GetApiV1TenantsTenantIdSbomDownload` operationId).
 	GetApiV1TenantsTenantIdSbomDownload(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSbomDownloadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiV1TenantsTenantIdSbomRetry Retry a failed SBOM generation
+	// PostApiV1TenantsTenantIdSbomRetry Generate an SBOM again
 	//
 	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`.
-	// Re-triggers generation for a document currently in status "failed": a no-op
-	// (still 200) for any other status, so it's always safe to call.
+	// Resets the document to "pending" and generates it again: retries a failed
+	// generation, or regenerates a ready one. A generation already queued or running
+	// is not started twice.
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/sbom/retry (the `PostApiV1TenantsTenantIdSbomRetry` operationId).
 	PostApiV1TenantsTenantIdSbomRetry(ctx context.Context, tenantId string, params *PostApiV1TenantsTenantIdSbomRetryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10183,6 +10823,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories (the `GetApiV1TenantsTenantIdSecurityAdvisories` operationId).
 	GetApiV1TenantsTenantIdSecurityAdvisories(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1TenantsTenantIdSecurityAdvisoriesRow Get every advisory of one row of this tenant's security advisories
+	//
+	// Requires the `governance:read` permission on `tenant_id`, like the list. The list carries at most the ten most severe advisories per row; this returns them all, most severe first, with the same fields and EPSS and KEV readings. The row is a version this tenant has cached (ecosystem, name, version), or a mirrored image (ecosystem docker, version its manifest digest). A version the tenant has not cached, or with nothing on file, is a 404.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories/row (the `GetApiV1TenantsTenantIdSecurityAdvisoriesRow` operationId).
+	GetApiV1TenantsTenantIdSecurityAdvisoriesRow(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiV1TenantsTenantIdSecurityAdvisoryVerdicts List a tenant's automatic advisory block verdicts
 	//
@@ -10198,7 +10845,9 @@ type ClientInterface interface {
 	// Requires `governance:read`. Every artifact a gate blocked for this tenant (manual governance, advisory
 	// checks, license policy, typosquat reputation, minimum release age), including ones never cached because
 	// the block stopped the first pull. Newest first. status, gate and ecosystem each accept a comma-separated
-	// or repeated list; an unknown status or gate is a 422. block_count counts refused downloads.
+	// or repeated list; an unknown status or gate is a 422. An ecosystem covers its mirrors' packages and those
+	// published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every
+	// ecosystem. block_count counts refused downloads.
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/security/blocked-artifacts (the `GetApiV1TenantsTenantIdSecurityBlockedArtifacts` operationId).
 	GetApiV1TenantsTenantIdSecurityBlockedArtifacts(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityBlockedArtifactsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10430,6 +11079,17 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/v1/tenants/{tenant_id}/shadow-overrides (the `PutApiV1TenantsTenantIdShadowOverrides` operationId).
 	PutApiV1TenantsTenantIdShadowOverrides(ctx context.Context, tenantId string, body PutApiV1TenantsTenantIdShadowOverridesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiV1TenantsTenantIdSigningKeys List a tenant's signing keys
+	//
+	// Requires the `registries:admin` permission on `tenant_id`. Each entry is one public key
+	// (a key type and fingerprint) with every active registry it is registered on, so a key reused
+	// across registries is listed once. Revoked registrations stay listed with `revoked_at` set,
+	// and the key of a removed registry is left out. Revoke a key on a registry with the registry's
+	// signing-key revoke endpoint, using that registry's `key_id`.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/signing-keys (the `GetApiV1TenantsTenantIdSigningKeys` operationId).
+	GetApiV1TenantsTenantIdSigningKeys(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiV1TenantsTenantIdUpstreamCredentials List upstream credentials
 	//
 	// Requires the `credentials:read` permission on `tenant_id`. Secrets are never included.
@@ -10448,6 +11108,10 @@ type ClientInterface interface {
 	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+	// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+	// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+	// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+	// lowers what kurra sends; the deployment's own upstream limits still apply.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10460,6 +11124,10 @@ type ClientInterface interface {
 	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+	// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+	// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+	// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+	// lowers what kurra sends; the deployment's own upstream limits still apply.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10492,7 +11160,9 @@ type ClientInterface interface {
 	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
 	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-	// in any state would be left outside the new list.
+	// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+	// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+	// the credential applies the change on its next upstream call.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10507,7 +11177,9 @@ type ClientInterface interface {
 	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
 	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-	// in any state would be left outside the new list.
+	// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+	// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+	// the credential applies the change on its next upstream call.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10693,6 +11365,176 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/users/{user_id}/sessions/{session_id} (the `DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionId` operationId).
 	DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionId(ctx context.Context, tenantId string, userId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBody Exchange a CI-issued identity token for a kurra token
+	//
+	// No kurra credential required — that's the point. The presented token is verified
+	// against the named provider's own issuer/audience/signature, matched against this
+	// tenant's trust policies only (most-specific match wins; a policy whose
+	// service principal is deleted never matches), and exchanged for a short-lived token
+	// owned by the policy's service principal, holding exactly the policy's permissions and
+	// registry scope. Like every token of that principal, it is bounded by the principal's
+	// live role and stops working when the principal is disabled or deleted. The lifetime is
+	// the organization's workload-identity token TTL. Refused (403, audited) when the
+	// principal is disabled or deleted, its role no longer grants a permission of the policy,
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+	// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+	// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityExchange Exchange a CI-issued identity token for a kurra token
+	//
+	// No kurra credential required — that's the point. The presented token is verified
+	// against the named provider's own issuer/audience/signature, matched against this
+	// tenant's trust policies only (most-specific match wins; a policy whose
+	// service principal is deleted never matches), and exchanged for a short-lived token
+	// owned by the policy's service principal, holding exactly the policy's permissions and
+	// registry scope. Like every token of that principal, it is bounded by the principal's
+	// live role and stops working when the principal is disabled or deleted. The lifetime is
+	// the organization's workload-identity token TTL. Refused (403, audited) when the
+	// principal is disabled or deleted, its role no longer grants a permission of the policy,
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+	// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+	// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityExchange(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1TenantsTenantIdWorkloadIdentityProviders List the CI providers a tenant's trust policies can name
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+	// current tenant, and the workload_identity entitlement. Only providers this server has
+	// registered are listed. Each carries its issuer, the audience every token must be requested
+	// with, what each policy field means for it and an example.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/providers (the `GetApiV1TenantsTenantIdWorkloadIdentityProviders` operationId).
+	GetApiV1TenantsTenantIdWorkloadIdentityProviders(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies List a tenant's CI workload-identity trust policies
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's current
+	// tenant (held by the admin, security_manager and auditor tenant roles).
+	// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
+	// `meta.total` (the filtered count) is always present. Each policy carries the names of its service principal and creator.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+	GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBody Add a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+	// A matching workload gets a token owned by `service_principal_id` (a service principal
+	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+	// registry permissions only, each held by the caller (403 permission_escalation
+	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+	// `role` is no longer accepted (422).
+	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+	// one's specificity score while still able to match overlapping claims is rejected, whichever
+	// tenant of the organization holds it: an exchange matches across the organization.
+	// Every refusal after the tenant checks is audited as
+	// `workload_identity.trust_policy.create_refused`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies Add a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+	// A matching workload gets a token owned by `service_principal_id` (a service principal
+	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+	// registry permissions only, each held by the caller (403 permission_escalation
+	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+	// `role` is no longer accepted (422).
+	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+	// one's specificity score while still able to match overlapping claims is rejected, whichever
+	// tenant of the organization holds it: an exchange matches across the organization.
+	// Every refusal after the tenant checks is audited as
+	// `workload_identity.trust_policy.create_refused`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBody Try claims against a tenant's trust policies
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+	// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+	// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+	// matches and the first condition that fails, plus the winning policy. Not audited.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest Try claims against a tenant's trust policies
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+	// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+	// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+	// matches and the first condition that fails, plus the winning policy. Not audited.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId Remove a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` permission in `tenant_id`, which must be the caller's
+	// current tenant (held by the admin tenant role). Another tenant's policy is not found.
+	//
+	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+	DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, tenantId string, policyId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBody Change a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+	// A key present is set, an absent key is left as it is. The provider of a policy cannot
+	// change (422): delete it and add another. The same validation as on create
+	// applies, and the scope fields (service principal, permissions, registry scope, registries)
+	// are held to the escalation rules only when one of them changes. Audited as
+	// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+	PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBody(ctx context.Context, tenantId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId Change a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+	// A key present is set, an absent key is left as it is. The provider of a policy cannot
+	// change (422): delete it and add another. The same validation as on create
+	// applies, and the scope fields (service principal, permissions, registry scope, registries)
+	// are held to the escalation rules only when one of them changes. Audited as
+	// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+	PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, tenantId string, policyId string, body PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApkSlugPath Alpine apk repository protocol
 	//
@@ -11026,6 +11868,26 @@ type ClientInterface interface {
 	// Corresponds with GET /helm/{slug}/index.yaml (the `GetHelmSlugIndexYaml` operationId).
 	GetHelmSlugIndexYaml(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetHomebrewApiFile Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+	//
+	// Corresponds with GET /homebrew/api/{file} (the `GetHomebrewApiFile` operationId).
+	GetHomebrewApiFile(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadHomebrewApiFile Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+	//
+	// Corresponds with HEAD /homebrew/api/{file} (the `HeadHomebrewApiFile` operationId).
+	HeadHomebrewApiFile(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHomebrewSlugV2Path Homebrew bottle mirror (OCI distribution subset)
+	//
+	// Corresponds with GET /homebrew/{slug}/v2/{path} (the `GetHomebrewSlugV2Path` operationId).
+	GetHomebrewSlugV2Path(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadHomebrewSlugV2Path Homebrew bottle mirror (OCI distribution subset)
+	//
+	// Corresponds with HEAD /homebrew/{slug}/v2/{path} (the `HeadHomebrewSlugV2Path` operationId).
+	HeadHomebrewSlugV2Path(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetMavenSlugPath Maven 2 repository protocol
 	//
 	// path captures the whole remaining Maven 2 layout path
@@ -11060,7 +11922,15 @@ type ClientInterface interface {
 	//
 	// On a hosted registry the same headers as GET (Content-Length, Content-Type,
 	// ETag, Last-Modified, Accept-Ranges and the x-checksum headers) without the body,
-	// and 304 for matching validators. A mirror answers 404.
+	// and 304 for matching validators. On a mirror the same status and refusals as GET,
+	// after the same checks. A cached file is answered from storage with the headers
+	// GET sends (Content-Length, Last-Modified, Accept-Ranges); a file not cached is
+	// answered from a HEAD to the upstream, with its Content-Length, and nothing is
+	// downloaded or cached. A 404 or 410 from the upstream is answered as it is. When
+	// the upstream does not answer HEAD, or a signature or attestation policy that
+	// judges the file's bytes is in force, the file is fetched and cached as GET would.
+	// maven-metadata.xml, its checksums and `.meta/` files are answered from the same
+	// live, in-memory copy GET serves.
 	//
 	// Corresponds with HEAD /maven/{slug}/{path} (the `HeadMavenSlugPath` operationId).
 	HeadMavenSlugPath(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12110,7 +12980,7 @@ func (c *Client) GetApiV1DeliveryCapabilities(ctx context.Context, reqEditors ..
 // Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 // registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
 // are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
-// custom hostname outside that domain is verified (`cname` or `off`).
+// custom hostname outside that domain is verified (`cname` or `off`), and whether Homebrew's metadata is served.
 //
 // Corresponds with GET /api/v1/discovery (the `GetApiV1Discovery` operationId).
 func (c *Client) GetApiV1Discovery(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12152,8 +13022,8 @@ func (c *Client) GetApiV1Me(ctx context.Context, reqEditors ...RequestEditorFn) 
 // Browser session only, any role (403 for a bearer token): never anyone
 // else's activity, regardless of whether the caller separately holds the
 // `audit:read` permission. Aggregates across every tenant of the caller's
-// own organization where they have an account. Newest first. Events carry no
-// `metadata`: it can name other members (a role change's target, for example).
+// own organization where they have an account. Newest first. Events carry
+// their `metadata` as the audit feeds do: the client ip, but no user agent.
 //
 // Corresponds with GET /api/v1/me/activity (the `GetApiV1MeActivity` operationId).
 func (c *Client) GetApiV1MeActivity(ctx context.Context, params *GetApiV1MeActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13039,6 +13909,24 @@ func (c *Client) PostApiV1OrganizationsOrgIdPeriodicJobsKindRuns(ctx context.Con
 	return c.Client.Do(req)
 }
 
+// GetApiV1OrganizationsOrgIdRoles List organization roles
+//
+// Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+// Organization roles are built in. `licensed` is false for a role that needs the advanced RBAC entitlement this organization lacks.
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/roles (the `GetApiV1OrganizationsOrgIdRoles` operationId).
+func (c *Client) GetApiV1OrganizationsOrgIdRoles(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1OrganizationsOrgIdRolesRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiV1OrganizationsOrgIdSecurityBlockedArtifacts List blocked artifacts across an organization
 //
 // Requires `org_security:read` (owner and auditor organization roles). The tenant route's list across
@@ -13186,8 +14074,7 @@ func (c *Client) GetApiV1OrganizationsOrgIdSsoConnections(ctx context.Context, o
 // PostApiV1OrganizationsOrgIdSsoConnectionsWithBody Create an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13207,8 +14094,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsWithBody(ctx context.C
 // PostApiV1OrganizationsOrgIdSsoConnections Create an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13227,7 +14113,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnections(ctx context.Context, 
 
 // DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionId Delete an SSO connection
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its mapping rules go with it; members it provisioned keep their memberships, which then count as granted by hand.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its bindings go with it; members it provisioned keep their memberships, which then count as granted by hand.
 //
 // Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionId` operationId).
 func (c *Client) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13262,7 +14148,6 @@ func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx contex
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBody Update an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13282,7 +14167,6 @@ func (c *Client) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBody(
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId Update an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13299,16 +14183,35 @@ func (c *Client) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId(ctx cont
 	return c.Client.Do(req)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody Preview what a sign-in would receive
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings List a connection's tenant bindings
 //
-// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 bindings per connection: not paged.
+// Ordered by tenant name, then each tenant's explicit bindings by position (first match wins), its catch-all last.
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequest(c.Server, orgId, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBody Bind an attribute value to tenants and roles
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequestWithBody(c.Server, orgId, connectionId, contentType, body)
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequestWithBody(c.Server, orgId, connectionId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13319,16 +14222,17 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPre
 	return c.Client.Do(req)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview Preview what a sign-in would receive
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings Bind an attribute value to tenants and roles
 //
-// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequest(c.Server, orgId, connectionId, body)
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequest(c.Server, orgId, connectionId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13339,13 +14243,13 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPre
 	return c.Client.Do(req)
 }
 
-// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules List a connection's mapping rules
+// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId Delete a tenant binding
 //
-// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 rules per connection: not paged. Ordered by attribute, then value.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. The memberships the binding granted are removed at once; people who match another binding of the tenant get theirs at their next sign-in. A membership whose role was changed by hand, or that another connection also grants, is left alone.
 //
-// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest(c.Server, orgId, connectionId)
+// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+func (c *Client) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId(ctx context.Context, orgId string, connectionId string, bindingId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequest(c.Server, orgId, connectionId, bindingId)
 	if err != nil {
 		return nil, err
 	}
@@ -13356,16 +14260,17 @@ func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRule
 	return c.Client.Do(req)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBody Map an attribute value to tenants and roles
+// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBody Change a tenant binding
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequestWithBody(c.Server, orgId, connectionId, contentType, body)
+// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+func (c *Client) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBody(ctx context.Context, orgId string, connectionId string, bindingId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequestWithBody(c.Server, orgId, connectionId, bindingId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13376,16 +14281,17 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRul
 	return c.Client.Do(req)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules Map an attribute value to tenants and roles
+// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId Change a tenant binding
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest(c.Server, orgId, connectionId, body)
+// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+func (c *Client) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId(ctx context.Context, orgId string, connectionId string, bindingId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequest(c.Server, orgId, connectionId, bindingId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13396,13 +14302,148 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRul
 	return c.Client.Do(req)
 }
 
-// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId Delete a mapping rule
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules List a connection's organization role rules
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Members already provisioned by the rule lose that access at their next sign-in, when the connection's grants are reconciled; manually granted memberships are never touched.
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Only a connection from a self-hosted instance's config file has them (auth.mapping.org_roles); any other connection answers an empty list. Ordered by attribute, value, then role.
 //
-// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules/{rule_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId` operationId).
-func (c *Client) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId(ctx context.Context, orgId string, connectionId string, ruleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdRequest(c.Server, orgId, connectionId, ruleId)
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/org-role-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules` operationId).
+func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesRequest(c.Server, orgId, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks List a connection's pending account links
+//
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the live, unexpired links, newest first.
+// A new identity provider subject whose email names an existing user signs in as that user only through such a link: an email match alone never does.
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequest(c.Server, orgId, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBody Link an existing user to a connection
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequestWithBody(c.Server, orgId, connectionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks Link an existing user to a connection
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequest(c.Server, orgId, connectionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed List the accounts that have never signed in
+//
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the organization's accounts that have never signed in (no single sign-on identity on any connection, no GitHub identity), by email: an admin added them, and nobody has signed in as them yet.
+// A new identity provider subject with one of these emails signs in as the account only through a link (see the pending-links routes).
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+func (c *Client) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequest(c.Server, orgId, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBody Link every account that has never signed in
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBody(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequestWithBody(c.Server, orgId, connectionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed Link every account that has never signed in
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequest(c.Server, orgId, connectionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId Revoke a pending account link
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. A link already used, expired or revoked is not found.
+//
+// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/{link_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId` operationId).
+func (c *Client) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId(ctx context.Context, orgId string, connectionId string, linkId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdRequest(c.Server, orgId, connectionId, linkId)
 	if err != nil {
 		return nil, err
 	}
@@ -13451,6 +14492,46 @@ func (c *Client) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecr
 	return c.Client.Do(req)
 }
 
+// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBody Order a tenant's bindings
+//
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+func (c *Client) PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBody(ctx context.Context, orgId string, connectionId string, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequestWithBody(c.Server, orgId, connectionId, tenantId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder Order a tenant's bindings
+//
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+func (c *Client) PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder(ctx context.Context, orgId string, connectionId string, tenantId string, body PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequest(c.Server, orgId, connectionId, tenantId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiV1OrganizationsOrgIdTenants List an organization's tenants
 //
 // Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
@@ -13476,7 +14557,7 @@ func (c *Client) GetApiV1OrganizationsOrgIdTenants(ctx context.Context, orgId st
 // Creating an organization itself isn't self-serve.
 // The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13499,7 +14580,7 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenantsWithBody(ctx context.Context,
 // Creating an organization itself isn't self-serve.
 // The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13705,273 +14786,13 @@ func (c *Client) PostApiV1OrganizationsOrgIdTenantsTenantIdRestore(ctx context.C
 	return c.Client.Do(req)
 }
 
-// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBody Exchange a CI-issued identity token for a kurra token
+// GetApiV1OrganizationsOrgIdTenantsTenantIdRoles List a tenant's roles, from its organization
 //
-// No kurra credential required — that's the point. The presented token is verified
-// against the named provider's own issuer/audience/signature, matched against this
-// organization's configured trust policies (most-specific match wins; a policy whose
-// service principal is deleted never matches), and exchanged for a short-lived token
-// owned by the policy's service principal, holding exactly the policy's permissions and
-// registry scope. Like every token of that principal, it is bounded by the principal's
-// live role and stops working when the principal is disabled or deleted. The lifetime is
-// the organization's workload-identity token TTL. Refused (403, audited) when the
-// principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. A token that fails verification,
-// or matches no trust policy, is refused without an audit entry. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-// endpoint is rate limited per client address and per organization.
+// Every system role plus `tenant_id`'s own custom roles, as GET /tenants/{tenant_id}/roles answers. Requires the `org_tenants:read` permission on `org_id`; works from any tenant of the organization, or none.
 //
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityExchange Exchange a CI-issued identity token for a kurra token
-//
-// No kurra credential required — that's the point. The presented token is verified
-// against the named provider's own issuer/audience/signature, matched against this
-// organization's configured trust policies (most-specific match wins; a policy whose
-// service principal is deleted never matches), and exchanged for a short-lived token
-// owned by the policy's service principal, holding exactly the policy's permissions and
-// registry scope. Like every token of that principal, it is bounded by the principal's
-// live role and stops working when the principal is disabled or deleted. The lifetime is
-// the organization's workload-identity token TTL. Refused (403, audited) when the
-// principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. A token that fails verification,
-// or matches no trust policy, is refused without an audit entry. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-// endpoint is rate limited per client address and per organization.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityExchange(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequest(c.Server, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetApiV1OrganizationsOrgIdWorkloadIdentityProviders List the CI providers trust policies can name
-//
-// Requires the `workload_identity:read` permission on `org_id` and the workload_identity entitlement.
-// Only providers this server has registered are listed. Each carries its issuer, the audience
-// every token must be requested with, what each policy field means for it and an example.
-//
-// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/providers (the `GetApiV1OrganizationsOrgIdWorkloadIdentityProviders` operationId).
-func (c *Client) GetApiV1OrganizationsOrgIdWorkloadIdentityProviders(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersRequest(c.Server, orgId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies List an organization's CI workload-identity trust policies
-//
-// Requires the `workload_identity:read` permission on `org_id`, held by the owner and auditor organization roles.
-// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
-// `meta.total` (the filtered count) is always present. Each policy carries the names of its tenant, service principal and creator.
-//
-// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-func (c *Client) GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies(ctx context.Context, orgId string, params *GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequest(c.Server, orgId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBody Add a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in `tenant_id`, which must be the caller's current
-// tenant: an owner manages another tenant's policies by switching to it.
-// A matching workload gets a token owned by `service_principal_id` (a service principal
-// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-// registry permissions only, each held by the caller (403 permission_escalation
-// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-// `role` is no longer accepted (422).
-// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-// one's specificity score while still able to match overlapping claims is rejected.
-// Every refusal after the organization checks is audited as
-// `workload_identity.trust_policy.create_refused`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies Add a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in `tenant_id`, which must be the caller's current
-// tenant: an owner manages another tenant's policies by switching to it.
-// A matching workload gets a token owned by `service_principal_id` (a service principal
-// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-// registry permissions only, each held by the caller (403 permission_escalation
-// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-// `role` is no longer accepted (422).
-// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-// one's specificity score while still able to match overlapping claims is rejected.
-// Every refusal after the organization checks is audited as
-// `workload_identity.trust_policy.create_refused`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequest(c.Server, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBody Try claims against the trust policies
-//
-// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-// token: it runs the sample claims through the same matching an exchange uses and reports, per
-// policy of the provider, whether it matches and the first condition that fails, plus the
-// winning policy. Not audited.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest Try claims against the trust policies
-//
-// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-// token: it runs the sample claims through the same matching an exchange uses and reports, per
-// policy of the provider, whether it matches and the first condition that fails, plus the
-// winning policy. Not audited.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-func (c *Client) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequest(c.Server, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId Remove a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id`, held by the owner organization role.
-//
-// Corresponds with DELETE /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-func (c *Client) DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, orgId string, policyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequest(c.Server, orgId, policyId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBody Change a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in the policy's tenant, which must be the caller's current
-// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-// policy cannot change (422): delete it and add another. The same validation as on create
-// applies, and the scope fields (service principal, permissions, registry scope, registries)
-// are held to the escalation rules only when one of them changes. Audited as
-// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-func (c *Client) PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBody(ctx context.Context, orgId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody(c.Server, orgId, policyId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId Change a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in the policy's tenant, which must be the caller's current
-// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-// policy cannot change (422): delete it and add another. The same validation as on create
-// applies, and the scope fields (service principal, permissions, registry scope, registries)
-// are held to the escalation rules only when one of them changes. Audited as
-// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-func (c *Client) PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, orgId string, policyId string, body PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequest(c.Server, orgId, policyId, body)
+// Corresponds with GET /api/v1/organizations/{org_id}/tenants/{tenant_id}/roles (the `GetApiV1OrganizationsOrgIdTenantsTenantIdRoles` operationId).
+func (c *Client) GetApiV1OrganizationsOrgIdTenantsTenantIdRoles(ctx context.Context, orgId string, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1OrganizationsOrgIdTenantsTenantIdRolesRequest(c.Server, orgId, tenantId)
 	if err != nil {
 		return nil, err
 	}
@@ -14123,7 +14944,7 @@ func (c *Client) DeleteApiV1TenantsTenantIdArtifactsGovernance(ctx context.Conte
 //
 // Requires the `governance:read` permission on `tenant_id` (held by the `admin`, `security_manager` and `auditor` roles).
 // With no query parameters, every override is returned (the original behaviour); `meta` is always present (total, batch) and `has_more` is false.
-// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
+// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated; covers the ecosystem's mirrors' packages and those published to its hosted registries), hosted (true or false narrows to one of the two; alone it covers every ecosystem), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
 // sort is set_at (default) or name; dir (alias order) is asc or desc (default desc). Rows are only truncated when limit or cursor is given: limit (default 50 once paging, max 200) with the opaque cursor from meta.next_cursor. meta.total counts every row matching the filters, so limit=1&decision=block is a cheap count.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/artifacts/governance (the `GetApiV1TenantsTenantIdArtifactsGovernance` operationId).
@@ -14234,7 +15055,7 @@ func (c *Client) GetApiV1TenantsTenantIdArtifactsLookup(ctx context.Context, ten
 
 // GetApiV1TenantsTenantIdArtifactsProvenance List a tenant's recorded provenance statements
 //
-// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name.
+// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name. An ecosystem covers its mirrors' packages and those published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every ecosystem.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/artifacts/provenance (the `GetApiV1TenantsTenantIdArtifactsProvenance` operationId).
 func (c *Client) GetApiV1TenantsTenantIdArtifactsProvenance(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdArtifactsProvenanceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14556,6 +15377,104 @@ func (c *Client) GetApiV1TenantsTenantIdEverHosted(ctx context.Context, tenantId
 	return c.Client.Do(req)
 }
 
+// GetApiV1TenantsTenantIdImageAdvisories Get a mirrored image's advisory evaluation
+//
+// Requires the `sbom:read` permission on `tenant_id`. The packages an image's SBOM lists, checked
+// against OSV advisories in the background after the image is cached. state not_evaluated (with
+// a reason) means nothing is known yet, never that the image is clean; stale means the advisory
+// data changed since and a new evaluation is queued. Packages that cannot be checked are listed
+// in unevaluated, by reason. blocks marks the vulnerabilities that refuse a later pull in block mode.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories (the `GetApiV1TenantsTenantIdImageAdvisories` operationId).
+func (c *Client) GetApiV1TenantsTenantIdImageAdvisories(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdImageAdvisoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdImageAdvisoriesRequest(c.Server, tenantId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1TenantsTenantIdImageAdvisoriesExceptions List a tenant's image advisory exceptions
+//
+// Requires the `governance:read` permission on `tenant_id`. Expired exceptions are listed too;
+// they no longer let anything through.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `GetApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+func (c *Client) GetApiV1TenantsTenantIdImageAdvisoriesExceptions(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdImageAdvisoriesExceptionsRequest(c.Server, tenantId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBody Let a vulnerability through image advisory blocking
+//
+// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+// package or only component (a purl without its version). reason is required.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+func (c *Client) PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequestWithBody(c.Server, tenantId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdImageAdvisoriesExceptions Let a vulnerability through image advisory blocking
+//
+// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+// package or only component (a purl without its version). reason is required.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+func (c *Client) PostApiV1TenantsTenantIdImageAdvisoriesExceptions(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequest(c.Server, tenantId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId Remove an image advisory exception
+//
+// Requires the `governance:write` permission on `tenant_id`.
+//
+// Corresponds with DELETE /api/v1/tenants/{tenant_id}/image-advisories/exceptions/{exception_id} (the `DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId` operationId).
+func (c *Client) DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId(ctx context.Context, tenantId string, exceptionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdRequest(c.Server, tenantId, exceptionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiV1TenantsTenantIdInvites List pending GitHub invites
 //
 // Requires the `users:read` permission on `tenant_id`. Live (not yet accepted) invites
@@ -14723,6 +15642,23 @@ func (c *Client) PutApiV1TenantsTenantIdLicensePolicy(ctx context.Context, tenan
 	return c.Client.Do(req)
 }
 
+// GetApiV1TenantsTenantIdOciImagesBuildInfo Get a mirrored image's build info
+//
+// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's build info: the base image, source and revision annotations of one platform image pulled through a Docker mirror, and what its BuildKit SLSA provenance says (builder, source, the images the build pulled in, the Dockerfile). One entry per mirror the image was pulled through, leaving out any the caller may not reach. The upstream reports all of it and none of it is verified. Empty (not 404) for an image no Docker mirror has recorded.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/oci-images/build-info (the `GetApiV1TenantsTenantIdOciImagesBuildInfo` operationId).
+func (c *Client) GetApiV1TenantsTenantIdOciImagesBuildInfo(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdOciImagesBuildInfoParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdOciImagesBuildInfoRequest(c.Server, tenantId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiV1TenantsTenantIdOciImagesChartMetadata Get one Helm chart's Chart.yaml-derived metadata
 //
 // Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Chart metadata card: chart/app version, description, dependencies, and maintainers, extracted from the chart config blob's own JSON body, recorded the first time kurra downloaded that config blob from upstream. found is false (not 404) for a config digest kurra has never downloaded, downloaded before this was recorded, or that isn't a Helm chart config at all.
@@ -14742,7 +15678,7 @@ func (c *Client) GetApiV1TenantsTenantIdOciImagesChartMetadata(ctx context.Conte
 
 // GetApiV1TenantsTenantIdOciImagesHistory Get one image config's build history
 //
-// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream. Empty (not 404) for a config digest kurra has never downloaded, or downloaded before this was recorded.
+// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream, or read back from the tenant's cache the first time it is asked for. Empty (not 404) for a config digest this tenant has not cached.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/oci-images/history (the `GetApiV1TenantsTenantIdOciImagesHistory` operationId).
 func (c *Client) GetApiV1TenantsTenantIdOciImagesHistory(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdOciImagesHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14965,9 +15901,9 @@ func (c *Client) PatchApiV1TenantsTenantIdRegistriesRegistryId(ctx context.Conte
 	return c.Client.Do(req)
 }
 
-// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Remove a mirror registry IP allowlist entry
+// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Remove a registry client IP allowlist entry
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(ctx context.Context, tenantId string, registryId string, params *DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14982,9 +15918,9 @@ func (c *Client) DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(c
 	return c.Client.Do(req)
 }
 
-// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist List a mirror registry's IP allowlist entries
+// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist List a registry's client IP allowlist entries
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -14999,9 +15935,9 @@ func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist(ctx 
 	return c.Client.Do(req)
 }
 
-// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBody Add a mirror registry IP allowlist entry
+// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBody Add a registry client IP allowlist entry
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15018,9 +15954,9 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWith
 	return c.Client.Do(req)
 }
 
-// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Add a mirror registry IP allowlist entry
+// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist Add a registry client IP allowlist entry
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18466,8 +19402,10 @@ func (c *Client) PutApiV1TenantsTenantIdRolesRoleId(ctx context.Context, tenantI
 // GetApiV1TenantsTenantIdSbom Get an artifact's SBOM status
 //
 // Requires the `sbom:read` permission on `tenant_id`. digest is a manifest digest (docker or
-// helm only). status "not_available" (a 200, not a 404) means generation was never
-// triggered for this artifact at all.
+// helm), whose SBOM kurra generates in CycloneDX, or a homebrew bottle's digest, whose SBOM
+// is the SPDX one the bottle embeds. status "not_available" (a 200, not a 404) means generation
+// was never triggered for this artifact at all; "absent" means the bottle has no SBOM kurra can
+// read, with the reason in error.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/sbom (the `GetApiV1TenantsTenantIdSbom` operationId).
 func (c *Client) GetApiV1TenantsTenantIdSbom(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSbomParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18501,11 +19439,12 @@ func (c *Client) GetApiV1TenantsTenantIdSbomDownload(ctx context.Context, tenant
 	return c.Client.Do(req)
 }
 
-// PostApiV1TenantsTenantIdSbomRetry Retry a failed SBOM generation
+// PostApiV1TenantsTenantIdSbomRetry Generate an SBOM again
 //
 // Requires the `security_manager` role (or the `admin` role) on `tenant_id`.
-// Re-triggers generation for a document currently in status "failed": a no-op
-// (still 200) for any other status, so it's always safe to call.
+// Resets the document to "pending" and generates it again: retries a failed
+// generation, or regenerates a ready one. A generation already queued or running
+// is not started twice.
 //
 // Corresponds with POST /api/v1/tenants/{tenant_id}/sbom/retry (the `PostApiV1TenantsTenantIdSbomRetry` operationId).
 func (c *Client) PostApiV1TenantsTenantIdSbomRetry(ctx context.Context, tenantId string, params *PostApiV1TenantsTenantIdSbomRetryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18528,6 +19467,23 @@ func (c *Client) PostApiV1TenantsTenantIdSbomRetry(ctx context.Context, tenantId
 // Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories (the `GetApiV1TenantsTenantIdSecurityAdvisories` operationId).
 func (c *Client) GetApiV1TenantsTenantIdSecurityAdvisories(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiV1TenantsTenantIdSecurityAdvisoriesRequest(c.Server, tenantId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1TenantsTenantIdSecurityAdvisoriesRow Get every advisory of one row of this tenant's security advisories
+//
+// Requires the `governance:read` permission on `tenant_id`, like the list. The list carries at most the ten most severe advisories per row; this returns them all, most severe first, with the same fields and EPSS and KEV readings. The row is a version this tenant has cached (ecosystem, name, version), or a mirrored image (ecosystem docker, version its manifest digest). A version the tenant has not cached, or with nothing on file, is a 404.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories/row (the `GetApiV1TenantsTenantIdSecurityAdvisoriesRow` operationId).
+func (c *Client) GetApiV1TenantsTenantIdSecurityAdvisoriesRow(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdSecurityAdvisoriesRowRequest(c.Server, tenantId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -18562,7 +19518,9 @@ func (c *Client) GetApiV1TenantsTenantIdSecurityAdvisoryVerdicts(ctx context.Con
 // Requires `governance:read`. Every artifact a gate blocked for this tenant (manual governance, advisory
 // checks, license policy, typosquat reputation, minimum release age), including ones never cached because
 // the block stopped the first pull. Newest first. status, gate and ecosystem each accept a comma-separated
-// or repeated list; an unknown status or gate is a 422. block_count counts refused downloads.
+// or repeated list; an unknown status or gate is a 422. An ecosystem covers its mirrors' packages and those
+// published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every
+// ecosystem. block_count counts refused downloads.
 //
 // Corresponds with GET /api/v1/tenants/{tenant_id}/security/blocked-artifacts (the `GetApiV1TenantsTenantIdSecurityBlockedArtifacts` operationId).
 func (c *Client) GetApiV1TenantsTenantIdSecurityBlockedArtifacts(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityBlockedArtifactsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19014,6 +19972,27 @@ func (c *Client) PutApiV1TenantsTenantIdShadowOverrides(ctx context.Context, ten
 	return c.Client.Do(req)
 }
 
+// GetApiV1TenantsTenantIdSigningKeys List a tenant's signing keys
+//
+// Requires the `registries:admin` permission on `tenant_id`. Each entry is one public key
+// (a key type and fingerprint) with every active registry it is registered on, so a key reused
+// across registries is listed once. Revoked registrations stay listed with `revoked_at` set,
+// and the key of a removed registry is left out. Revoke a key on a registry with the registry's
+// signing-key revoke endpoint, using that registry's `key_id`.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/signing-keys (the `GetApiV1TenantsTenantIdSigningKeys` operationId).
+func (c *Client) GetApiV1TenantsTenantIdSigningKeys(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdSigningKeysRequest(c.Server, tenantId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiV1TenantsTenantIdUpstreamCredentials List upstream credentials
 //
 // Requires the `credentials:read` permission on `tenant_id`. Secrets are never included.
@@ -19042,6 +20021,10 @@ func (c *Client) GetApiV1TenantsTenantIdUpstreamCredentials(ctx context.Context,
 // write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 // required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 // credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+// lowers what kurra sends; the deployment's own upstream limits still apply.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19064,6 +20047,10 @@ func (c *Client) PostApiV1TenantsTenantIdUpstreamCredentialsWithBody(ctx context
 // write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 // required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 // credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+// lowers what kurra sends; the deployment's own upstream limits still apply.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19126,7 +20113,9 @@ func (c *Client) GetApiV1TenantsTenantIdUpstreamCredentialsUpstreamCredentialId(
 // next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 // may be sent to: removing entries needs nothing more, but adding or replacing one requires
 // `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-// in any state would be left outside the new list.
+// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+// the credential applies the change on its next upstream call.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19151,7 +20140,9 @@ func (c *Client) PatchApiV1TenantsTenantIdUpstreamCredentialsUpstreamCredentialI
 // next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 // may be sent to: removing entries needs nothing more, but adding or replacing one requires
 // `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-// in any state would be left outside the new list.
+// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+// the credential applies the change on its next upstream call.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19458,6 +20449,286 @@ func (c *Client) GetApiV1TenantsTenantIdUsersUserIdSessions(ctx context.Context,
 // Corresponds with DELETE /api/v1/tenants/{tenant_id}/users/{user_id}/sessions/{session_id} (the `DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionId` operationId).
 func (c *Client) DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionId(ctx context.Context, tenantId string, userId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdRequest(c.Server, tenantId, userId, sessionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBody Exchange a CI-issued identity token for a kurra token
+//
+// No kurra credential required — that's the point. The presented token is verified
+// against the named provider's own issuer/audience/signature, matched against this
+// tenant's trust policies only (most-specific match wins; a policy whose
+// service principal is deleted never matches), and exchanged for a short-lived token
+// owned by the policy's service principal, holding exactly the policy's permissions and
+// registry scope. Like every token of that principal, it is bounded by the principal's
+// live role and stops working when the principal is disabled or deleted. The lifetime is
+// the organization's workload-identity token TTL. Refused (403, audited) when the
+// principal is disabled or deleted, its role no longer grants a permission of the policy,
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+func (c *Client) PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequestWithBody(c.Server, tenantId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityExchange Exchange a CI-issued identity token for a kurra token
+//
+// No kurra credential required — that's the point. The presented token is verified
+// against the named provider's own issuer/audience/signature, matched against this
+// tenant's trust policies only (most-specific match wins; a policy whose
+// service principal is deleted never matches), and exchanged for a short-lived token
+// owned by the policy's service principal, holding exactly the policy's permissions and
+// registry scope. Like every token of that principal, it is bounded by the principal's
+// live role and stops working when the principal is disabled or deleted. The lifetime is
+// the organization's workload-identity token TTL. Refused (403, audited) when the
+// principal is disabled or deleted, its role no longer grants a permission of the policy,
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+func (c *Client) PostApiV1TenantsTenantIdWorkloadIdentityExchange(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequest(c.Server, tenantId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1TenantsTenantIdWorkloadIdentityProviders List the CI providers a tenant's trust policies can name
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+// current tenant, and the workload_identity entitlement. Only providers this server has
+// registered are listed. Each carries its issuer, the audience every token must be requested
+// with, what each policy field means for it and an example.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/providers (the `GetApiV1TenantsTenantIdWorkloadIdentityProviders` operationId).
+func (c *Client) GetApiV1TenantsTenantIdWorkloadIdentityProviders(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdWorkloadIdentityProvidersRequest(c.Server, tenantId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies List a tenant's CI workload-identity trust policies
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's current
+// tenant (held by the admin, security_manager and auditor tenant roles).
+// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
+// `meta.total` (the filtered count) is always present. Each policy carries the names of its service principal and creator.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+func (c *Client) GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequest(c.Server, tenantId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBody Add a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+// A matching workload gets a token owned by `service_principal_id` (a service principal
+// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+// registry permissions only, each held by the caller (403 permission_escalation
+// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+// `role` is no longer accepted (422).
+// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+// one's specificity score while still able to match overlapping claims is rejected, whichever
+// tenant of the organization holds it: an exchange matches across the organization.
+// Every refusal after the tenant checks is audited as
+// `workload_identity.trust_policy.create_refused`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+func (c *Client) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequestWithBody(c.Server, tenantId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies Add a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+// A matching workload gets a token owned by `service_principal_id` (a service principal
+// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+// registry permissions only, each held by the caller (403 permission_escalation
+// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+// `role` is no longer accepted (422).
+// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+// one's specificity score while still able to match overlapping claims is rejected, whichever
+// tenant of the organization holds it: an exchange matches across the organization.
+// Every refusal after the tenant checks is audited as
+// `workload_identity.trust_policy.create_refused`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+func (c *Client) PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequest(c.Server, tenantId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBody Try claims against a tenant's trust policies
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+// matches and the first condition that fails, plus the winning policy. Not audited.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+func (c *Client) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBody(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequestWithBody(c.Server, tenantId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest Try claims against a tenant's trust policies
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+// matches and the first condition that fails, plus the winning policy. Not audited.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+func (c *Client) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequest(c.Server, tenantId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId Remove a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` permission in `tenant_id`, which must be the caller's
+// current tenant (held by the admin tenant role). Another tenant's policy is not found.
+//
+// Corresponds with DELETE /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+func (c *Client) DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, tenantId string, policyId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequest(c.Server, tenantId, policyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBody Change a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+// A key present is set, an absent key is left as it is. The provider of a policy cannot
+// change (422): delete it and add another. The same validation as on create
+// applies, and the scope fields (service principal, permissions, registry scope, registries)
+// are held to the escalation rules only when one of them changes. Audited as
+// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+func (c *Client) PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBody(ctx context.Context, tenantId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody(c.Server, tenantId, policyId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId Change a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+// A key present is set, an absent key is left as it is. The provider of a policy cannot
+// change (422): delete it and add another. The same validation as on create
+// applies, and the scope fields (service principal, permissions, registry scope, registries)
+// are held to the escalation rules only when one of them changes. Audited as
+// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+func (c *Client) PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId(ctx context.Context, tenantId string, policyId string, body PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequest(c.Server, tenantId, policyId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20000,6 +21271,66 @@ func (c *Client) GetHelmSlugIndexYaml(ctx context.Context, slug string, reqEdito
 	return c.Client.Do(req)
 }
 
+// GetHomebrewApiFile Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+//
+// Corresponds with GET /homebrew/api/{file} (the `GetHomebrewApiFile` operationId).
+func (c *Client) GetHomebrewApiFile(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHomebrewApiFileRequest(c.Server, file)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadHomebrewApiFile Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+//
+// Corresponds with HEAD /homebrew/api/{file} (the `HeadHomebrewApiFile` operationId).
+func (c *Client) HeadHomebrewApiFile(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadHomebrewApiFileRequest(c.Server, file)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHomebrewSlugV2Path Homebrew bottle mirror (OCI distribution subset)
+//
+// Corresponds with GET /homebrew/{slug}/v2/{path} (the `GetHomebrewSlugV2Path` operationId).
+func (c *Client) GetHomebrewSlugV2Path(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHomebrewSlugV2PathRequest(c.Server, slug, path)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadHomebrewSlugV2Path Homebrew bottle mirror (OCI distribution subset)
+//
+// Corresponds with HEAD /homebrew/{slug}/v2/{path} (the `HeadHomebrewSlugV2Path` operationId).
+func (c *Client) HeadHomebrewSlugV2Path(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadHomebrewSlugV2PathRequest(c.Server, slug, path)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetMavenSlugPath Maven 2 repository protocol
 //
 // path captures the whole remaining Maven 2 layout path
@@ -20044,7 +21375,15 @@ func (c *Client) GetMavenSlugPath(ctx context.Context, slug string, path string,
 //
 // On a hosted registry the same headers as GET (Content-Length, Content-Type,
 // ETag, Last-Modified, Accept-Ranges and the x-checksum headers) without the body,
-// and 304 for matching validators. A mirror answers 404.
+// and 304 for matching validators. On a mirror the same status and refusals as GET,
+// after the same checks. A cached file is answered from storage with the headers
+// GET sends (Content-Length, Last-Modified, Accept-Ranges); a file not cached is
+// answered from a HEAD to the upstream, with its Content-Length, and nothing is
+// downloaded or cached. A 404 or 410 from the upstream is answered as it is. When
+// the upstream does not answer HEAD, or a signature or attestation policy that
+// judges the file's bytes is in force, the file is fetched and cached as GET would.
+// maven-metadata.xml, its checksums and `.meta/` files are answered from the same
+// live, in-memory copy GET serves.
 //
 // Corresponds with HEAD /maven/{slug}/{path} (the `HeadMavenSlugPath` operationId).
 func (c *Client) HeadMavenSlugPath(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -23838,6 +25177,40 @@ func NewPostApiV1OrganizationsOrgIdPeriodicJobsKindRunsRequest(server string, or
 	return req, nil
 }
 
+// NewGetApiV1OrganizationsOrgIdRolesRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdRoles method
+func NewGetApiV1OrganizationsOrgIdRolesRequest(server string, orgId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/roles", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiV1OrganizationsOrgIdSecurityBlockedArtifactsRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdSecurityBlockedArtifacts method
 func NewGetApiV1OrganizationsOrgIdSecurityBlockedArtifactsRequest(server string, orgId string, params *GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsParams) (*http.Request, error) {
 	var err error
@@ -23912,6 +25285,18 @@ func NewGetApiV1OrganizationsOrgIdSecurityBlockedArtifactsRequest(server string,
 		if params.Ecosystem != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ecosystem", *params.Ecosystem, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -24316,19 +25701,8 @@ func NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRequestWithBody(se
 	return req, nil
 }
 
-// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequest calls the generic PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview builder with application/json body
-func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequest(server string, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequestWithBody(server, orgId, connectionId, "application/json", bodyReader)
-}
-
-// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview method, with any body, and a specified content type
-func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewRequestWithBody(server string, orgId string, connectionId string, contentType string, body io.Reader) (*http.Request, error) {
+// NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings method
+func NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequest(server string, orgId string, connectionId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -24350,50 +25724,7 @@ func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewReque
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/mapping-preview", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules method
-func NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest(server string, orgId string, connectionId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/mapping-rules", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/bindings", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -24411,19 +25742,19 @@ func NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest(
 	return req, nil
 }
 
-// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest calls the generic PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules builder with application/json body
-func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest(server string, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody) (*http.Request, error) {
+// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequest calls the generic PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings builder with application/json body
+func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequest(server string, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequestWithBody(server, orgId, connectionId, "application/json", bodyReader)
+	return NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequestWithBody(server, orgId, connectionId, "application/json", bodyReader)
 }
 
-// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules method, with any body, and a specified content type
-func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequestWithBody(server string, orgId string, connectionId string, contentType string, body io.Reader) (*http.Request, error) {
+// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings method, with any body, and a specified content type
+func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsRequestWithBody(server string, orgId string, connectionId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -24445,7 +25776,7 @@ func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/mapping-rules", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/bindings", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -24465,8 +25796,8 @@ func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRequest
 	return req, nil
 }
 
-// NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdRequest constructs an http.Request for the DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId method
-func NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdRequest(server string, orgId string, connectionId string, ruleId string) (*http.Request, error) {
+// NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequest constructs an http.Request for the DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId method
+func NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequest(server string, orgId string, connectionId string, bindingId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -24485,7 +25816,7 @@ func NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleI
 
 	var pathParam2 string
 
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "rule_id", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "binding_id", bindingId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -24495,7 +25826,347 @@ func NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleI
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/mapping-rules/%s", pathParam0, pathParam1, pathParam2)
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/bindings/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequest calls the generic PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId builder with application/json body
+func NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequest(server string, orgId string, connectionId string, bindingId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequestWithBody(server, orgId, connectionId, bindingId, "application/json", bodyReader)
+}
+
+// NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequestWithBody constructs an http.Request for the PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId method, with any body, and a specified content type
+func NewPatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdRequestWithBody(server string, orgId string, connectionId string, bindingId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "binding_id", bindingId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/bindings/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules method
+func NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesRequest(server string, orgId string, connectionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/org-role-rules", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks method
+func NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequest(server string, orgId string, connectionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/pending-links", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequest calls the generic PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks builder with application/json body
+func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequest(server string, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequestWithBody(server, orgId, connectionId, "application/json", bodyReader)
+}
+
+// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks method, with any body, and a specified content type
+func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksRequestWithBody(server string, orgId string, connectionId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/pending-links", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed method
+func NewGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequest(server string, orgId string, connectionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/pending-links/unclaimed", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequest calls the generic PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed builder with application/json body
+func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequest(server string, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequestWithBody(server, orgId, connectionId, "application/json", bodyReader)
+}
+
+// NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed method, with any body, and a specified content type
+func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedRequestWithBody(server string, orgId string, connectionId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/pending-links/unclaimed", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdRequest constructs an http.Request for the DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId method
+func NewDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdRequest(server string, orgId string, connectionId string, linkId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "link_id", linkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/pending-links/%s", pathParam0, pathParam1, pathParam2)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -24558,6 +26229,67 @@ func NewPostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretRequest
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequest calls the generic PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder builder with application/json body
+func NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequest(server string, orgId string, connectionId string, tenantId string, body PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequestWithBody(server, orgId, connectionId, tenantId, "application/json", bodyReader)
+}
+
+// NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequestWithBody constructs an http.Request for the PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder method, with any body, and a specified content type
+func NewPutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderRequestWithBody(server string, orgId string, connectionId string, tenantId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/sso-connections/%s/tenants/%s/binding-order", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -25016,19 +26748,8 @@ func NewPostApiV1OrganizationsOrgIdTenantsTenantIdRestoreRequestWithBody(server 
 	return req, nil
 }
 
-// NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequest calls the generic PostApiV1OrganizationsOrgIdWorkloadIdentityExchange builder with application/json body
-func NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequest(server string, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdWorkloadIdentityExchange method, with any body, and a specified content type
-func NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
+// NewGetApiV1OrganizationsOrgIdTenantsTenantIdRolesRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdTenantsTenantIdRoles method
+func NewGetApiV1OrganizationsOrgIdTenantsTenantIdRolesRequest(server string, orgId string, tenantId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -25038,38 +26759,9 @@ func NewPostApiV1OrganizationsOrgIdWorkloadIdentityExchangeRequestWithBody(serve
 		return nil, err
 	}
 
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
+	var pathParam1 string
 
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/exchange", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdWorkloadIdentityProviders method
-func NewGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersRequest(server string, orgId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -25079,7 +26771,7 @@ func NewGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersRequest(server string
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/providers", pathParam0)
+	operationPath := fmt.Sprintf("/api/v1/organizations/%s/tenants/%s/roles", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -25093,304 +26785,6 @@ func NewGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersRequest(server string
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewGetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequest constructs an http.Request for the GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies method
-func NewGetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequest(server string, orgId string, params *GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/trust-policies", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Provider != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", *params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TenantId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant_id", *params.TenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Q != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequest calls the generic PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies builder with application/json body
-func NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequest(server string, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies method, with any body, and a specified content type
-func NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/trust-policies", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequest calls the generic PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest builder with application/json body
-func NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequest(server string, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequestWithBody constructs an http.Request for the PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest method, with any body, and a specified content type
-func NewPostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/trust-policies/test", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequest constructs an http.Request for the DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId method
-func NewDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequest(server string, orgId string, policyId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "policy_id", policyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/trust-policies/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequest calls the generic PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId builder with application/json body
-func NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequest(server string, orgId string, policyId string, body PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody(server, orgId, policyId, "application/json", bodyReader)
-}
-
-// NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody constructs an http.Request for the PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId method, with any body, and a specified content type
-func NewPatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody(server string, orgId string, policyId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "policy_id", policyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/v1/organizations/%s/workload-identity/trust-policies/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -25971,6 +27365,18 @@ func NewGetApiV1TenantsTenantIdArtifactsDownloadRequest(server string, tenantId 
 
 		}
 
+		if params.Stream != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "stream", *params.Stream, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -26026,6 +27432,18 @@ func NewDeleteApiV1TenantsTenantIdArtifactsGovernanceRequest(server string, tena
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -26124,6 +27542,18 @@ func NewGetApiV1TenantsTenantIdArtifactsGovernanceRequest(server string, tenantI
 		if params.Ecosystem != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ecosystem", *params.Ecosystem, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -26460,6 +27890,18 @@ func NewGetApiV1TenantsTenantIdArtifactsProvenanceRequest(server string, tenantI
 		if params.Ecosystem != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ecosystem", *params.Ecosystem, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -27252,6 +28694,193 @@ func NewGetApiV1TenantsTenantIdEverHostedRequest(server string, tenantId string,
 	return req, nil
 }
 
+// NewGetApiV1TenantsTenantIdImageAdvisoriesRequest constructs an http.Request for the GetApiV1TenantsTenantIdImageAdvisories method
+func NewGetApiV1TenantsTenantIdImageAdvisoriesRequest(server string, tenantId string, params *GetApiV1TenantsTenantIdImageAdvisoriesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/image-advisories", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "digest", params.Digest, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiV1TenantsTenantIdImageAdvisoriesExceptionsRequest constructs an http.Request for the GetApiV1TenantsTenantIdImageAdvisoriesExceptions method
+func NewGetApiV1TenantsTenantIdImageAdvisoriesExceptionsRequest(server string, tenantId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/image-advisories/exceptions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequest calls the generic PostApiV1TenantsTenantIdImageAdvisoriesExceptions builder with application/json body
+func NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequest(server string, tenantId string, body PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequestWithBody(server, tenantId, "application/json", bodyReader)
+}
+
+// NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequestWithBody constructs an http.Request for the PostApiV1TenantsTenantIdImageAdvisoriesExceptions method, with any body, and a specified content type
+func NewPostApiV1TenantsTenantIdImageAdvisoriesExceptionsRequestWithBody(server string, tenantId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/image-advisories/exceptions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdRequest constructs an http.Request for the DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId method
+func NewDeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdRequest(server string, tenantId string, exceptionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "exception_id", exceptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/image-advisories/exceptions/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiV1TenantsTenantIdInvitesRequest constructs an http.Request for the GetApiV1TenantsTenantIdInvites method
 func NewGetApiV1TenantsTenantIdInvitesRequest(server string, tenantId string) (*http.Request, error) {
 	var err error
@@ -27489,6 +29118,83 @@ func NewPutApiV1TenantsTenantIdLicensePolicyRequestWithBody(server string, tenan
 	return req, nil
 }
 
+// NewGetApiV1TenantsTenantIdOciImagesBuildInfoRequest constructs an http.Request for the GetApiV1TenantsTenantIdOciImagesBuildInfo method
+func NewGetApiV1TenantsTenantIdOciImagesBuildInfoRequest(server string, tenantId string, params *GetApiV1TenantsTenantIdOciImagesBuildInfoParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/oci-images/build-info", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "digest", params.Digest, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.RegistryId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registry_id", *params.RegistryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiV1TenantsTenantIdOciImagesChartMetadataRequest constructs an http.Request for the GetApiV1TenantsTenantIdOciImagesChartMetadata method
 func NewGetApiV1TenantsTenantIdOciImagesChartMetadataRequest(server string, tenantId string, params *GetApiV1TenantsTenantIdOciImagesChartMetadataParams) (*http.Request, error) {
 	var err error
@@ -27530,6 +29236,18 @@ func NewGetApiV1TenantsTenantIdOciImagesChartMetadataRequest(server string, tena
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -27605,6 +29323,18 @@ func NewGetApiV1TenantsTenantIdOciImagesHistoryRequest(server string, tenantId s
 			}
 		}
 
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -27678,6 +29408,18 @@ func NewGetApiV1TenantsTenantIdOciImagesManifestRequest(server string, tenantId 
 			}
 		}
 
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -27749,6 +29491,18 @@ func NewGetApiV1TenantsTenantIdOciImagesTagsRequest(server string, tenantId stri
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -33494,6 +35248,18 @@ func NewGetApiV1TenantsTenantIdSbomRequest(server string, tenantId string, param
 			}
 		}
 
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -33567,6 +35333,18 @@ func NewGetApiV1TenantsTenantIdSbomDownloadRequest(server string, tenantId strin
 			}
 		}
 
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
@@ -33638,6 +35416,18 @@ func NewPostApiV1TenantsTenantIdSbomRetryRequest(server string, tenantId string,
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -33779,6 +35569,79 @@ func NewGetApiV1TenantsTenantIdSecurityAdvisoriesRequest(server string, tenantId
 	return req, nil
 }
 
+// NewGetApiV1TenantsTenantIdSecurityAdvisoriesRowRequest constructs an http.Request for the GetApiV1TenantsTenantIdSecurityAdvisoriesRow method
+func NewGetApiV1TenantsTenantIdSecurityAdvisoriesRowRequest(server string, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/security/advisories/row", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ecosystem", params.Ecosystem, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "version", params.Version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiV1TenantsTenantIdSecurityAdvisoryVerdictsRequest constructs an http.Request for the GetApiV1TenantsTenantIdSecurityAdvisoryVerdicts method
 func NewGetApiV1TenantsTenantIdSecurityAdvisoryVerdictsRequest(server string, tenantId string) (*http.Request, error) {
 	var err error
@@ -33875,6 +35738,18 @@ func NewGetApiV1TenantsTenantIdSecurityBlockedArtifactsRequest(server string, te
 		if params.Ecosystem != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ecosystem", *params.Ecosystem, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Hosted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hosted", *params.Hosted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -34769,6 +36644,40 @@ func NewPutApiV1TenantsTenantIdShadowOverridesRequestWithBody(server string, ten
 	return req, nil
 }
 
+// NewGetApiV1TenantsTenantIdSigningKeysRequest constructs an http.Request for the GetApiV1TenantsTenantIdSigningKeys method
+func NewGetApiV1TenantsTenantIdSigningKeysRequest(server string, tenantId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/signing-keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiV1TenantsTenantIdUpstreamCredentialsRequest constructs an http.Request for the GetApiV1TenantsTenantIdUpstreamCredentials method
 func NewGetApiV1TenantsTenantIdUpstreamCredentialsRequest(server string, tenantId string, params *GetApiV1TenantsTenantIdUpstreamCredentialsParams) (*http.Request, error) {
 	var err error
@@ -35538,6 +37447,373 @@ func NewDeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdRequest(server str
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequest calls the generic PostApiV1TenantsTenantIdWorkloadIdentityExchange builder with application/json body
+func NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequest(server string, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequestWithBody(server, tenantId, "application/json", bodyReader)
+}
+
+// NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequestWithBody constructs an http.Request for the PostApiV1TenantsTenantIdWorkloadIdentityExchange method, with any body, and a specified content type
+func NewPostApiV1TenantsTenantIdWorkloadIdentityExchangeRequestWithBody(server string, tenantId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/exchange", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiV1TenantsTenantIdWorkloadIdentityProvidersRequest constructs an http.Request for the GetApiV1TenantsTenantIdWorkloadIdentityProviders method
+func NewGetApiV1TenantsTenantIdWorkloadIdentityProvidersRequest(server string, tenantId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/providers", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequest constructs an http.Request for the GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies method
+func NewGetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequest(server string, tenantId string, params *GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/trust-policies", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Provider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", *params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequest calls the generic PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies builder with application/json body
+func NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequest(server string, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequestWithBody(server, tenantId, "application/json", bodyReader)
+}
+
+// NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequestWithBody constructs an http.Request for the PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies method, with any body, and a specified content type
+func NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesRequestWithBody(server string, tenantId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/trust-policies", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequest calls the generic PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest builder with application/json body
+func NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequest(server string, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequestWithBody(server, tenantId, "application/json", bodyReader)
+}
+
+// NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequestWithBody constructs an http.Request for the PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest method, with any body, and a specified content type
+func NewPostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestRequestWithBody(server string, tenantId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/trust-policies/test", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequest constructs an http.Request for the DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId method
+func NewDeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequest(server string, tenantId string, policyId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "policy_id", policyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/trust-policies/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequest calls the generic PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId builder with application/json body
+func NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequest(server string, tenantId string, policyId string, body PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody(server, tenantId, policyId, "application/json", bodyReader)
+}
+
+// NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody constructs an http.Request for the PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId method, with any body, and a specified content type
+func NewPatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdRequestWithBody(server string, tenantId string, policyId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "policy_id", policyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/workload-identity/trust-policies/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -36356,6 +38632,156 @@ func NewGetHelmSlugIndexYamlRequest(server string, slug string) (*http.Request, 
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHomebrewApiFileRequest constructs an http.Request for the GetHomebrewApiFile method
+func NewGetHomebrewApiFileRequest(server string, file string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "file", file, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/homebrew/api/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadHomebrewApiFileRequest constructs an http.Request for the HeadHomebrewApiFile method
+func NewHeadHomebrewApiFileRequest(server string, file string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "file", file, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/homebrew/api/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHomebrewSlugV2PathRequest constructs an http.Request for the GetHomebrewSlugV2Path method
+func NewGetHomebrewSlugV2PathRequest(server string, slug string, path string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "path", path, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/homebrew/%s/v2/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadHomebrewSlugV2PathRequest constructs an http.Request for the HeadHomebrewSlugV2Path method
+func NewHeadHomebrewSlugV2PathRequest(server string, slug string, path string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "path", path, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/homebrew/%s/v2/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -39637,7 +42063,7 @@ type ClientWithResponsesInterface interface {
 	// Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 	// registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
 	// are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
-	// custom hostname outside that domain is verified (`cname` or `off`).
+	// custom hostname outside that domain is verified (`cname` or `off`), and whether Homebrew's metadata is served.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39663,8 +42089,8 @@ type ClientWithResponsesInterface interface {
 	// Browser session only, any role (403 for a bearer token): never anyone
 	// else's activity, regardless of whether the caller separately holds the
 	// `audit:read` permission. Aggregates across every tenant of the caller's
-	// own organization where they have an account. Newest first. Events carry no
-	// `metadata`: it can name other members (a role change's target, for example).
+	// own organization where they have an account. Newest first. Events carry
+	// their `metadata` as the audit feeds do: the client ip, but no user agent.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -40178,6 +42604,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/organizations/{org_id}/periodic-jobs/{kind}/runs (the `PostApiV1OrganizationsOrgIdPeriodicJobsKindRuns` operationId).
 	PostApiV1OrganizationsOrgIdPeriodicJobsKindRunsWithResponse(ctx context.Context, orgId string, kind string, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdPeriodicJobsKindRunsResponse, error)
 
+	// GetApiV1OrganizationsOrgIdRolesWithResponse List organization roles
+	//
+	// Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+	// Organization roles are built in. `licensed` is false for a role that needs the advanced RBAC entitlement this organization lacks.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/roles (the `GetApiV1OrganizationsOrgIdRoles` operationId).
+	GetApiV1OrganizationsOrgIdRolesWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdRolesResponse, error)
+
 	// GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsWithResponse List blocked artifacts across an organization
 	//
 	// Requires `org_security:read` (owner and auditor organization roles). The tenant route's list across
@@ -40261,8 +42697,7 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsWithBodyWithResponse Create an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-	// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40272,8 +42707,7 @@ type ClientWithResponsesInterface interface {
 	// PostApiV1OrganizationsOrgIdSsoConnectionsWithResponse Create an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-	// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+	// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40282,7 +42716,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse Delete an SSO connection
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its mapping rules go with it; members it provisioned keep their memberships, which then count as granted by hand.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its bindings go with it; members it provisioned keep their memberships, which then count as granted by hand.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -40301,7 +42735,6 @@ type ClientWithResponsesInterface interface {
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBodyWithResponse Update an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40311,70 +42744,154 @@ type ClientWithResponsesInterface interface {
 	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse Update an SSO connection
 	//
 	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-	// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionId` operationId).
 	PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse(ctx context.Context, orgId string, connectionId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdResponse, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBodyWithResponse Preview what a sign-in would receive
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse List a connection's tenant bindings
 	//
-	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse, error)
-
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse Preview what a sign-in would receive
-	//
-	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-	// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse, error)
-
-	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse List a connection's mapping rules
-	//
-	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 rules per connection: not paged. Ordered by attribute, then value.
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 bindings per connection: not paged.
+	// Ordered by tenant name, then each tenant's explicit bindings by position (first match wins), its catch-all last.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error)
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBodyWithResponse Map an attribute value to tenants and roles
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBodyWithResponse Bind an attribute value to tenants and roles
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error)
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error)
 
-	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse Map an attribute value to tenants and roles
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse Bind an attribute value to tenants and roles
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+	// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error)
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error)
 
-	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdWithResponse Delete a mapping rule
+	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse Delete a tenant binding
 	//
-	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Members already provisioned by the rule lose that access at their next sign-in, when the connection's grants are reconciled; manually granted memberships are never touched.
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. The memberships the binding granted are removed at once; people who match another binding of the tenant get theirs at their next sign-in. A membership whose role was changed by hand, or that another connection also grants, is left alone.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules/{rule_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId` operationId).
-	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdWithResponse(ctx context.Context, orgId string, connectionId string, ruleId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse, error)
+	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse(ctx context.Context, orgId string, connectionId string, bindingId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error)
+
+	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBodyWithResponse Change a tenant binding
+	//
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+	// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+	// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+	PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, bindingId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error)
+
+	// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse Change a tenant binding
+	//
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+	// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+	// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+	PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse(ctx context.Context, orgId string, connectionId string, bindingId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error)
+
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesWithResponse List a connection's organization role rules
+	//
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Only a connection from a self-hosted instance's config file has them (auth.mapping.org_roles); any other connection answers an empty list. Ordered by attribute, value, then role.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/org-role-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse, error)
+
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse List a connection's pending account links
+	//
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the live, unexpired links, newest first.
+	// A new identity provider subject whose email names an existing user signs in as that user only through such a link: an email match alone never does.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBodyWithResponse Link an existing user to a connection
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+	// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse Link an existing user to a connection
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+	// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+	// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error)
+
+	// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse List the accounts that have never signed in
+	//
+	// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the organization's accounts that have never signed in (no single sign-on identity on any connection, no GitHub identity), by email: an admin added them, and nobody has signed in as them yet.
+	// A new identity provider subject with one of these emails signs in as the account only through a link (see the pending-links routes).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+	GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBodyWithResponse Link every account that has never signed in
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+	// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error)
+
+	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse Link every account that has never signed in
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+	// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error)
+
+	// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdWithResponse Revoke a pending account link
+	//
+	// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. A link already used, expired or revoked is not found.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/{link_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId` operationId).
+	DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdWithResponse(ctx context.Context, orgId string, connectionId string, linkId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse, error)
 
 	// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretWithBodyWithResponse Rotate an SSO connection's client secret
 	//
@@ -40394,6 +42911,26 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/rotate-secret (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecret` operationId).
 	PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretResponse, error)
 
+	// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBodyWithResponse Order a tenant's bindings
+	//
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+	// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+	PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse, error)
+
+	// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithResponse Order a tenant's bindings
+	//
+	// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+	// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+	PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithResponse(ctx context.Context, orgId string, connectionId string, tenantId string, body PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse, error)
+
 	// GetApiV1OrganizationsOrgIdTenantsWithResponse List an organization's tenants
 	//
 	// Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
@@ -40411,7 +42948,7 @@ type ClientWithResponsesInterface interface {
 	// Creating an organization itself isn't self-serve.
 	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+	// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40424,7 +42961,7 @@ type ClientWithResponsesInterface interface {
 	// Creating an organization itself isn't self-serve.
 	// The tenant's `settings` are included only for a caller holding `org_settings:read`.
 	// `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-	// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+	// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40536,178 +43073,14 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/organizations/{org_id}/tenants/{tenant_id}/restore (the `PostApiV1OrganizationsOrgIdTenantsTenantIdRestore` operationId).
 	PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreWithResponse(ctx context.Context, orgId string, tenantId string, body PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse, error)
 
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBodyWithResponse Exchange a CI-issued identity token for a kurra token
+	// GetApiV1OrganizationsOrgIdTenantsTenantIdRolesWithResponse List a tenant's roles, from its organization
 	//
-	// No kurra credential required — that's the point. The presented token is verified
-	// against the named provider's own issuer/audience/signature, matched against this
-	// organization's configured trust policies (most-specific match wins; a policy whose
-	// service principal is deleted never matches), and exchanged for a short-lived token
-	// owned by the policy's service principal, holding exactly the policy's permissions and
-	// registry scope. Like every token of that principal, it is bounded by the principal's
-	// live role and stops working when the principal is disabled or deleted. The lifetime is
-	// the organization's workload-identity token TTL. Refused (403, audited) when the
-	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. A token that fails verification,
-	// or matches no trust policy, is refused without an audit entry. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-	// endpoint is rate limited per client address and per organization.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithResponse Exchange a CI-issued identity token for a kurra token
-	//
-	// No kurra credential required — that's the point. The presented token is verified
-	// against the named provider's own issuer/audience/signature, matched against this
-	// organization's configured trust policies (most-specific match wins; a policy whose
-	// service principal is deleted never matches), and exchanged for a short-lived token
-	// owned by the policy's service principal, holding exactly the policy's permissions and
-	// registry scope. Like every token of that principal, it is bounded by the principal's
-	// live role and stops working when the principal is disabled or deleted. The lifetime is
-	// the organization's workload-identity token TTL. Refused (403, audited) when the
-	// principal is disabled or deleted, its role no longer grants a permission of the policy,
-	// or a selected-registries policy has no registry left. A token that fails verification,
-	// or matches no trust policy, is refused without an audit entry. Requires
-	// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-	// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-	// endpoint is rate limited per client address and per organization.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithResponse(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse, error)
-
-	// GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersWithResponse List the CI providers trust policies can name
-	//
-	// Requires the `workload_identity:read` permission on `org_id` and the workload_identity entitlement.
-	// Only providers this server has registered are listed. Each carries its issuer, the audience
-	// every token must be requested with, what each policy field means for it and an example.
+	// Every system role plus `tenant_id`'s own custom roles, as GET /tenants/{tenant_id}/roles answers. Requires the `org_tenants:read` permission on `org_id`; works from any tenant of the organization, or none.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/providers (the `GetApiV1OrganizationsOrgIdWorkloadIdentityProviders` operationId).
-	GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse, error)
-
-	// GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse List an organization's CI workload-identity trust policies
-	//
-	// Requires the `workload_identity:read` permission on `org_id`, held by the owner and auditor organization roles.
-	// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
-	// `meta.total` (the filtered count) is always present. Each policy carries the names of its tenant, service principal and creator.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-	GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, orgId string, params *GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBodyWithResponse Add a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in `tenant_id`, which must be the caller's current
-	// tenant: an owner manages another tenant's policies by switching to it.
-	// A matching workload gets a token owned by `service_principal_id` (a service principal
-	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-	// registry permissions only, each held by the caller (403 permission_escalation
-	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-	// `role` is no longer accepted (422).
-	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-	// one's specificity score while still able to match overlapping claims is rejected.
-	// Every refusal after the organization checks is audited as
-	// `workload_identity.trust_policy.create_refused`.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse Add a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in `tenant_id`, which must be the caller's current
-	// tenant: an owner manages another tenant's policies by switching to it.
-	// A matching workload gets a token owned by `service_principal_id` (a service principal
-	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-	// registry permissions only, each held by the caller (403 permission_escalation
-	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-	// `role` is no longer accepted (422).
-	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-	// one's specificity score while still able to match overlapping claims is rejected.
-	// Every refusal after the organization checks is audited as
-	// `workload_identity.trust_policy.create_refused`.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse Try claims against the trust policies
-	//
-	// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-	// token: it runs the sample claims through the same matching an exchange uses and reports, per
-	// policy of the provider, whether it matches and the first condition that fails, plus the
-	// winning policy. Not audited.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse, error)
-
-	// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithResponse Try claims against the trust policies
-	//
-	// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-	// token: it runs the sample claims through the same matching an exchange uses and reports, per
-	// policy of the provider, whether it matches and the first condition that fails, plus the
-	// winning policy. Not audited.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-	PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithResponse(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse, error)
-
-	// DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Remove a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id`, held by the owner organization role.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-	DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, orgId string, policyId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error)
-
-	// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse Change a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in the policy's tenant, which must be the caller's current
-	// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-	// policy cannot change (422): delete it and add another. The same validation as on create
-	// applies, and the scope fields (service principal, permissions, registry scope, registries)
-	// are held to the escalation rules only when one of them changes. Audited as
-	// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-	PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse(ctx context.Context, orgId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error)
-
-	// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Change a CI workload-identity trust policy
-	//
-	// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-	// and `service_principals:write` in the policy's tenant, which must be the caller's current
-	// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-	// policy cannot change (422): delete it and add another. The same validation as on create
-	// applies, and the scope fields (service principal, permissions, registry scope, registries)
-	// are held to the escalation rules only when one of them changes. Audited as
-	// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-	PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, orgId string, policyId string, body PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error)
+	// Corresponds with GET /api/v1/organizations/{org_id}/tenants/{tenant_id}/roles (the `GetApiV1OrganizationsOrgIdTenantsTenantIdRoles` operationId).
+	GetApiV1OrganizationsOrgIdTenantsTenantIdRolesWithResponse(ctx context.Context, orgId string, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse, error)
 
 	// GetApiV1PermissionsWithResponse List the permission catalog
 	//
@@ -40790,7 +43163,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Requires the `governance:read` permission on `tenant_id` (held by the `admin`, `security_manager` and `auditor` roles).
 	// With no query parameters, every override is returned (the original behaviour); `meta` is always present (total, batch) and `has_more` is false.
-	// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
+	// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated; covers the ecosystem's mirrors' packages and those published to its hosted registries), hosted (true or false narrows to one of the two; alone it covers every ecosystem), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
 	// sort is set_at (default) or name; dir (alias order) is asc or desc (default desc). Rows are only truncated when limit or cursor is given: limit (default 50 once paging, max 200) with the opaque cursor from meta.next_cursor. meta.total counts every row matching the filters, so limit=1&decision=block is a cheap count.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -40845,7 +43218,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiV1TenantsTenantIdArtifactsProvenanceWithResponse List a tenant's recorded provenance statements
 	//
-	// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name.
+	// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name. An ecosystem covers its mirrors' packages and those published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every ecosystem.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41039,6 +43412,60 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/ever-hosted (the `GetApiV1TenantsTenantIdEverHosted` operationId).
 	GetApiV1TenantsTenantIdEverHostedWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdEverHostedParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdEverHostedResponse, error)
 
+	// GetApiV1TenantsTenantIdImageAdvisoriesWithResponse Get a mirrored image's advisory evaluation
+	//
+	// Requires the `sbom:read` permission on `tenant_id`. The packages an image's SBOM lists, checked
+	// against OSV advisories in the background after the image is cached. state not_evaluated (with
+	// a reason) means nothing is known yet, never that the image is clean; stale means the advisory
+	// data changed since and a new evaluation is queued. Packages that cannot be checked are listed
+	// in unevaluated, by reason. blocks marks the vulnerabilities that refuse a later pull in block mode.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories (the `GetApiV1TenantsTenantIdImageAdvisories` operationId).
+	GetApiV1TenantsTenantIdImageAdvisoriesWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdImageAdvisoriesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdImageAdvisoriesResponse, error)
+
+	// GetApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse List a tenant's image advisory exceptions
+	//
+	// Requires the `governance:read` permission on `tenant_id`. Expired exceptions are listed too;
+	// they no longer let anything through.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `GetApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+	GetApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error)
+
+	// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBodyWithResponse Let a vulnerability through image advisory blocking
+	//
+	// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+	// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+	// package or only component (a purl without its version). reason is required.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+	PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error)
+
+	// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse Let a vulnerability through image advisory blocking
+	//
+	// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+	// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+	// package or only component (a purl without its version). reason is required.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+	PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error)
+
+	// DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdWithResponse Remove an image advisory exception
+	//
+	// Requires the `governance:write` permission on `tenant_id`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/image-advisories/exceptions/{exception_id} (the `DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId` operationId).
+	DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdWithResponse(ctx context.Context, tenantId string, exceptionId string, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse, error)
+
 	// GetApiV1TenantsTenantIdInvitesWithResponse List pending GitHub invites
 	//
 	// Requires the `users:read` permission on `tenant_id`. Live (not yet accepted) invites
@@ -41134,6 +43561,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/v1/tenants/{tenant_id}/license-policy (the `PutApiV1TenantsTenantIdLicensePolicy` operationId).
 	PutApiV1TenantsTenantIdLicensePolicyWithResponse(ctx context.Context, tenantId string, body PutApiV1TenantsTenantIdLicensePolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiV1TenantsTenantIdLicensePolicyResponse, error)
 
+	// GetApiV1TenantsTenantIdOciImagesBuildInfoWithResponse Get a mirrored image's build info
+	//
+	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's build info: the base image, source and revision annotations of one platform image pulled through a Docker mirror, and what its BuildKit SLSA provenance says (builder, source, the images the build pulled in, the Dockerfile). One entry per mirror the image was pulled through, leaving out any the caller may not reach. The upstream reports all of it and none of it is verified. Empty (not 404) for an image no Docker mirror has recorded.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/oci-images/build-info (the `GetApiV1TenantsTenantIdOciImagesBuildInfo` operationId).
+	GetApiV1TenantsTenantIdOciImagesBuildInfoWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdOciImagesBuildInfoParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdOciImagesBuildInfoResponse, error)
+
 	// GetApiV1TenantsTenantIdOciImagesChartMetadataWithResponse Get one Helm chart's Chart.yaml-derived metadata
 	//
 	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Chart metadata card: chart/app version, description, dependencies, and maintainers, extracted from the chart config blob's own JSON body, recorded the first time kurra downloaded that config blob from upstream. found is false (not 404) for a config digest kurra has never downloaded, downloaded before this was recorded, or that isn't a Helm chart config at all.
@@ -41145,7 +43581,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiV1TenantsTenantIdOciImagesHistoryWithResponse Get one image config's build history
 	//
-	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream. Empty (not 404) for a config digest kurra has never downloaded, or downloaded before this was recorded.
+	// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream, or read back from the tenant's cache the first time it is asked for. Empty (not 404) for a config digest this tenant has not cached.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41280,36 +43716,36 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /api/v1/tenants/{tenant_id}/registries/{registry_id} (the `PatchApiV1TenantsTenantIdRegistriesRegistryId` operationId).
 	PatchApiV1TenantsTenantIdRegistriesRegistryIdWithResponse(ctx context.Context, tenantId string, registryId string, body PatchApiV1TenantsTenantIdRegistriesRegistryIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1TenantsTenantIdRegistriesRegistryIdResponse, error)
 
-	// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Remove a mirror registry IP allowlist entry
+	// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Remove a registry client IP allowlist entry
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 	DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse(ctx context.Context, tenantId string, registryId string, params *DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistParams, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistResponse, error)
 
-	// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse List a mirror registry's IP allowlist entries
+	// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse List a registry's client IP allowlist entries
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse(ctx context.Context, tenantId string, registryId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistResponse, error)
 
-	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBodyWithResponse Add a mirror registry IP allowlist entry
+	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBodyWithResponse Add a registry client IP allowlist entry
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/v1/tenants/{tenant_id}/registries/{registry_id}/access/allowlist (the `PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlist` operationId).
 	PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBodyWithResponse(ctx context.Context, tenantId string, registryId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistResponse, error)
 
-	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Add a mirror registry IP allowlist entry
+	// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Add a registry client IP allowlist entry
 	//
-	// Requires the `admin` role on `tenant_id`.
+	// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43463,8 +45899,10 @@ type ClientWithResponsesInterface interface {
 	// GetApiV1TenantsTenantIdSbomWithResponse Get an artifact's SBOM status
 	//
 	// Requires the `sbom:read` permission on `tenant_id`. digest is a manifest digest (docker or
-	// helm only). status "not_available" (a 200, not a 404) means generation was never
-	// triggered for this artifact at all.
+	// helm), whose SBOM kurra generates in CycloneDX, or a homebrew bottle's digest, whose SBOM
+	// is the SPDX one the bottle embeds. status "not_available" (a 200, not a 404) means generation
+	// was never triggered for this artifact at all; "absent" means the bottle has no SBOM kurra can
+	// read, with the reason in error.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -43482,11 +45920,12 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/sbom/download (the `GetApiV1TenantsTenantIdSbomDownload` operationId).
 	GetApiV1TenantsTenantIdSbomDownloadWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSbomDownloadParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdSbomDownloadResponse, error)
 
-	// PostApiV1TenantsTenantIdSbomRetryWithResponse Retry a failed SBOM generation
+	// PostApiV1TenantsTenantIdSbomRetryWithResponse Generate an SBOM again
 	//
 	// Requires the `security_manager` role (or the `admin` role) on `tenant_id`.
-	// Re-triggers generation for a document currently in status "failed": a no-op
-	// (still 200) for any other status, so it's always safe to call.
+	// Resets the document to "pending" and generates it again: retries a failed
+	// generation, or regenerates a ready one. A generation already queued or running
+	// is not started twice.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -43502,6 +45941,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories (the `GetApiV1TenantsTenantIdSecurityAdvisories` operationId).
 	GetApiV1TenantsTenantIdSecurityAdvisoriesWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdSecurityAdvisoriesResponse, error)
+
+	// GetApiV1TenantsTenantIdSecurityAdvisoriesRowWithResponse Get every advisory of one row of this tenant's security advisories
+	//
+	// Requires the `governance:read` permission on `tenant_id`, like the list. The list carries at most the ten most severe advisories per row; this returns them all, most severe first, with the same fields and EPSS and KEV readings. The row is a version this tenant has cached (ecosystem, name, version), or a mirrored image (ecosystem docker, version its manifest digest). A version the tenant has not cached, or with nothing on file, is a 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories/row (the `GetApiV1TenantsTenantIdSecurityAdvisoriesRow` operationId).
+	GetApiV1TenantsTenantIdSecurityAdvisoriesRowWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse, error)
 
 	// GetApiV1TenantsTenantIdSecurityAdvisoryVerdictsWithResponse List a tenant's automatic advisory block verdicts
 	//
@@ -43519,7 +45967,9 @@ type ClientWithResponsesInterface interface {
 	// Requires `governance:read`. Every artifact a gate blocked for this tenant (manual governance, advisory
 	// checks, license policy, typosquat reputation, minimum release age), including ones never cached because
 	// the block stopped the first pull. Newest first. status, gate and ecosystem each accept a comma-separated
-	// or repeated list; an unknown status or gate is a 422. block_count counts refused downloads.
+	// or repeated list; an unknown status or gate is a 422. An ecosystem covers its mirrors' packages and those
+	// published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every
+	// ecosystem. block_count counts refused downloads.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -43775,6 +46225,19 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/v1/tenants/{tenant_id}/shadow-overrides (the `PutApiV1TenantsTenantIdShadowOverrides` operationId).
 	PutApiV1TenantsTenantIdShadowOverridesWithResponse(ctx context.Context, tenantId string, body PutApiV1TenantsTenantIdShadowOverridesJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiV1TenantsTenantIdShadowOverridesResponse, error)
 
+	// GetApiV1TenantsTenantIdSigningKeysWithResponse List a tenant's signing keys
+	//
+	// Requires the `registries:admin` permission on `tenant_id`. Each entry is one public key
+	// (a key type and fingerprint) with every active registry it is registered on, so a key reused
+	// across registries is listed once. Revoked registrations stay listed with `revoked_at` set,
+	// and the key of a removed registry is left out. Revoke a key on a registry with the registry's
+	// signing-key revoke endpoint, using that registry's `key_id`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/signing-keys (the `GetApiV1TenantsTenantIdSigningKeys` operationId).
+	GetApiV1TenantsTenantIdSigningKeysWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdSigningKeysResponse, error)
+
 	// GetApiV1TenantsTenantIdUpstreamCredentialsWithResponse List upstream credentials
 	//
 	// Requires the `credentials:read` permission on `tenant_id`. Secrets are never included.
@@ -43795,6 +46258,10 @@ type ClientWithResponsesInterface interface {
 	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+	// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+	// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+	// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+	// lowers what kurra sends; the deployment's own upstream limits still apply.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43807,6 +46274,10 @@ type ClientWithResponsesInterface interface {
 	// write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 	// required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 	// credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+	// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+	// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+	// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+	// lowers what kurra sends; the deployment's own upstream limits still apply.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43843,7 +46314,9 @@ type ClientWithResponsesInterface interface {
 	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
 	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-	// in any state would be left outside the new list.
+	// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+	// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+	// the credential applies the change on its next upstream call.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -43858,7 +46331,9 @@ type ClientWithResponsesInterface interface {
 	// next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 	// may be sent to: removing entries needs nothing more, but adding or replacing one requires
 	// `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-	// in any state would be left outside the new list.
+	// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+	// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+	// the credential applies the change on its next upstream call.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -44056,6 +46531,182 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/users/{user_id}/sessions/{session_id} (the `DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionId` operationId).
 	DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdWithResponse(ctx context.Context, tenantId string, userId string, sessionId string, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdResponse, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBodyWithResponse Exchange a CI-issued identity token for a kurra token
+	//
+	// No kurra credential required — that's the point. The presented token is verified
+	// against the named provider's own issuer/audience/signature, matched against this
+	// tenant's trust policies only (most-specific match wins; a policy whose
+	// service principal is deleted never matches), and exchanged for a short-lived token
+	// owned by the policy's service principal, holding exactly the policy's permissions and
+	// registry scope. Like every token of that principal, it is bounded by the principal's
+	// live role and stops working when the principal is disabled or deleted. The lifetime is
+	// the organization's workload-identity token TTL. Refused (403, audited) when the
+	// principal is disabled or deleted, its role no longer grants a permission of the policy,
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+	// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+	// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithResponse Exchange a CI-issued identity token for a kurra token
+	//
+	// No kurra credential required — that's the point. The presented token is verified
+	// against the named provider's own issuer/audience/signature, matched against this
+	// tenant's trust policies only (most-specific match wins; a policy whose
+	// service principal is deleted never matches), and exchanged for a short-lived token
+	// owned by the policy's service principal, holding exactly the policy's permissions and
+	// registry scope. Like every token of that principal, it is bounded by the principal's
+	// live role and stops working when the principal is disabled or deleted. The lifetime is
+	// the organization's workload-identity token TTL. Refused (403, audited) when the
+	// principal is disabled or deleted, its role no longer grants a permission of the policy,
+	// or a selected-registries policy has no registry left. A token that fails verification,
+	// or matches no trust policy, is refused without an audit entry. Requires
+	// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+	// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+	// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse, error)
+
+	// GetApiV1TenantsTenantIdWorkloadIdentityProvidersWithResponse List the CI providers a tenant's trust policies can name
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+	// current tenant, and the workload_identity entitlement. Only providers this server has
+	// registered are listed. Each carries its issuer, the audience every token must be requested
+	// with, what each policy field means for it and an example.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/providers (the `GetApiV1TenantsTenantIdWorkloadIdentityProviders` operationId).
+	GetApiV1TenantsTenantIdWorkloadIdentityProvidersWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse, error)
+
+	// GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse List a tenant's CI workload-identity trust policies
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's current
+	// tenant (held by the admin, security_manager and auditor tenant roles).
+	// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
+	// `meta.total` (the filtered count) is always present. Each policy carries the names of its service principal and creator.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+	GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBodyWithResponse Add a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+	// A matching workload gets a token owned by `service_principal_id` (a service principal
+	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+	// registry permissions only, each held by the caller (403 permission_escalation
+	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+	// `role` is no longer accepted (422).
+	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+	// one's specificity score while still able to match overlapping claims is rejected, whichever
+	// tenant of the organization holds it: an exchange matches across the organization.
+	// Every refusal after the tenant checks is audited as
+	// `workload_identity.trust_policy.create_refused`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse Add a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+	// A matching workload gets a token owned by `service_principal_id` (a service principal
+	// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+	// registry permissions only, each held by the caller (403 permission_escalation
+	// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+	// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+	// `role` is no longer accepted (422).
+	// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+	// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+	// one's specificity score while still able to match overlapping claims is rejected, whichever
+	// tenant of the organization holds it: an exchange matches across the organization.
+	// Every refusal after the tenant checks is audited as
+	// `workload_identity.trust_policy.create_refused`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse Try claims against a tenant's trust policies
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+	// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+	// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+	// matches and the first condition that fails, plus the winning policy. Not audited.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse, error)
+
+	// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithResponse Try claims against a tenant's trust policies
+	//
+	// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+	// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+	// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+	// matches and the first condition that fails, plus the winning policy. Not audited.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+	PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse, error)
+
+	// DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Remove a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` permission in `tenant_id`, which must be the caller's
+	// current tenant (held by the admin tenant role). Another tenant's policy is not found.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+	DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, tenantId string, policyId string, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error)
+
+	// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse Change a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+	// A key present is set, an absent key is left as it is. The provider of a policy cannot
+	// change (422): delete it and add another. The same validation as on create
+	// applies, and the scope fields (service principal, permissions, registry scope, registries)
+	// are held to the escalation rules only when one of them changes. Audited as
+	// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+	PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse(ctx context.Context, tenantId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error)
+
+	// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Change a CI workload-identity trust policy
+	//
+	// Requires the `workload_identity:write` and `service_principals:write` permissions in
+	// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+	// A key present is set, an absent key is left as it is. The provider of a policy cannot
+	// change (422): delete it and add another. The same validation as on create
+	// applies, and the scope fields (service principal, permissions, registry scope, registries)
+	// are held to the escalation rules only when one of them changes. Audited as
+	// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+	PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, tenantId string, policyId string, body PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error)
 
 	// GetApkSlugPathWithResponse Alpine apk repository protocol
 	//
@@ -44427,6 +47078,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /helm/{slug}/index.yaml (the `GetHelmSlugIndexYaml` operationId).
 	GetHelmSlugIndexYamlWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetHelmSlugIndexYamlResponse, error)
 
+	// GetHomebrewApiFileWithResponse Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /homebrew/api/{file} (the `GetHomebrewApiFile` operationId).
+	GetHomebrewApiFileWithResponse(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*GetHomebrewApiFileResponse, error)
+
+	// HeadHomebrewApiFileWithResponse Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /homebrew/api/{file} (the `HeadHomebrewApiFile` operationId).
+	HeadHomebrewApiFileWithResponse(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*HeadHomebrewApiFileResponse, error)
+
+	// GetHomebrewSlugV2PathWithResponse Homebrew bottle mirror (OCI distribution subset)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /homebrew/{slug}/v2/{path} (the `GetHomebrewSlugV2Path` operationId).
+	GetHomebrewSlugV2PathWithResponse(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*GetHomebrewSlugV2PathResponse, error)
+
+	// HeadHomebrewSlugV2PathWithResponse Homebrew bottle mirror (OCI distribution subset)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /homebrew/{slug}/v2/{path} (the `HeadHomebrewSlugV2Path` operationId).
+	HeadHomebrewSlugV2PathWithResponse(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*HeadHomebrewSlugV2PathResponse, error)
+
 	// GetMavenSlugPathWithResponse Maven 2 repository protocol
 	//
 	// path captures the whole remaining Maven 2 layout path
@@ -44463,7 +47142,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// On a hosted registry the same headers as GET (Content-Length, Content-Type,
 	// ETag, Last-Modified, Accept-Ranges and the x-checksum headers) without the body,
-	// and 304 for matching validators. A mirror answers 404.
+	// and 304 for matching validators. On a mirror the same status and refusals as GET,
+	// after the same checks. A cached file is answered from storage with the headers
+	// GET sends (Content-Length, Last-Modified, Accept-Ranges); a file not cached is
+	// answered from a HEAD to the upstream, with its Content-Length, and nothing is
+	// downloaded or cached. A 404 or 410 from the upstream is answered as it is. When
+	// the upstream does not answer HEAD, or a signature or attestation policy that
+	// judges the file's bytes is in force, the file is fetched and cached as GET would.
+	// maven-metadata.xml, its checksums and `.meta/` files are answered from the same
+	// live, in-memory copy GET serves.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -48141,6 +50828,65 @@ func (r PostApiV1OrganizationsOrgIdPeriodicJobsKindRunsResponse) ContentType() s
 	return ""
 }
 
+type GetApiV1OrganizationsOrgIdRolesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]OrgRoleDefinition `json:"data,omitempty"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1OrganizationsOrgIdRolesResponse) GetJSON200() *struct {
+	Data *[]OrgRoleDefinition `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1OrganizationsOrgIdRolesResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1OrganizationsOrgIdRolesResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1OrganizationsOrgIdRolesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1OrganizationsOrgIdRolesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1OrganizationsOrgIdRolesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1OrganizationsOrgIdRolesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -48696,74 +51442,12 @@ func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdResponse) ContentT
 	return ""
 }
 
-type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *SsoMappingPreview
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ApiErrorResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ApiErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) GetJSON200() *SsoMappingPreview {
-	return r.JSON200
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) GetJSON404() *ApiErrorResponse {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) GetJSON422() *ApiErrorResponse {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse struct {
+type GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Data *[]SsoMappingRule `json:"data,omitempty"`
+		Data *[]SsoBinding `json:"data,omitempty"`
 	}
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *ApiErrorResponse
@@ -48772,29 +51456,29 @@ type GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse st
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON200() *struct {
-	Data *[]SsoMappingRule `json:"data,omitempty"`
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON200() *struct {
+	Data *[]SsoBinding `json:"data,omitempty"`
 } {
 	return r.JSON200
 }
 
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON403() *ApiErrorResponse {
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON403() *ApiErrorResponse {
 	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON404() *ApiErrorResponse {
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON404() *ApiErrorResponse {
 	return r.JSON404
 }
 
 // GetBody returns the raw response body bytes
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetBody() []byte {
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) Status() string {
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -48802,7 +51486,7 @@ func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) StatusCode() int {
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -48810,20 +51494,22 @@ func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) ContentType() string {
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse struct {
+type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *struct {
-		Data *[]SsoMappingRule `json:"data,omitempty"`
+		Data *[]SsoBinding `json:"data,omitempty"`
 	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
@@ -48835,39 +51521,44 @@ type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse s
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON201() *struct {
-	Data *[]SsoMappingRule `json:"data,omitempty"`
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON201() *struct {
+	Data *[]SsoBinding `json:"data,omitempty"`
 } {
 	return r.JSON201
 }
 
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON403() *ApiErrorResponse {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON403() *ApiErrorResponse {
 	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON404() *ApiErrorResponse {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON404() *ApiErrorResponse {
 	return r.JSON404
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON409() *ApiErrorResponse {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON409() *ApiErrorResponse {
 	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetJSON422() *ApiErrorResponse {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetJSON422() *ApiErrorResponse {
 	return r.JSON422
 }
 
 // GetBody returns the raw response body bytes
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) GetBody() []byte {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) Status() string {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -48875,7 +51566,7 @@ func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRespons
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) StatusCode() int {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -48883,25 +51574,25 @@ func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRespons
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse) ContentType() string {
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse struct {
+type DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 }
 
 // GetBody returns the raw response body bytes
-func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse) GetBody() []byte {
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse) Status() string {
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -48909,7 +51600,7 @@ func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleI
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse) StatusCode() int {
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -48917,7 +51608,436 @@ func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleI
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse) ContentType() string {
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SsoBinding
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetJSON200() *SsoBinding {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetJSON409() *ApiErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]SsoOrgRoleRule `json:"data,omitempty"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) GetJSON200() *struct {
+	Data *[]SsoOrgRoleRule `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]SSOPendingLink `json:"data,omitempty"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON200() *struct {
+	Data *[]SSOPendingLink `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SSOPendingLink
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON201() *SSOPendingLink {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]SSOUnclaimedAccount `json:"data,omitempty"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON200() *struct {
+	Data *[]SSOUnclaimedAccount `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		Data *[]SSOPendingLink `json:"data,omitempty"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON201() *struct {
+	Data *[]SSOPendingLink `json:"data,omitempty"`
+} {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -48980,6 +52100,79 @@ func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretRespons
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]SsoBinding `json:"data,omitempty"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) GetJSON200() *struct {
+	Data *[]SsoBinding `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -49354,6 +52547,8 @@ type PostApiV1OrganizationsOrgIdTenantsTenantIdMembersResponse struct {
 	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *ApiErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ApiErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ApiErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -49378,6 +52573,11 @@ func (r PostApiV1OrganizationsOrgIdTenantsTenantIdMembersResponse) GetJSON403() 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r PostApiV1OrganizationsOrgIdTenantsTenantIdMembersResponse) GetJSON404() *ApiErrorResponse {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostApiV1OrganizationsOrgIdTenantsTenantIdMembersResponse) GetJSON409() *ApiErrorResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -49578,364 +52778,13 @@ func (r PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse) ContentType()
 	return ""
 }
 
-type PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *WorkloadIdentityExchangeResponse
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ApiErrorResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-	// JSON413 the response for an HTTP 413 `application/json` response
-	JSON413 *ApiErrorResponse
-	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *ApiErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ApiErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON200() *WorkloadIdentityExchangeResponse {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON400() *ApiErrorResponse {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON401() *ApiErrorResponse {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON413() *ApiErrorResponse {
-	return r.JSON413
-}
-
-// GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON429() *ApiErrorResponse {
-	return r.JSON429
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetJSON500() *ApiErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse struct {
+type GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Data *[]WorkloadIdentityProvider `json:"data,omitempty"`
+		Data *[]CustomRole `json:"data,omitempty"`
 	}
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse) GetJSON200() *struct {
-	Data *[]WorkloadIdentityProvider `json:"data,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetBody returns the raw response body bytes
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data *[]WorkloadIdentityTrustPolicy       `json:"data,omitempty"`
-		Meta *WorkloadIdentityTrustPolicyListMeta `json:"meta,omitempty"`
-	}
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ApiErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ApiErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON200() *struct {
-	Data *[]WorkloadIdentityTrustPolicy       `json:"data,omitempty"`
-	Meta *WorkloadIdentityTrustPolicyListMeta `json:"meta,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON400() *ApiErrorResponse {
-	return r.JSON400
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON422() *ApiErrorResponse {
-	return r.JSON422
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON500() *ApiErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *WorkloadIdentityTrustPolicy
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-	// JSON409 the response for an HTTP 409 `application/json` response
-	JSON409 *ApiErrorResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ApiErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ApiErrorResponse
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON201() *WorkloadIdentityTrustPolicy {
-	return r.JSON201
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON400() *ApiErrorResponse {
-	return r.JSON400
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON409() *ApiErrorResponse {
-	return r.JSON409
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON422() *ApiErrorResponse {
-	return r.JSON422
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetJSON500() *ApiErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TestWorkloadIdentityTrustPolicyResponse
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ApiErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ApiErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON200() *TestWorkloadIdentityTrustPolicyResponse {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON400() *ApiErrorResponse {
-	return r.JSON400
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON422() *ApiErrorResponse {
-	return r.JSON422
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON500() *ApiErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *ApiErrorResponse
 	// JSON404 the response for an HTTP 404 `application/json` response
@@ -49944,111 +52793,35 @@ type DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse 
 	JSON500 *ApiErrorResponse
 }
 
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON403() *ApiErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON404() *ApiErrorResponse {
-	return r.JSON404
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON500() *ApiErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *WorkloadIdentityTrustPolicy
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ApiErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ApiErrorResponse
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ApiErrorResponse
-	// JSON409 the response for an HTTP 409 `application/json` response
-	JSON409 *ApiErrorResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ApiErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ApiErrorResponse
-}
-
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON200() *WorkloadIdentityTrustPolicy {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) GetJSON200() *struct {
+	Data *[]CustomRole `json:"data,omitempty"`
+} {
 	return r.JSON200
 }
 
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON400() *ApiErrorResponse {
-	return r.JSON400
-}
-
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON403() *ApiErrorResponse {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) GetJSON403() *ApiErrorResponse {
 	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON404() *ApiErrorResponse {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) GetJSON404() *ApiErrorResponse {
 	return r.JSON404
 }
 
-// GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON409() *ApiErrorResponse {
-	return r.JSON409
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON422() *ApiErrorResponse {
-	return r.JSON422
-}
-
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON500() *ApiErrorResponse {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) GetJSON500() *ApiErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetBody() []byte {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) Status() string {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -50056,7 +52829,7 @@ func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRespons
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) StatusCode() int {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -50064,7 +52837,7 @@ func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdRespons
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse) ContentType() string {
+func (r GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -51497,6 +54270,205 @@ func (r GetApiV1TenantsTenantIdEverHostedResponse) ContentType() string {
 	return ""
 }
 
+type GetApiV1TenantsTenantIdImageAdvisoriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ImageAdvisoryReport
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) GetJSON200() *ImageAdvisoryReport {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdImageAdvisoriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ImageAdvisoryExceptions
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetJSON200() *ImageAdvisoryExceptions {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ImageadvisoryException
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetJSON201() *ImageadvisoryException {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiV1TenantsTenantIdInvitesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -51828,6 +54800,65 @@ func (r PutApiV1TenantsTenantIdLicensePolicyResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PutApiV1TenantsTenantIdLicensePolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1TenantsTenantIdOciImagesBuildInfoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]OciBuildInfo `json:"data,omitempty"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) GetJSON200() *struct {
+	Data *[]OciBuildInfo `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdOciImagesBuildInfoResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -59853,6 +62884,74 @@ func (r GetApiV1TenantsTenantIdSecurityAdvisoriesResponse) ContentType() string 
 	return ""
 }
 
+type GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *SecurityAdvisory     `json:"data,omitempty"`
+		Meta *SecurityAdvisoryMeta `json:"meta,omitempty"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) GetJSON200() *struct {
+	Data *SecurityAdvisory     `json:"data,omitempty"`
+	Meta *SecurityAdvisoryMeta `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiV1TenantsTenantIdSecurityAdvisoryVerdictsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -61115,6 +64214,65 @@ func (r PutApiV1TenantsTenantIdShadowOverridesResponse) ContentType() string {
 	return ""
 }
 
+type GetApiV1TenantsTenantIdSigningKeysResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]TenantSigningKey `json:"data,omitempty"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) GetJSON200() *struct {
+	Data *[]TenantSigningKey `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdSigningKeysResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiV1TenantsTenantIdUpstreamCredentialsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -62052,6 +65210,499 @@ func (r DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdResponse) ContentT
 	return ""
 }
 
+type PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkloadIdentityExchangeResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ApiErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON200() *WorkloadIdentityExchangeResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON401() *ApiErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON413() *ApiErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON429() *ApiErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]WorkloadIdentityProvider `json:"data,omitempty"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse) GetJSON200() *struct {
+	Data *[]WorkloadIdentityProvider `json:"data,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data *[]WorkloadIdentityTrustPolicy       `json:"data,omitempty"`
+		Meta *WorkloadIdentityTrustPolicyListMeta `json:"meta,omitempty"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON200() *struct {
+	Data *[]WorkloadIdentityTrustPolicy       `json:"data,omitempty"`
+	Meta *WorkloadIdentityTrustPolicyListMeta `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *WorkloadIdentityTrustPolicy
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON201() *WorkloadIdentityTrustPolicy {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON409() *ApiErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TestWorkloadIdentityTrustPolicyResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON200() *TestWorkloadIdentityTrustPolicyResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkloadIdentityTrustPolicy
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ApiErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ApiErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON200() *WorkloadIdentityTrustPolicy {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON400() *ApiErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON409() *ApiErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON422() *ApiErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApkSlugPathResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -62789,6 +66440,142 @@ func (r GetHelmSlugIndexYamlResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetHelmSlugIndexYamlResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHomebrewApiFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHomebrewApiFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHomebrewApiFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHomebrewApiFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHomebrewApiFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadHomebrewApiFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadHomebrewApiFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadHomebrewApiFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadHomebrewApiFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadHomebrewApiFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHomebrewSlugV2PathResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHomebrewSlugV2PathResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHomebrewSlugV2PathResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHomebrewSlugV2PathResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHomebrewSlugV2PathResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadHomebrewSlugV2PathResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadHomebrewSlugV2PathResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadHomebrewSlugV2PathResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadHomebrewSlugV2PathResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadHomebrewSlugV2PathResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -65511,7 +69298,7 @@ func (c *ClientWithResponses) GetApiV1DeliveryCapabilitiesWithResponse(ctx conte
 // Any authenticated principal. The same for every tenant and non-sensitive. The public base URL path-addressed
 // registries are served on, the registry base domain hostname-addressed registries (Docker, Terraform, Helm OCI)
 // are created under (empty when the deployment has none), the scheme clients use to reach those, and how a
-// custom hostname outside that domain is verified (`cname` or `off`).
+// custom hostname outside that domain is verified (`cname` or `off`), and whether Homebrew's metadata is served.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65549,8 +69336,8 @@ func (c *ClientWithResponses) GetApiV1MeWithResponse(ctx context.Context, reqEdi
 // Browser session only, any role (403 for a bearer token): never anyone
 // else's activity, regardless of whether the caller separately holds the
 // `audit:read` permission. Aggregates across every tenant of the caller's
-// own organization where they have an account. Newest first. Events carry no
-// `metadata`: it can name other members (a role change's target, for example).
+// own organization where they have an account. Newest first. Events carry
+// their `metadata` as the audit feeds do: the client ip, but no user agent.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66328,6 +70115,22 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdPeriodicJobsKindRunsWit
 	return ParsePostApiV1OrganizationsOrgIdPeriodicJobsKindRunsResponse(rsp)
 }
 
+// GetApiV1OrganizationsOrgIdRolesWithResponse List organization roles
+//
+// Requires the `organizations:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
+// Organization roles are built in. `licensed` is false for a role that needs the advanced RBAC entitlement this organization lacks.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/roles (the `GetApiV1OrganizationsOrgIdRoles` operationId).
+func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdRolesWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdRolesResponse, error) {
+	rsp, err := c.GetApiV1OrganizationsOrgIdRoles(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1OrganizationsOrgIdRolesResponse(rsp)
+}
+
 // GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsWithResponse List blocked artifacts across an organization
 //
 // Requires `org_security:read` (owner and auditor organization roles). The tenant route's list across
@@ -66453,8 +70256,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsWithRespon
 // PostApiV1OrganizationsOrgIdSsoConnectionsWithBodyWithResponse Create an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66470,8 +70272,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsWithBodyW
 // PostApiV1OrganizationsOrgIdSsoConnectionsWithResponse Create an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement (403 otherwise).
-// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider.
-// The default mapping is optional; without one, a login no rule matches is refused. Setting one requires holding every permission of its role (403 permission_escalation).
+// The client secret is write-only: never echoed back, here or by GET; the response is metadata plus the URLs to enter at the identity provider. Who gets into which tenant is set by the connection's bindings.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66486,7 +70287,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsWithRespo
 
 // DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse Delete an SSO connection
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its mapping rules go with it; members it provisioned keep their memberships, which then count as granted by hand.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Its bindings go with it; members it provisioned keep their memberships, which then count as granted by hand.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66517,7 +70318,6 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnection
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithBodyWithResponse Update an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66533,7 +70333,6 @@ func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdSsoConnectionsConnecti
 // PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdWithResponse Update an SSO connection
 //
 // Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the protocol cannot change. The client secret is rotated through `rotate-secret`; changing `oidc_issuer` or `oidc_client_id` drops it until it is set again.
-// Changing the default mapping requires holding every permission of its role (403 permission_escalation). Send `default_tenant_id` and `default_role` both empty to remove the default mapping.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66546,98 +70345,231 @@ func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdSsoConnectionsConnecti
 	return ParsePatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdResponse(rsp)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBodyWithResponse Preview what a sign-in would receive
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse List a connection's tenant bindings
 //
-// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithBody(ctx, orgId, connectionId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse(rsp)
-}
-
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse Preview what a sign-in would receive
-//
-// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Evaluates a sample set of attributes against the connection's rules and default mapping without changing anything, returning the (tenant, role) pairs a person holding those attributes would get. The seat limit is not applied.
-// A rule, or the default mapping, whose author no longer holds the permissions of its role is refused at sign-in when the deployment enforces the check (`skipped`, reason `grantor_lacks_permissions`); while it only checks, the grant stays and is listed in `would_skip`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-preview (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreview(ctx, orgId, connectionId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse(rsp)
-}
-
-// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse List a connection's mapping rules
-//
-// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 rules per connection: not paged. Ordered by attribute, then value.
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. At most 200 bindings per connection: not paged.
+// Ordered by tenant name, then each tenant's explicit bindings by position (first match wins), its catch-all last.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error) {
-	rsp, err := c.GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules(ctx, orgId, connectionId, reqEditors...)
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error) {
+	rsp, err := c.GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings(ctx, orgId, connectionId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse(rsp)
+	return ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse(rsp)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBodyWithResponse Map an attribute value to tenants and roles
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBodyWithResponse Bind an attribute value to tenants and roles
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithBody(ctx, orgId, connectionId, contentType, body, reqEditors...)
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error) {
+	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithBody(ctx, orgId, connectionId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse(rsp)
+	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse(rsp)
 }
 
-// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse Map an attribute value to tenants and roles
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse Bind an attribute value to tenants and roles
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. One request maps one attribute value to one or more (tenant, role) targets and stores one rule per target; they are created together or not at all.
-// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`). The caller must hold every permission of each role (403 permission_escalation). A rule for the same attribute, value and tenant already existing is 409. A connection holds at most 200 rules.
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// One request binds one attribute value, or with both empty the catch-all, in one or more tenants, one role each, and stores one binding per target; they are created together or not at all. Each new explicit binding goes last among its tenant's.
+// Every tenant must belong to this organization and every role must be a system role or one of that tenant's own custom roles (422, field `targets[i].tenant_id` or `targets[i].role`); an attribute without a value or the reverse is 422. A tenant that already has a binding for the value, or a catch-all, is 409. A connection holds at most 200 bindings.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRules(ctx, orgId, connectionId, body, reqEditors...)
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings` operationId).
+func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error) {
+	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindings(ctx, orgId, connectionId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse(rsp)
+	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse(rsp)
 }
 
-// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdWithResponse Delete a mapping rule
+// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse Delete a tenant binding
 //
-// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. Members already provisioned by the rule lose that access at their next sign-in, when the connection's grants are reconciled; manually granted memberships are never touched.
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. The memberships the binding granted are removed at once; people who match another binding of the tenant get theirs at their next sign-in. A membership whose role was changed by hand, or that another connection also grants, is left alone.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/mapping-rules/{rule_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId` operationId).
-func (c *ClientWithResponses) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdWithResponse(ctx context.Context, orgId string, connectionId string, ruleId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse, error) {
-	rsp, err := c.DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleId(ctx, orgId, connectionId, ruleId, reqEditors...)
+// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+func (c *ClientWithResponses) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse(ctx context.Context, orgId string, connectionId string, bindingId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error) {
+	rsp, err := c.DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId(ctx, orgId, connectionId, bindingId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse(rsp)
+	return ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse(rsp)
+}
+
+// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBodyWithResponse Change a tenant binding
+//
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, bindingId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error) {
+	rsp, err := c.PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithBody(ctx, orgId, connectionId, bindingId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse(rsp)
+}
+
+// PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse Change a tenant binding
+//
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. A field left out keeps its value; the tenant cannot change.
+// A new role moves the memberships the binding granted to it at once. A new attribute or value removes them at once: people get them back at their next sign-in if they still match. A membership whose role was changed by hand, or that another connection also grants, is left alone.
+// Errors as creating one: 422 for a bad role or attribute and value pair, 409 when the tenant already has a binding for the new value.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/organizations/{org_id}/sso-connections/{connection_id}/bindings/{binding_id} (the `PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId` operationId).
+func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse(ctx context.Context, orgId string, connectionId string, bindingId string, body PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error) {
+	rsp, err := c.PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingId(ctx, orgId, connectionId, bindingId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse(rsp)
+}
+
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesWithResponse List a connection's organization role rules
+//
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Only a connection from a self-hosted instance's config file has them (auth.mapping.org_roles); any other connection answers an empty list. Ordered by attribute, value, then role.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/org-role-rules (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules` operationId).
+func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse, error) {
+	rsp, err := c.GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRules(ctx, orgId, connectionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse(rsp)
+}
+
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse List a connection's pending account links
+//
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the live, unexpired links, newest first.
+// A new identity provider subject whose email names an existing user signs in as that user only through such a link: an email match alone never does.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error) {
+	rsp, err := c.GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks(ctx, orgId, connectionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse(rsp)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBodyWithResponse Link an existing user to a connection
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error) {
+	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithBody(ctx, orgId, connectionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse(rsp)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse Link an existing user to a connection
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. Allowed on a connection the config file manages too.
+// Arms a single-use link: the next sign-in through this connection of a new identity provider subject whose email is the user's signs in as the user, replacing any identity they had on the connection and ending their sessions. Without a link such a sign-in is refused.
+// Name the user by `user_id` or by `email` (one of the organization's accounts). `external_subject`, when set, is the only subject that may use it. The link lasts `expires_in_hours` (1 to 720, 168 when omitted) and replaces the user's earlier live link on the connection.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks` operationId).
+func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error) {
+	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinks(ctx, orgId, connectionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse(rsp)
+}
+
+// GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse List the accounts that have never signed in
+//
+// Requires the `sso_connections:read` permission on `org_id` and the `sso` entitlement. Lists the organization's accounts that have never signed in (no single sign-on identity on any connection, no GitHub identity), by email: an admin added them, and nobody has signed in as them yet.
+// A new identity provider subject with one of these emails signs in as the account only through a link (see the pending-links routes).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse(ctx context.Context, orgId string, connectionId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error) {
+	rsp, err := c.GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed(ctx, orgId, connectionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse(rsp)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBodyWithResponse Link every account that has never signed in
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error) {
+	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithBody(ctx, orgId, connectionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse(rsp)
+}
+
+// PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse Link every account that has never signed in
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement.
+// Arms a link on this connection for each account that has never signed in (see the unclaimed list), as one link per account would, replacing the account's earlier live link on the connection. Each lasts `expires_in_hours` (1 to 720, 168 when omitted) and may be used by any subject with the account's email. Each link is audited.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/unclaimed (the `PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed` operationId).
+func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse(ctx context.Context, orgId string, connectionId string, body PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error) {
+	rsp, err := c.PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimed(ctx, orgId, connectionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse(rsp)
+}
+
+// DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdWithResponse Revoke a pending account link
+//
+// Requires the `sso_connections:write` permission on `org_id`, held by the owner organization role, and the `sso` entitlement. A link already used, expired or revoked is not found.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/organizations/{org_id}/sso-connections/{connection_id}/pending-links/{link_id} (the `DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId` operationId).
+func (c *ClientWithResponses) DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdWithResponse(ctx context.Context, orgId string, connectionId string, linkId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse, error) {
+	rsp, err := c.DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkId(ctx, orgId, connectionId, linkId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse(rsp)
 }
 
 // PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretWithBodyWithResponse Rotate an SSO connection's client secret
@@ -66670,6 +70602,38 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdSsoConnectionsConnectio
 	return ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretResponse(rsp)
 }
 
+// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBodyWithResponse Order a tenant's bindings
+//
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+func (c *ClientWithResponses) PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBodyWithResponse(ctx context.Context, orgId string, connectionId string, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse, error) {
+	rsp, err := c.PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithBody(ctx, orgId, connectionId, tenantId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse(rsp)
+}
+
+// PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithResponse Order a tenant's bindings
+//
+// Requires the `sso_connections:write` permission on `org_id` and the `sso` entitlement. `binding_ids` must list each of the tenant's explicit bindings on the connection exactly once (422 otherwise); the catch-all always comes last and is not listed.
+// A sign-in matching several of them gets the first one's role. kurra does not keep identity provider attributes, so the new order takes effect at each person's next sign-in.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/organizations/{org_id}/sso-connections/{connection_id}/tenants/{tenant_id}/binding-order (the `PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder` operationId).
+func (c *ClientWithResponses) PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithResponse(ctx context.Context, orgId string, connectionId string, tenantId string, body PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse, error) {
+	rsp, err := c.PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrder(ctx, orgId, connectionId, tenantId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse(rsp)
+}
+
 // GetApiV1OrganizationsOrgIdTenantsWithResponse List an organization's tenants
 //
 // Requires the `org_tenants:read` permission on `org_id`, held by the owner, auditor and viewer organization roles.
@@ -66693,7 +70657,7 @@ func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdTenantsWithResponse(ctx 
 // Creating an organization itself isn't self-serve.
 // The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66712,7 +70676,7 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsWithBodyWithResp
 // Creating an organization itself isn't self-serve.
 // The tenant's `settings` are included only for a caller holding `org_settings:read`.
 // `name` is required, trimmed, at most 80 characters. `slug` is optional: omitted, the server derives it from the name with a random suffix; given, it must be lowercase letters, digits and inner hyphens, at most 63 characters. A slug that another tenant already uses is a 409 conflict with a details entry on `slug`. A deleted tenant keeps its slug, so this includes the slug of a deleted tenant of the organization: the details entry then names it by id, and it can be restored, or purged to free the slug.
-// `grant_creator` optionally names a system role to add the caller with, in the same request. The caller may only grant a role whose permissions they hold (403 permission_escalation) and the grant counts against the seat limit (403 quota_exceeded); on any such failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
+// `grant_creator` optionally names a system role to add the caller with, in the same request. Any system role may be granted: `org_tenants:write` is the organization owner's authority over every tenant's access. The grant counts against the seat limit (403 quota_exceeded); on such a failure no tenant is created. The response then carries `creator_role`; a server that does not know the field ignores it and omits `creator_role`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66884,243 +70848,19 @@ func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdTenantsTenantIdRestoreW
 	return ParsePostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse(rsp)
 }
 
-// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBodyWithResponse Exchange a CI-issued identity token for a kurra token
+// GetApiV1OrganizationsOrgIdTenantsTenantIdRolesWithResponse List a tenant's roles, from its organization
 //
-// No kurra credential required — that's the point. The presented token is verified
-// against the named provider's own issuer/audience/signature, matched against this
-// organization's configured trust policies (most-specific match wins; a policy whose
-// service principal is deleted never matches), and exchanged for a short-lived token
-// owned by the policy's service principal, holding exactly the policy's permissions and
-// registry scope. Like every token of that principal, it is bounded by the principal's
-// live role and stops working when the principal is disabled or deleted. The lifetime is
-// the organization's workload-identity token TTL. Refused (403, audited) when the
-// principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. A token that fails verification,
-// or matches no trust policy, is refused without an audit entry. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-// endpoint is rate limited per client address and per organization.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse(rsp)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithResponse Exchange a CI-issued identity token for a kurra token
-//
-// No kurra credential required — that's the point. The presented token is verified
-// against the named provider's own issuer/audience/signature, matched against this
-// organization's configured trust policies (most-specific match wins; a policy whose
-// service principal is deleted never matches), and exchanged for a short-lived token
-// owned by the policy's service principal, holding exactly the policy's permissions and
-// registry scope. Like every token of that principal, it is bounded by the principal's
-// live role and stops working when the principal is disabled or deleted. The lifetime is
-// the organization's workload-identity token TTL. Refused (403, audited) when the
-// principal is disabled or deleted, its role no longer grants a permission of the policy,
-// or a selected-registries policy has no registry left. A token that fails verification,
-// or matches no trust policy, is refused without an audit entry. Requires
-// entitlement.FeatureWorkloadIdentity to be licensed for this organization; an unknown
-// organization is answered like an unlicensed one. The body is limited to 32 KiB and the
-// endpoint is rate limited per client address and per organization.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/exchange (the `PostApiV1OrganizationsOrgIdWorkloadIdentityExchange` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithResponse(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdWorkloadIdentityExchange(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse(rsp)
-}
-
-// GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersWithResponse List the CI providers trust policies can name
-//
-// Requires the `workload_identity:read` permission on `org_id` and the workload_identity entitlement.
-// Only providers this server has registered are listed. Each carries its issuer, the audience
-// every token must be requested with, what each policy field means for it and an example.
+// Every system role plus `tenant_id`'s own custom roles, as GET /tenants/{tenant_id}/roles answers. Requires the `org_tenants:read` permission on `org_id`; works from any tenant of the organization, or none.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/providers (the `GetApiV1OrganizationsOrgIdWorkloadIdentityProviders` operationId).
-func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse, error) {
-	rsp, err := c.GetApiV1OrganizationsOrgIdWorkloadIdentityProviders(ctx, orgId, reqEditors...)
+// Corresponds with GET /api/v1/organizations/{org_id}/tenants/{tenant_id}/roles (the `GetApiV1OrganizationsOrgIdTenantsTenantIdRoles` operationId).
+func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdTenantsTenantIdRolesWithResponse(ctx context.Context, orgId string, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse, error) {
+	rsp, err := c.GetApiV1OrganizationsOrgIdTenantsTenantIdRoles(ctx, orgId, tenantId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse(rsp)
-}
-
-// GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse List an organization's CI workload-identity trust policies
-//
-// Requires the `workload_identity:read` permission on `org_id`, held by the owner and auditor organization roles.
-// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
-// `meta.total` (the filtered count) is always present. Each policy carries the names of its tenant, service principal and creator.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-func (c *ClientWithResponses) GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, orgId string, params *GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error) {
-	rsp, err := c.GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies(ctx, orgId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse(rsp)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBodyWithResponse Add a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in `tenant_id`, which must be the caller's current
-// tenant: an owner manages another tenant's policies by switching to it.
-// A matching workload gets a token owned by `service_principal_id` (a service principal
-// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-// registry permissions only, each held by the caller (403 permission_escalation
-// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-// `role` is no longer accepted (422).
-// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-// one's specificity score while still able to match overlapping claims is rejected.
-// Every refusal after the organization checks is audited as
-// `workload_identity.trust_policy.create_refused`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse(rsp)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse Add a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in `tenant_id`, which must be the caller's current
-// tenant: an owner manages another tenant's policies by switching to it.
-// A matching workload gets a token owned by `service_principal_id` (a service principal
-// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
-// registry permissions only, each held by the caller (403 permission_escalation
-// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
-// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
-// `role` is no longer accepted (422).
-// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
-// crosses a "/"); environment is exact-match only. A policy that would tie an existing
-// one's specificity score while still able to match overlapping claims is rejected.
-// Every refusal after the organization checks is audited as
-// `workload_identity.trust_policy.create_refused`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPolicies(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse(rsp)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse Try claims against the trust policies
-//
-// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-// token: it runs the sample claims through the same matching an exchange uses and reports, per
-// policy of the provider, whether it matches and the first condition that fails, plus the
-// winning policy. Not audited.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse(rsp)
-}
-
-// PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithResponse Try claims against the trust policies
-//
-// Requires the `workload_identity:read` permission on `org_id`. Mints nothing and verifies no
-// token: it runs the sample claims through the same matching an exchange uses and reports, per
-// policy of the provider, whether it matches and the first condition that fails, plus the
-// winning policy. Not audited.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/v1/organizations/{org_id}/workload-identity/trust-policies/test (the `PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest` operationId).
-func (c *ClientWithResponses) PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithResponse(ctx context.Context, orgId string, body PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse, error) {
-	rsp, err := c.PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTest(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse(rsp)
-}
-
-// DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Remove a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id`, held by the owner organization role.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-func (c *ClientWithResponses) DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, orgId string, policyId string, reqEditors ...RequestEditorFn) (*DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
-	rsp, err := c.DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId(ctx, orgId, policyId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp)
-}
-
-// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse Change a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in the policy's tenant, which must be the caller's current
-// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-// policy cannot change (422): delete it and add another. The same validation as on create
-// applies, and the scope fields (service principal, permissions, registry scope, registries)
-// are held to the escalation rules only when one of them changes. Audited as
-// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse(ctx context.Context, orgId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
-	rsp, err := c.PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithBody(ctx, orgId, policyId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp)
-}
-
-// PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Change a CI workload-identity trust policy
-//
-// Requires the `workload_identity:write` permission on `org_id` (owner organization role)
-// and `service_principals:write` in the policy's tenant, which must be the caller's current
-// tenant. A key present is set, an absent key is left as it is. The provider and tenant of a
-// policy cannot change (422): delete it and add another. The same validation as on create
-// applies, and the scope fields (service principal, permissions, registry scope, registries)
-// are held to the escalation rules only when one of them changes. Audited as
-// `workload_identity.trust_policy.update` (the changed fields in Detail, the policy in Metadata).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/v1/organizations/{org_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
-func (c *ClientWithResponses) PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, orgId string, policyId string, body PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
-	rsp, err := c.PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyId(ctx, orgId, policyId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp)
+	return ParseGetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse(rsp)
 }
 
 // GetApiV1PermissionsWithResponse List the permission catalog
@@ -67246,7 +70986,7 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdArtifactsGovernanceWithR
 //
 // Requires the `governance:read` permission on `tenant_id` (held by the `admin`, `security_manager` and `auditor` roles).
 // With no query parameters, every override is returned (the original behaviour); `meta` is always present (total, batch) and `has_more` is false.
-// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
+// Filters: decision (block, allow; comma-separated or repeated), ecosystem (comma-separated or repeated; covers the ecosystem's mirrors' packages and those published to its hosted registries), hosted (true or false narrows to one of the two; alone it covers every ecosystem), q (case-insensitive substring of name or reason), set_by (user ids and/or "automated"; comma-separated or repeated).
 // sort is set_at (default) or name; dir (alias order) is asc or desc (default desc). Rows are only truncated when limit or cursor is given: limit (default 50 once paging, max 200) with the opaque cursor from meta.next_cursor. meta.total counts every row matching the filters, so limit=1&decision=block is a cheap count.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -67337,7 +71077,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdArtifactsLookupWithResponse
 
 // GetApiV1TenantsTenantIdArtifactsProvenanceWithResponse List a tenant's recorded provenance statements
 //
-// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name.
+// Requires the `provenance:read` permission on `tenant_id`. Most recent first, optionally narrowed by ecosystem/name. An ecosystem covers its mirrors' packages and those published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every ecosystem.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67621,6 +71361,90 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdEverHostedWithResponse(ctx 
 	return ParseGetApiV1TenantsTenantIdEverHostedResponse(rsp)
 }
 
+// GetApiV1TenantsTenantIdImageAdvisoriesWithResponse Get a mirrored image's advisory evaluation
+//
+// Requires the `sbom:read` permission on `tenant_id`. The packages an image's SBOM lists, checked
+// against OSV advisories in the background after the image is cached. state not_evaluated (with
+// a reason) means nothing is known yet, never that the image is clean; stale means the advisory
+// data changed since and a new evaluation is queued. Packages that cannot be checked are listed
+// in unevaluated, by reason. blocks marks the vulnerabilities that refuse a later pull in block mode.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories (the `GetApiV1TenantsTenantIdImageAdvisories` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdImageAdvisoriesWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdImageAdvisoriesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdImageAdvisoriesResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdImageAdvisories(ctx, tenantId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdImageAdvisoriesResponse(rsp)
+}
+
+// GetApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse List a tenant's image advisory exceptions
+//
+// Requires the `governance:read` permission on `tenant_id`. Expired exceptions are listed too;
+// they no longer let anything through.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `GetApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdImageAdvisoriesExceptions(ctx, tenantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBodyWithResponse Let a vulnerability through image advisory blocking
+//
+// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+// package or only component (a purl without its version). reason is required.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithBody(ctx, tenantId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse Let a vulnerability through image advisory blocking
+//
+// Requires the `governance:write` permission on `tenant_id`. Until expires_at (at most a year
+// ahead), a pull is not refused for vulnerability_id, in every image or only digest, for every
+// package or only component (a purl without its version). reason is required.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/image-advisories/exceptions (the `PostApiV1TenantsTenantIdImageAdvisoriesExceptions` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdImageAdvisoriesExceptionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdImageAdvisoriesExceptions(ctx, tenantId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse(rsp)
+}
+
+// DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdWithResponse Remove an image advisory exception
+//
+// Requires the `governance:write` permission on `tenant_id`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/tenants/{tenant_id}/image-advisories/exceptions/{exception_id} (the `DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId` operationId).
+func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdWithResponse(ctx context.Context, tenantId string, exceptionId string, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse, error) {
+	rsp, err := c.DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionId(ctx, tenantId, exceptionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse(rsp)
+}
+
 // GetApiV1TenantsTenantIdInvitesWithResponse List pending GitHub invites
 //
 // Requires the `users:read` permission on `tenant_id`. Live (not yet accepted) invites
@@ -67764,6 +71588,21 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdLicensePolicyWithResponse(c
 	return ParsePutApiV1TenantsTenantIdLicensePolicyResponse(rsp)
 }
 
+// GetApiV1TenantsTenantIdOciImagesBuildInfoWithResponse Get a mirrored image's build info
+//
+// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's build info: the base image, source and revision annotations of one platform image pulled through a Docker mirror, and what its BuildKit SLSA provenance says (builder, source, the images the build pulled in, the Dockerfile). One entry per mirror the image was pulled through, leaving out any the caller may not reach. The upstream reports all of it and none of it is verified. Empty (not 404) for an image no Docker mirror has recorded.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/oci-images/build-info (the `GetApiV1TenantsTenantIdOciImagesBuildInfo` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdOciImagesBuildInfoWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdOciImagesBuildInfoParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdOciImagesBuildInfoResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdOciImagesBuildInfo(ctx, tenantId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdOciImagesBuildInfoResponse(rsp)
+}
+
 // GetApiV1TenantsTenantIdOciImagesChartMetadataWithResponse Get one Helm chart's Chart.yaml-derived metadata
 //
 // Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Chart metadata card: chart/app version, description, dependencies, and maintainers, extracted from the chart config blob's own JSON body, recorded the first time kurra downloaded that config blob from upstream. found is false (not 404) for a config digest kurra has never downloaded, downloaded before this was recorded, or that isn't a Helm chart config at all.
@@ -67781,7 +71620,7 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdOciImagesChartMetadataWithR
 
 // GetApiV1TenantsTenantIdOciImagesHistoryWithResponse Get one image config's build history
 //
-// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream. Empty (not 404) for a config digest kurra has never downloaded, or downloaded before this was recorded.
+// Requires the `oci_images:read` permission on `tenant_id`. Backs a package detail page's Layers panel: the per-layer "created by" command extracted from the image config blob's own "history" array, recorded the first time kurra downloaded that config blob from upstream, or read back from the tenant's cache the first time it is asked for. Empty (not 404) for a config digest this tenant has not cached.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67976,9 +71815,9 @@ func (c *ClientWithResponses) PatchApiV1TenantsTenantIdRegistriesRegistryIdWithR
 	return ParsePatchApiV1TenantsTenantIdRegistriesRegistryIdResponse(rsp)
 }
 
-// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Remove a mirror registry IP allowlist entry
+// DeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Remove a registry client IP allowlist entry
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -67991,9 +71830,9 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdRegistriesRegistryIdAcce
 	return ParseDeleteApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistResponse(rsp)
 }
 
-// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse List a mirror registry's IP allowlist entries
+// GetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse List a registry's client IP allowlist entries
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68006,9 +71845,9 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdAccessA
 	return ParseGetApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistResponse(rsp)
 }
 
-// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBodyWithResponse Add a mirror registry IP allowlist entry
+// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithBodyWithResponse Add a registry client IP allowlist entry
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68021,9 +71860,9 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesRegistryIdAccess
 	return ParsePostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistResponse(rsp)
 }
 
-// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Add a mirror registry IP allowlist entry
+// PostApiV1TenantsTenantIdRegistriesRegistryIdAccessAllowlistWithResponse Add a registry client IP allowlist entry
 //
-// Requires the `admin` role on `tenant_id`.
+// Requires the `admin` role on `tenant_id`. The registry may be hosted or a mirror.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -71005,8 +74844,10 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdRolesRoleIdWithResponse(ctx
 // GetApiV1TenantsTenantIdSbomWithResponse Get an artifact's SBOM status
 //
 // Requires the `sbom:read` permission on `tenant_id`. digest is a manifest digest (docker or
-// helm only). status "not_available" (a 200, not a 404) means generation was never
-// triggered for this artifact at all.
+// helm), whose SBOM kurra generates in CycloneDX, or a homebrew bottle's digest, whose SBOM
+// is the SPDX one the bottle embeds. status "not_available" (a 200, not a 404) means generation
+// was never triggered for this artifact at all; "absent" means the bottle has no SBOM kurra can
+// read, with the reason in error.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -71036,11 +74877,12 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdSbomDownloadWithResponse(ct
 	return ParseGetApiV1TenantsTenantIdSbomDownloadResponse(rsp)
 }
 
-// PostApiV1TenantsTenantIdSbomRetryWithResponse Retry a failed SBOM generation
+// PostApiV1TenantsTenantIdSbomRetryWithResponse Generate an SBOM again
 //
 // Requires the `security_manager` role (or the `admin` role) on `tenant_id`.
-// Re-triggers generation for a document currently in status "failed": a no-op
-// (still 200) for any other status, so it's always safe to call.
+// Resets the document to "pending" and generates it again: retries a failed
+// generation, or regenerates a ready one. A generation already queued or running
+// is not started twice.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -71069,6 +74911,21 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdSecurityAdvisoriesWithRespo
 	return ParseGetApiV1TenantsTenantIdSecurityAdvisoriesResponse(rsp)
 }
 
+// GetApiV1TenantsTenantIdSecurityAdvisoriesRowWithResponse Get every advisory of one row of this tenant's security advisories
+//
+// Requires the `governance:read` permission on `tenant_id`, like the list. The list carries at most the ten most severe advisories per row; this returns them all, most severe first, with the same fields and EPSS and KEV readings. The row is a version this tenant has cached (ecosystem, name, version), or a mirrored image (ecosystem docker, version its manifest digest). A version the tenant has not cached, or with nothing on file, is a 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/security/advisories/row (the `GetApiV1TenantsTenantIdSecurityAdvisoriesRow` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdSecurityAdvisoriesRowWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdSecurityAdvisoriesRowParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdSecurityAdvisoriesRow(ctx, tenantId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse(rsp)
+}
+
 // GetApiV1TenantsTenantIdSecurityAdvisoryVerdictsWithResponse List a tenant's automatic advisory block verdicts
 //
 // Requires the `governance:read` permission on `tenant_id` (held by the `admin`, `security_manager` and `auditor` roles). Returns
@@ -71091,7 +74948,9 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdSecurityAdvisoryVerdictsWit
 // Requires `governance:read`. Every artifact a gate blocked for this tenant (manual governance, advisory
 // checks, license policy, typosquat reputation, minimum release age), including ones never cached because
 // the block stopped the first pull. Newest first. status, gate and ecosystem each accept a comma-separated
-// or repeated list; an unknown status or gate is a 422. block_count counts refused downloads.
+// or repeated list; an unknown status or gate is a 422. An ecosystem covers its mirrors' packages and those
+// published to its hosted registries; hosted narrows the list to one of the two, and given alone covers every
+// ecosystem. block_count counts refused downloads.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -71479,6 +75338,25 @@ func (c *ClientWithResponses) PutApiV1TenantsTenantIdShadowOverridesWithResponse
 	return ParsePutApiV1TenantsTenantIdShadowOverridesResponse(rsp)
 }
 
+// GetApiV1TenantsTenantIdSigningKeysWithResponse List a tenant's signing keys
+//
+// Requires the `registries:admin` permission on `tenant_id`. Each entry is one public key
+// (a key type and fingerprint) with every active registry it is registered on, so a key reused
+// across registries is listed once. Revoked registrations stay listed with `revoked_at` set,
+// and the key of a removed registry is left out. Revoke a key on a registry with the registry's
+// signing-key revoke endpoint, using that registry's `key_id`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/signing-keys (the `GetApiV1TenantsTenantIdSigningKeys` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdSigningKeysWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdSigningKeysResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdSigningKeys(ctx, tenantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdSigningKeysResponse(rsp)
+}
+
 // GetApiV1TenantsTenantIdUpstreamCredentialsWithResponse List upstream credentials
 //
 // Requires the `credentials:read` permission on `tenant_id`. Secrets are never included.
@@ -71505,6 +75383,10 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdUpstreamCredentialsWithResp
 // write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 // required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 // credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+// lowers what kurra sends; the deployment's own upstream limits still apply.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -71523,6 +75405,10 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdUpstreamCredentialsWithBod
 // write-only: never echoed back, here or by any other endpoint. `allowed_upstreams` is
 // required: the URL prefixes (1 to 25) the credential may be sent to. A registry can use the
 // credential only when its `upstream_url` equals one or lies below it on a path-segment boundary.
+// `upstream_rate_limit` (optional) caps the calls kurra makes with the credential, from every
+// mirror that uses it, artifacts and metadata together: `requests_per_second` (more than 0, at
+// most 10000, fractions allowed) and `burst` (1 to 10000, default the rate rounded up). It only
+// lowers what kurra sends; the deployment's own upstream limits still apply.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -71577,7 +75463,9 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdUpstreamCredentialsUpstream
 // next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 // may be sent to: removing entries needs nothing more, but adding or replacing one requires
 // `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-// in any state would be left outside the new list.
+// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+// the credential applies the change on its next upstream call.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -71598,7 +75486,9 @@ func (c *ClientWithResponses) PatchApiV1TenantsTenantIdUpstreamCredentialsUpstre
 // next upstream fetch. `allowed_upstreams` replaces the list of URL prefixes the credential
 // may be sent to: removing entries needs nothing more, but adding or replacing one requires
 // `secret` in the same request (422 otherwise), and it is refused with 409 while a registry
-// in any state would be left outside the new list.
+// in any state would be left outside the new list. `upstream_rate_limit` replaces the
+// credential's rate limit (see the create endpoint), `null` removes it; every mirror using
+// the credential applies the change on its next upstream call.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -71873,6 +75763,248 @@ func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdUsersUserIdSessionsSessi
 		return nil, err
 	}
 	return ParseDeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBodyWithResponse Exchange a CI-issued identity token for a kurra token
+//
+// No kurra credential required — that's the point. The presented token is verified
+// against the named provider's own issuer/audience/signature, matched against this
+// tenant's trust policies only (most-specific match wins; a policy whose
+// service principal is deleted never matches), and exchanged for a short-lived token
+// owned by the policy's service principal, holding exactly the policy's permissions and
+// registry scope. Like every token of that principal, it is bounded by the principal's
+// live role and stops working when the principal is disabled or deleted. The lifetime is
+// the organization's workload-identity token TTL. Refused (403, audited) when the
+// principal is disabled or deleted, its role no longer grants a permission of the policy,
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithBody(ctx, tenantId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithResponse Exchange a CI-issued identity token for a kurra token
+//
+// No kurra credential required — that's the point. The presented token is verified
+// against the named provider's own issuer/audience/signature, matched against this
+// tenant's trust policies only (most-specific match wins; a policy whose
+// service principal is deleted never matches), and exchanged for a short-lived token
+// owned by the policy's service principal, holding exactly the policy's permissions and
+// registry scope. Like every token of that principal, it is bounded by the principal's
+// live role and stops working when the principal is disabled or deleted. The lifetime is
+// the organization's workload-identity token TTL. Refused (403, audited) when the
+// principal is disabled or deleted, its role no longer grants a permission of the policy,
+// or a selected-registries policy has no registry left. A token that fails verification,
+// or matches no trust policy, is refused without an audit entry. Requires
+// entitlement.FeatureWorkloadIdentity to be licensed for the tenant's organization; an
+// unknown or deleted tenant is answered like an unlicensed one. The body is limited to
+// 32 KiB and the endpoint is rate limited per client address, per tenant and per organization.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/exchange (the `PostApiV1TenantsTenantIdWorkloadIdentityExchange` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityExchangeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdWorkloadIdentityExchange(ctx, tenantId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse(rsp)
+}
+
+// GetApiV1TenantsTenantIdWorkloadIdentityProvidersWithResponse List the CI providers a tenant's trust policies can name
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+// current tenant, and the workload_identity entitlement. Only providers this server has
+// registered are listed. Each carries its issuer, the audience every token must be requested
+// with, what each policy field means for it and an example.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/providers (the `GetApiV1TenantsTenantIdWorkloadIdentityProviders` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdWorkloadIdentityProvidersWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdWorkloadIdentityProviders(ctx, tenantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse(rsp)
+}
+
+// GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse List a tenant's CI workload-identity trust policies
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's current
+// tenant (held by the admin, security_manager and auditor tenant roles).
+// Newest first, keyset on (created_at, id). With neither `limit` nor `cursor` the list comes in one go (capped at 1000);
+// `meta.total` (the filtered count) is always present. Each policy carries the names of its service principal and creator.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, tenantId string, params *GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdWorkloadIdentityTrustPolicies(ctx, tenantId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBodyWithResponse Add a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+// A matching workload gets a token owned by `service_principal_id` (a service principal
+// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+// registry permissions only, each held by the caller (403 permission_escalation
+// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+// `role` is no longer accepted (422).
+// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+// one's specificity score while still able to match overlapping claims is rejected, whichever
+// tenant of the organization holds it: an exchange matches across the organization.
+// Every refusal after the tenant checks is audited as
+// `workload_identity.trust_policy.create_refused`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithBody(ctx, tenantId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse Add a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant (the admin tenant role holds both).
+// A matching workload gets a token owned by `service_principal_id` (a service principal
+// of the tenant) holding exactly `permissions` and the registry scope. `permissions`:
+// registry permissions only, each held by the caller (403 permission_escalation
+// otherwise) and granted by the principal's role (422 otherwise). `registry_scope`:
+// `all`, or `selected` with `registry_ids` of the tenant that the caller may use.
+// `role` is no longer accepted (422).
+// repository/ref accept an exact string or a glob ("*"/"?", path.Match syntax — never
+// crosses a "/"); environment is exact-match only. A policy that would tie an existing
+// one's specificity score while still able to match overlapping claims is rejected, whichever
+// tenant of the organization holds it: an exchange matches across the organization.
+// Every refusal after the tenant checks is audited as
+// `workload_identity.trust_policy.create_refused`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdWorkloadIdentityTrustPolicies(ctx, tenantId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse Try claims against a tenant's trust policies
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+// matches and the first condition that fails, plus the winning policy. Not audited.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBodyWithResponse(ctx context.Context, tenantId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithBody(ctx, tenantId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse(rsp)
+}
+
+// PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithResponse Try claims against a tenant's trust policies
+//
+// Requires the `workload_identity:read` permission in `tenant_id`, which must be the caller's
+// current tenant. Mints nothing and verifies no token: it runs the sample claims through the
+// same matching an exchange addressed to this tenant uses, and reports per policy whether it
+// matches and the first condition that fails, plus the winning policy. Not audited.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/test (the `PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest` operationId).
+func (c *ClientWithResponses) PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithResponse(ctx context.Context, tenantId string, body PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse, error) {
+	rsp, err := c.PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTest(ctx, tenantId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse(rsp)
+}
+
+// DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Remove a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` permission in `tenant_id`, which must be the caller's
+// current tenant (held by the admin tenant role). Another tenant's policy is not found.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+func (c *ClientWithResponses) DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, tenantId string, policyId string, reqEditors ...RequestEditorFn) (*DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
+	rsp, err := c.DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId(ctx, tenantId, policyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp)
+}
+
+// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse Change a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+// A key present is set, an absent key is left as it is. The provider of a policy cannot
+// change (422): delete it and add another. The same validation as on create
+// applies, and the scope fields (service principal, permissions, registry scope, registries)
+// are held to the escalation rules only when one of them changes. Audited as
+// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+func (c *ClientWithResponses) PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBodyWithResponse(ctx context.Context, tenantId string, policyId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
+	rsp, err := c.PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithBody(ctx, tenantId, policyId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp)
+}
+
+// PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse Change a CI workload-identity trust policy
+//
+// Requires the `workload_identity:write` and `service_principals:write` permissions in
+// `tenant_id`, which must be the caller's current tenant; another tenant's policy is not found.
+// A key present is set, an absent key is left as it is. The provider of a policy cannot
+// change (422): delete it and add another. The same validation as on create
+// applies, and the scope fields (service principal, permissions, registry scope, registries)
+// are held to the escalation rules only when one of them changes. Audited as
+// `workload_identity.trust_policy.update` (the policy, and each changed field's old and new value, in Metadata).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/tenants/{tenant_id}/workload-identity/trust-policies/{policy_id} (the `PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId` operationId).
+func (c *ClientWithResponses) PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse(ctx context.Context, tenantId string, policyId string, body PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
+	rsp, err := c.PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyId(ctx, tenantId, policyId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp)
 }
 
 // GetApkSlugPathWithResponse Alpine apk repository protocol
@@ -72365,6 +76497,58 @@ func (c *ClientWithResponses) GetHelmSlugIndexYamlWithResponse(ctx context.Conte
 	return ParseGetHelmSlugIndexYamlResponse(rsp)
 }
 
+// GetHomebrewApiFileWithResponse Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /homebrew/api/{file} (the `GetHomebrewApiFile` operationId).
+func (c *ClientWithResponses) GetHomebrewApiFileWithResponse(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*GetHomebrewApiFileResponse, error) {
+	rsp, err := c.GetHomebrewApiFile(ctx, file, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHomebrewApiFileResponse(rsp)
+}
+
+// HeadHomebrewApiFileWithResponse Homebrew's signed formula metadata (HOMEBREW_API_DOMAIN)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /homebrew/api/{file} (the `HeadHomebrewApiFile` operationId).
+func (c *ClientWithResponses) HeadHomebrewApiFileWithResponse(ctx context.Context, file string, reqEditors ...RequestEditorFn) (*HeadHomebrewApiFileResponse, error) {
+	rsp, err := c.HeadHomebrewApiFile(ctx, file, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadHomebrewApiFileResponse(rsp)
+}
+
+// GetHomebrewSlugV2PathWithResponse Homebrew bottle mirror (OCI distribution subset)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /homebrew/{slug}/v2/{path} (the `GetHomebrewSlugV2Path` operationId).
+func (c *ClientWithResponses) GetHomebrewSlugV2PathWithResponse(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*GetHomebrewSlugV2PathResponse, error) {
+	rsp, err := c.GetHomebrewSlugV2Path(ctx, slug, path, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHomebrewSlugV2PathResponse(rsp)
+}
+
+// HeadHomebrewSlugV2PathWithResponse Homebrew bottle mirror (OCI distribution subset)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /homebrew/{slug}/v2/{path} (the `HeadHomebrewSlugV2Path` operationId).
+func (c *ClientWithResponses) HeadHomebrewSlugV2PathWithResponse(ctx context.Context, slug string, path string, reqEditors ...RequestEditorFn) (*HeadHomebrewSlugV2PathResponse, error) {
+	rsp, err := c.HeadHomebrewSlugV2Path(ctx, slug, path, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadHomebrewSlugV2PathResponse(rsp)
+}
+
 // GetMavenSlugPathWithResponse Maven 2 repository protocol
 //
 // path captures the whole remaining Maven 2 layout path
@@ -72407,7 +76591,15 @@ func (c *ClientWithResponses) GetMavenSlugPathWithResponse(ctx context.Context, 
 //
 // On a hosted registry the same headers as GET (Content-Length, Content-Type,
 // ETag, Last-Modified, Accept-Ranges and the x-checksum headers) without the body,
-// and 304 for matching validators. A mirror answers 404.
+// and 304 for matching validators. On a mirror the same status and refusals as GET,
+// after the same checks. A cached file is answered from storage with the headers
+// GET sends (Content-Length, Last-Modified, Accept-Ranges); a file not cached is
+// answered from a HEAD to the upstream, with its Content-Length, and nothing is
+// downloaded or cached. A 404 or 410 from the upstream is answered as it is. When
+// the upstream does not answer HEAD, or a signature or attestation policy that
+// judges the file's bytes is in force, the file is fetched and cached as GET would.
+// maven-metadata.xml, its checksums and `.meta/` files are answered from the same
+// live, in-memory copy GET serves.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -75863,6 +80055,48 @@ func ParsePostApiV1OrganizationsOrgIdPeriodicJobsKindRunsResponse(rsp *http.Resp
 	return response, nil
 }
 
+// ParseGetApiV1OrganizationsOrgIdRolesResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdRolesWithResponse call
+func ParseGetApiV1OrganizationsOrgIdRolesResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdRolesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1OrganizationsOrgIdRolesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]OrgRoleDefinition `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiV1OrganizationsOrgIdSecurityBlockedArtifactsResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsWithResponse call
 func ParseGetApiV1OrganizationsOrgIdSecurityBlockedArtifactsResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdSecurityBlockedArtifactsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -76287,62 +80521,15 @@ func ParsePatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdResponse(rsp *ht
 	return response, nil
 }
 
-// ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewWithResponse call
-func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse, error) {
+// ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse call
+func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingPreviewResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SsoMappingPreview
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse call
-func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse{
+	response := &GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -76350,7 +80537,7 @@ func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRespon
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Data *[]SsoMappingRule `json:"data,omitempty"`
+			Data *[]SsoBinding `json:"data,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -76376,15 +80563,15 @@ func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRespon
 	return response, nil
 }
 
-// ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesWithResponse call
-func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse, error) {
+// ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsWithResponse call
+func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesResponse{
+	response := &PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -76392,12 +80579,19 @@ func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest struct {
-			Data *[]SsoMappingRule `json:"data,omitempty"`
+			Data *[]SsoBinding `json:"data,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ApiErrorResponse
@@ -76432,15 +80626,328 @@ func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRespo
 	return response, nil
 }
 
-// ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse parses an HTTP response from a DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdWithResponse call
-func ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse(rsp *http.Response) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse, error) {
+// ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse parses an HTTP response from a DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse call
+func ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse(rsp *http.Response) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdMappingRulesRuleIdResponse{
+	response := &DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse parses an HTTP response from a PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdWithResponse call
+func ParsePatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse(rsp *http.Response) (*PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchApiV1OrganizationsOrgIdSsoConnectionsConnectionIdBindingsBindingIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SsoBinding
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesWithResponse call
+func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdOrgRoleRulesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]SsoOrgRoleRule `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse call
+func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]SSOPendingLink `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksWithResponse call
+func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SSOPendingLink
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse call
+func ParseGetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]SSOUnclaimedAccount `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedWithResponse call
+func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksUnclaimedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			Data *[]SSOPendingLink `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse parses an HTTP response from a DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdWithResponse call
+func ParseDeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse(rsp *http.Response) (*DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiV1OrganizationsOrgIdSsoConnectionsConnectionIdPendingLinksLinkIdResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -76468,6 +80975,62 @@ func ParsePostApiV1OrganizationsOrgIdSsoConnectionsConnectionIdRotateSecretRespo
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse parses an HTTP response from a PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderWithResponse call
+func ParsePutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse(rsp *http.Response) (*PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiV1OrganizationsOrgIdSsoConnectionsConnectionIdTenantsTenantIdBindingOrderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]SsoBinding `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ApiErrorResponse
@@ -76816,6 +81379,13 @@ func ParsePostApiV1OrganizationsOrgIdTenantsTenantIdMembersResponse(rsp *http.Re
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ApiErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -76964,83 +81534,15 @@ func ParsePostApiV1OrganizationsOrgIdTenantsTenantIdRestoreResponse(rsp *http.Re
 	return response, nil
 }
 
-// ParsePostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeWithResponse call
-func ParsePostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse, error) {
+// ParseGetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdTenantsTenantIdRolesWithResponse call
+func ParseGetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &PostApiV1OrganizationsOrgIdWorkloadIdentityExchangeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest WorkloadIdentityExchangeResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON413 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersWithResponse call
-func ParseGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse{
+	response := &GetApiV1OrganizationsOrgIdTenantsTenantIdRolesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -77048,213 +81550,12 @@ func ParseGetApiV1OrganizationsOrgIdWorkloadIdentityProvidersResponse(rsp *http.
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Data *[]WorkloadIdentityProvider `json:"data,omitempty"`
+			Data *[]CustomRole `json:"data,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse parses an HTTP response from a GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse call
-func ParseGetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse(rsp *http.Response) (*GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data *[]WorkloadIdentityTrustPolicy       `json:"data,omitempty"`
-			Meta *WorkloadIdentityTrustPolicyListMeta `json:"meta,omitempty"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesWithResponse call
-func ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest WorkloadIdentityTrustPolicy
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse parses an HTTP response from a PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestWithResponse call
-func ParsePostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse(rsp *http.Response) (*PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesTestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TestWorkloadIdentityTrustPolicyResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse parses an HTTP response from a DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse call
-func ParseDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp *http.Response) (*DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ApiErrorResponse
@@ -77269,74 +81570,6 @@ func ParseDeleteApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResp
 			return nil, err
 		}
 		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse parses an HTTP response from a PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse call
-func ParsePatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp *http.Response) (*PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PatchApiV1OrganizationsOrgIdWorkloadIdentityTrustPoliciesPolicyIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest WorkloadIdentityTrustPolicy
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ApiErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -78419,6 +82652,142 @@ func ParseGetApiV1TenantsTenantIdEverHostedResponse(rsp *http.Response) (*GetApi
 	return response, nil
 }
 
+// ParseGetApiV1TenantsTenantIdImageAdvisoriesResponse parses an HTTP response from a GetApiV1TenantsTenantIdImageAdvisoriesWithResponse call
+func ParseGetApiV1TenantsTenantIdImageAdvisoriesResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdImageAdvisoriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdImageAdvisoriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImageAdvisoryReport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse parses an HTTP response from a GetApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse call
+func ParseGetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImageAdvisoryExceptions
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse parses an HTTP response from a PostApiV1TenantsTenantIdImageAdvisoriesExceptionsWithResponse call
+func ParsePostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse(rsp *http.Response) (*PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiV1TenantsTenantIdImageAdvisoriesExceptionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ImageadvisoryException
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse parses an HTTP response from a DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdWithResponse call
+func ParseDeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse(rsp *http.Response) (*DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiV1TenantsTenantIdImageAdvisoriesExceptionsExceptionIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseGetApiV1TenantsTenantIdInvitesResponse parses an HTTP response from a GetApiV1TenantsTenantIdInvitesWithResponse call
 func ParseGetApiV1TenantsTenantIdInvitesResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdInvitesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -78659,6 +83028,48 @@ func ParsePutApiV1TenantsTenantIdLicensePolicyResponse(rsp *http.Response) (*Put
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1TenantsTenantIdOciImagesBuildInfoResponse parses an HTTP response from a GetApiV1TenantsTenantIdOciImagesBuildInfoWithResponse call
+func ParseGetApiV1TenantsTenantIdOciImagesBuildInfoResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdOciImagesBuildInfoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdOciImagesBuildInfoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]OciBuildInfo `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
@@ -84996,6 +89407,56 @@ func ParseGetApiV1TenantsTenantIdSecurityAdvisoriesResponse(rsp *http.Response) 
 	return response, nil
 }
 
+// ParseGetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse parses an HTTP response from a GetApiV1TenantsTenantIdSecurityAdvisoriesRowWithResponse call
+func ParseGetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdSecurityAdvisoriesRowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *SecurityAdvisory     `json:"data,omitempty"`
+			Meta *SecurityAdvisoryMeta `json:"meta,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiV1TenantsTenantIdSecurityAdvisoryVerdictsResponse parses an HTTP response from a GetApiV1TenantsTenantIdSecurityAdvisoryVerdictsWithResponse call
 func ParseGetApiV1TenantsTenantIdSecurityAdvisoryVerdictsResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdSecurityAdvisoryVerdictsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -85990,6 +90451,48 @@ func ParsePutApiV1TenantsTenantIdShadowOverridesResponse(rsp *http.Response) (*P
 	return response, nil
 }
 
+// ParseGetApiV1TenantsTenantIdSigningKeysResponse parses an HTTP response from a GetApiV1TenantsTenantIdSigningKeysWithResponse call
+func ParseGetApiV1TenantsTenantIdSigningKeysResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdSigningKeysResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdSigningKeysResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]TenantSigningKey `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiV1TenantsTenantIdUpstreamCredentialsResponse parses an HTTP response from a GetApiV1TenantsTenantIdUpstreamCredentialsWithResponse call
 func ParseGetApiV1TenantsTenantIdUpstreamCredentialsResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdUpstreamCredentialsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -86719,6 +91222,392 @@ func ParseDeleteApiV1TenantsTenantIdUsersUserIdSessionsSessionIdResponse(rsp *ht
 	return response, nil
 }
 
+// ParsePostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse parses an HTTP response from a PostApiV1TenantsTenantIdWorkloadIdentityExchangeWithResponse call
+func ParsePostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse(rsp *http.Response) (*PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiV1TenantsTenantIdWorkloadIdentityExchangeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkloadIdentityExchangeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse parses an HTTP response from a GetApiV1TenantsTenantIdWorkloadIdentityProvidersWithResponse call
+func ParseGetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdWorkloadIdentityProvidersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]WorkloadIdentityProvider `json:"data,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse parses an HTTP response from a GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse call
+func ParseGetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data *[]WorkloadIdentityTrustPolicy       `json:"data,omitempty"`
+			Meta *WorkloadIdentityTrustPolicyListMeta `json:"meta,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse parses an HTTP response from a PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesWithResponse call
+func ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse(rsp *http.Response) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest WorkloadIdentityTrustPolicy
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse parses an HTTP response from a PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestWithResponse call
+func ParsePostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse(rsp *http.Response) (*PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesTestResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TestWorkloadIdentityTrustPolicyResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse parses an HTTP response from a DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse call
+func ParseDeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp *http.Response) (*DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse parses an HTTP response from a PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdWithResponse call
+func ParsePatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse(rsp *http.Response) (*PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchApiV1TenantsTenantIdWorkloadIdentityTrustPoliciesPolicyIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkloadIdentityTrustPolicy
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApkSlugPathResponse parses an HTTP response from a GetApkSlugPathWithResponse call
 func ParseGetApkSlugPathResponse(rsp *http.Response) (*GetApkSlugPathResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -87104,6 +91993,70 @@ func ParseGetHelmSlugIndexYamlResponse(rsp *http.Response) (*GetHelmSlugIndexYam
 	}
 
 	response := &GetHelmSlugIndexYamlResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetHomebrewApiFileResponse parses an HTTP response from a GetHomebrewApiFileWithResponse call
+func ParseGetHomebrewApiFileResponse(rsp *http.Response) (*GetHomebrewApiFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHomebrewApiFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadHomebrewApiFileResponse parses an HTTP response from a HeadHomebrewApiFileWithResponse call
+func ParseHeadHomebrewApiFileResponse(rsp *http.Response) (*HeadHomebrewApiFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadHomebrewApiFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetHomebrewSlugV2PathResponse parses an HTTP response from a GetHomebrewSlugV2PathWithResponse call
+func ParseGetHomebrewSlugV2PathResponse(rsp *http.Response) (*GetHomebrewSlugV2PathResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHomebrewSlugV2PathResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadHomebrewSlugV2PathResponse parses an HTTP response from a HeadHomebrewSlugV2PathWithResponse call
+func ParseHeadHomebrewSlugV2PathResponse(rsp *http.Response) (*HeadHomebrewSlugV2PathResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadHomebrewSlugV2PathResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

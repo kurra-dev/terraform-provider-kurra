@@ -49,7 +49,7 @@ func TestGetTrustPolicy_FindsItemOnLaterPage(t *testing.T) {
 		"c2": page("c3", "pol_3"),
 		"c3": page("", "pol_4"),
 	})
-	got, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_3")
+	got, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_3")
 	if err != nil || got.ID != "pol_3" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
@@ -63,7 +63,7 @@ func TestGetTrustPolicy_NotFoundAfterLastPage(t *testing.T) {
 		"":   page("c2", "pol_1"),
 		"c2": page("", "pol_2"),
 	})
-	_, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "org_1", "pol_missing")
+	_, err := c.GetWorkloadIdentityTrustPolicy(t.Context(), "ten_1", "pol_missing")
 	if !IsNotFound(err) {
 		t.Fatalf("err = %v, want not-found", err)
 	}

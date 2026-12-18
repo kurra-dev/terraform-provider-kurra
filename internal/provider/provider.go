@@ -189,7 +189,9 @@ func (p *KurraProvider) Resources(_ context.Context) []func() resource.Resource 
 		NewRoleResource,
 		NewOrgMembershipResource,
 		NewSSOConnectionResource,
-		NewSSOMappingRuleResource,
+		NewSSOBindingResource,
+		NewSSOBindingOrderResource,
+		NewImageAdvisoryExceptionResource,
 		NewNetworkAllowlistEntryResource,
 		NewRegistryAllowlistEntryResource,
 		NewLicensePolicyResource,
@@ -206,9 +208,15 @@ func (p *KurraProvider) DataSources(_ context.Context) []func() datasource.DataS
 		NewAuditEventsDataSource,
 		NewArtifactsDataSource,
 		NewOCIImageDataSource,
+		NewOCIBuildInfoDataSource,
+		NewImageAdvisoriesDataSource,
+		NewSigningKeysDataSource,
 		NewBlockedArtifactsDataSource,
 		NewDeliveryCapabilitiesDataSource,
 		NewWorkloadIdentityProvidersDataSource,
+		NewSSOOrgRoleRulesDataSource,
+		NewOrgRolesDataSource,
+		NewTenantRolesDataSource,
 	}
 }
 

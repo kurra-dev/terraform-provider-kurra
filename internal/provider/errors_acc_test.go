@@ -119,7 +119,6 @@ resource "kurra_token" "tok" {
 }
 
 resource "kurra_workload_identity_trust_policy" "p" {
-  organization_id      = "org_1"
   provider_name        = "github_actions"
   repository           = "acme/*"
   ref                  = "refs/heads/main"
@@ -249,8 +248,8 @@ func TestAccErrors_importOfMissingObject(t *testing.T) {
 func TestAccErrors_malformedImportIDs(t *testing.T) {
 	_, url := newFakeKurra(t)
 	for addr, id := range map[string]string{
-		"kurra_service_principal.sp":  "just-one-part",
-		"kurra_sso_mapping_rule.rule": "org_1/conn_only",
+		"kurra_service_principal.sp": "just-one-part",
+		"kurra_sso_binding.binding":  "org_1/conn_only",
 	} {
 		t.Run(addr, func(t *testing.T) {
 			resource.ParallelTest(t, resource.TestCase{
@@ -266,7 +265,7 @@ resource "kurra_sso_connection" "conn" {
   oidc_client_secret = "s"
 }
 
-resource "kurra_sso_mapping_rule" "rule" {
+resource "kurra_sso_binding" "binding" {
   organization_id = "org_1"
   connection_id   = kurra_sso_connection.conn.id
   attribute       = "groups"

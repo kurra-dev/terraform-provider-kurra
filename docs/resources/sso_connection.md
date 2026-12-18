@@ -3,12 +3,12 @@
 page_title: "kurra_sso_connection Resource - terraform-provider-kurra"
 subcategory: ""
 description: |-
-  Manages an organization's SSO connection (enterprise: every operation on a connection needs the sso entitlement). Set protocol = "oidc" and the oidc_* attributes, or protocol = "saml" and the saml_* attributes; kurra validates the combination server-side. Everything but protocol can be changed in place. Who gets what on login is decided by the optional default mapping (default_tenant_id + default_role) and by kurra_sso_mapping_rules; with neither, a login is refused. oidc_client_secret is write-only (requires Terraform >= 1.11) and kurra never returns it on any read: to rotate it, change the secret and bump oidc_client_secret_version. The computed URLs are the values to enter at the identity provider.
+  Manages an organization's SSO connection (enterprise: every operation on a connection needs the sso entitlement). Set protocol = "oidc" and the oidc_* attributes, or protocol = "saml" and the saml_* attributes; kurra validates the combination server-side. Everything but protocol can be changed in place. Who gets what on login is decided by the connection's kurra_sso_bindings: in each tenant the first explicit binding that matches, else the tenant's catch-all binding; a login that gets no tenant is refused. oidc_client_secret is write-only (requires Terraform >= 1.11) and kurra never returns it on any read: to rotate it, change the secret and bump oidc_client_secret_version. The computed URLs are the values to enter at the identity provider.
 ---
 
 # kurra_sso_connection (Resource)
 
-Manages an organization's SSO connection (enterprise: every operation on a connection needs the `sso` entitlement). Set `protocol = "oidc"` and the `oidc_*` attributes, or `protocol = "saml"` and the `saml_*` attributes; kurra validates the combination server-side. Everything but `protocol` can be changed in place. Who gets what on login is decided by the optional default mapping (`default_tenant_id` + `default_role`) and by `kurra_sso_mapping_rule`s; with neither, a login is refused. `oidc_client_secret` is write-only (requires Terraform >= 1.11) and kurra never returns it on any read: to rotate it, change the secret *and* bump `oidc_client_secret_version`. The computed URLs are the values to enter at the identity provider.
+Manages an organization's SSO connection (enterprise: every operation on a connection needs the `sso` entitlement). Set `protocol = "oidc"` and the `oidc_*` attributes, or `protocol = "saml"` and the `saml_*` attributes; kurra validates the combination server-side. Everything but `protocol` can be changed in place. Who gets what on login is decided by the connection's `kurra_sso_binding`s: in each tenant the first explicit binding that matches, else the tenant's catch-all binding; a login that gets no tenant is refused. `oidc_client_secret` is write-only (requires Terraform >= 1.11) and kurra never returns it on any read: to rotate it, change the secret *and* bump `oidc_client_secret_version`. The computed URLs are the values to enter at the identity provider.
 
 ## Example Usage
 
@@ -24,12 +24,9 @@ resource "kurra_sso_connection" "okta" {
   # Write-only: bump the version whenever the secret changes to rotate it.
   oidc_client_secret         = var.okta_client_secret
   oidc_client_secret_version = "1"
-
-  # Optional default mapping for logins that match no kurra_sso_mapping_rule.
-  # Leave both unset to refuse them.
-  default_tenant_id = kurra_tenant.staging.id
-  default_role      = "reader"
 }
+
+# Who gets which role is set with kurra_sso_binding resources.
 
 variable "okta_client_secret" {
   type      = string
@@ -77,8 +74,6 @@ resource "kurra_sso_connection" "adfs_manual" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-- `default_role` (String) A system role name or a `kurra_role` custom role name, resolved against `default_tenant_id`. The caller must hold every permission of the role.
-- `default_tenant_id` (String) With `default_role`, the default mapping granted when no mapping rule matches. Must belong to `organization_id`. Leave both unset for no default (then no match means no access).
 - `enabled` (Boolean) A disabled connection keeps its configuration but can't be used to sign in.
 - `oidc_client_id` (String)
 - `oidc_client_secret` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) `oidc` protocol only, required at creation. Never stored in state or returned by kurra on any read.
@@ -99,6 +94,7 @@ resource "kurra_sso_connection" "adfs_manual" {
 - `has_client_secret` (Boolean) Whether kurra holds a client secret for this (oidc) connection.
 - `id` (String) The ID of this resource.
 - `login_url` (String) The sign-in URL users start from.
+- `managed` (Boolean) Whether the connection is defined by a self-hosted instance's config file. Outside SaaS no other connection signs anyone in.
 - `metadata_url` (String) `saml` protocol: kurra's service provider metadata URL.
 - `saml_idp_cert_expires_at` (String) `saml` protocol: when the identity provider certificate expires.
 - `status` (String) `active`, or `disabled` when `enabled` is false.
