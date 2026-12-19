@@ -2541,8 +2541,8 @@ type CreateRegistryRequest struct {
 	// primary hostname; the platform hostname is created too and keeps
 	// serving. A name under the registry base domain must be one label.
 	// Any other name must be one the deployment can verify (a CNAME to the
-	// platform hostname) and counts against the registry's custom hostname
-	// limit.
+	// platform hostname and the tenant's TXT record) and counts against the
+	// registry's custom hostname limit.
 	Hostname *string `json:"hostname,omitempty"`
 
 	// Kind "mirror" | "hosted"
@@ -2830,8 +2830,9 @@ type Discovery struct {
 
 	// RegistryHostnameVerify RegistryHostnameVerify says how a custom registry hostname outside the
 	// registry base domain is proven to belong to whoever claims it: "cname"
-	// wants a CNAME record to the registry's platform hostname, checked when
-	// the hostname is claimed; "off" accepts any valid name.
+	// wants a CNAME record to the registry's platform hostname and the
+	// tenant's TXT record, checked when the hostname is claimed; "off"
+	// accepts any valid name.
 	RegistryHostnameVerify DiscoveryRegistryHostnameVerify `json:"registry_hostname_verify"`
 
 	// RegistryScheme RegistryScheme is the scheme clients use to reach a hostname-addressed
@@ -2841,8 +2842,9 @@ type Discovery struct {
 
 // DiscoveryRegistryHostnameVerify RegistryHostnameVerify says how a custom registry hostname outside the
 // registry base domain is proven to belong to whoever claims it: "cname"
-// wants a CNAME record to the registry's platform hostname, checked when
-// the hostname is claimed; "off" accepts any valid name.
+// wants a CNAME record to the registry's platform hostname and the
+// tenant's TXT record, checked when the hostname is claimed; "off"
+// accepts any valid name.
 type DiscoveryRegistryHostnameVerify string
 
 // DiscoveryRegistryScheme RegistryScheme is the scheme clients use to reach a hostname-addressed
@@ -3107,6 +3109,18 @@ type HelmChartVersion struct {
 	Repository string              `json:"repository"`
 	SizeBytes  int                 `json:"size_bytes"`
 	Version    string              `json:"version"`
+}
+
+// HostnameChallenge defines model for HostnameChallenge.
+type HostnameChallenge struct {
+	// RecordLabel RecordLabel goes in front of the hostname to make the record's name:
+	// "_kurra-challenge" for "docker.example.com" is
+	// "_kurra-challenge.docker.example.com".
+	RecordLabel string `json:"record_label"`
+
+	// RecordValue RecordValue is the record's content. It is the tenant's own, the same
+	// for every hostname, and never changes.
+	RecordValue string `json:"record_value"`
 }
 
 // ImageAdvisoryExceptions defines model for ImageAdvisoryExceptions.
@@ -8615,8 +8629,9 @@ type ClientInterface interface {
 	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
 	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+	// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+	// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 	// deployment can turn verification off.
 	//
 	// Takes any type of body and a specified content type.
@@ -8637,8 +8652,9 @@ type ClientInterface interface {
 	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
 	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+	// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+	// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 	// deployment can turn verification off.
 	//
 	// Takes a body of the `application/json` content type.
@@ -10699,6 +10715,15 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/tombstones (the `GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones(ctx context.Context, tenantId string, registryId string, params *GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiV1TenantsTenantIdRegistryHostnamesChallenge Get the tenant's hostname challenge
+	//
+	// Requires the `registries:read` permission on `tenant_id`. Returns the TXT record that shows a custom
+	// hostname outside the registry base domain is claimed by this tenant. Its value is the same for every
+	// hostname and never changes, so the record can be created before the registry is.
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge (the `GetApiV1TenantsTenantIdRegistryHostnamesChallenge` operationId).
+	GetApiV1TenantsTenantIdRegistryHostnamesChallenge(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApiV1TenantsTenantIdRegistryHostnamesHostname Release a registry hostname
 	//
@@ -15758,8 +15783,9 @@ func (c *Client) GetApiV1TenantsTenantIdRegistries(ctx context.Context, tenantId
 // base domain>` always, and `hostname` as well when given, which becomes the primary one.
 // A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 // custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 // deployment can turn verification off.
 //
 // Takes any type of body and a specified content type.
@@ -15790,8 +15816,9 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesWithBody(ctx context.Context,
 // base domain>` always, and `hostname` as well when given, which becomes the primary one.
 // A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 // custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 // deployment can turn verification off.
 //
 // Takes a body of the `application/json` content type.
@@ -19223,6 +19250,25 @@ func (c *Client) PostApiV1TenantsTenantIdRegistriesRegistryIdTerraformProvidersR
 // Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/tombstones (the `GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones` operationId).
 func (c *Client) GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones(ctx context.Context, tenantId string, registryId string, params *GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesRequest(c.Server, tenantId, registryId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiV1TenantsTenantIdRegistryHostnamesChallenge Get the tenant's hostname challenge
+//
+// Requires the `registries:read` permission on `tenant_id`. Returns the TXT record that shows a custom
+// hostname outside the registry base domain is claimed by this tenant. Its value is the same for every
+// hostname and never changes, so the record can be created before the registry is.
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge (the `GetApiV1TenantsTenantIdRegistryHostnamesChallenge` operationId).
+func (c *Client) GetApiV1TenantsTenantIdRegistryHostnamesChallenge(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiV1TenantsTenantIdRegistryHostnamesChallengeRequest(c.Server, tenantId)
 	if err != nil {
 		return nil, err
 	}
@@ -34924,6 +34970,40 @@ func NewGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesRequest(server stri
 	return req, nil
 }
 
+// NewGetApiV1TenantsTenantIdRegistryHostnamesChallengeRequest constructs an http.Request for the GetApiV1TenantsTenantIdRegistryHostnamesChallenge method
+func NewGetApiV1TenantsTenantIdRegistryHostnamesChallengeRequest(server string, tenantId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tenant_id", tenantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/tenants/%s/registry-hostnames/challenge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameRequest constructs an http.Request for the DeleteApiV1TenantsTenantIdRegistryHostnamesHostname method
 func NewDeleteApiV1TenantsTenantIdRegistryHostnamesHostnameRequest(server string, tenantId string, hostname string, params *DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameParams) (*http.Request, error) {
 	var err error
@@ -43629,8 +43709,9 @@ type ClientWithResponsesInterface interface {
 	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
 	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+	// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+	// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 	// deployment can turn verification off.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -43651,8 +43732,9 @@ type ClientWithResponsesInterface interface {
 	// base domain>` always, and `hostname` as well when given, which becomes the primary one.
 	// A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 	// custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-	// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-	// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+	// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+	// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+	// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 	// deployment can turn verification off.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -45801,6 +45883,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/v1/tenants/{tenant_id}/registries/{registry_id}/tombstones (the `GetApiV1TenantsTenantIdRegistriesRegistryIdTombstones` operationId).
 	GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesWithResponse(ctx context.Context, tenantId string, registryId string, params *GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesParams, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse, error)
+
+	// GetApiV1TenantsTenantIdRegistryHostnamesChallengeWithResponse Get the tenant's hostname challenge
+	//
+	// Requires the `registries:read` permission on `tenant_id`. Returns the TXT record that shows a custom
+	// hostname outside the registry base domain is claimed by this tenant. Its value is the same for every
+	// hostname and never changes, so the record can be created before the registry is.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge (the `GetApiV1TenantsTenantIdRegistryHostnamesChallenge` operationId).
+	GetApiV1TenantsTenantIdRegistryHostnamesChallengeWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse, error)
 
 	// DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse Release a registry hostname
 	//
@@ -62275,6 +62368,68 @@ func (r GetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse) ContentTy
 	return ""
 }
 
+type GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostnameChallenge
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApiErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ApiErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ApiErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) GetJSON200() *HostnameChallenge {
+	return r.JSON200
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) GetJSON403() *ApiErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) GetJSON404() *ApiErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) GetJSON500() *ApiErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -71692,8 +71847,9 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesWithResponse(ctx 
 // base domain>` always, and `hostname` as well when given, which becomes the primary one.
 // A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 // custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 // deployment can turn verification off.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -71720,8 +71876,9 @@ func (c *ClientWithResponses) PostApiV1TenantsTenantIdRegistriesWithBodyWithResp
 // base domain>` always, and `hostname` as well when given, which becomes the primary one.
 // A 409 on `hostname` means another registry holds it; a registry holds a limited number of
 // custom hostnames (403 `quota_exceeded`). A `hostname` outside the registry base domain is
-// verified first: it needs a CNAME record to the platform hostname, and a 422 says which
-// record to add. Kurra rechecks it periodically and releases it if it keeps failing. A
+// verified first: it needs a CNAME record to the platform hostname and the tenant's TXT record
+// (`GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge`), and a 422 says which
+// records to add. Kurra rechecks the CNAME periodically and releases it if it keeps failing. A
 // deployment can turn verification off.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -74697,6 +74854,23 @@ func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistriesRegistryIdTombsto
 		return nil, err
 	}
 	return ParseGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse(rsp)
+}
+
+// GetApiV1TenantsTenantIdRegistryHostnamesChallengeWithResponse Get the tenant's hostname challenge
+//
+// Requires the `registries:read` permission on `tenant_id`. Returns the TXT record that shows a custom
+// hostname outside the registry base domain is claimed by this tenant. Its value is the same for every
+// hostname and never changes, so the record can be created before the registry is.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/tenants/{tenant_id}/registry-hostnames/challenge (the `GetApiV1TenantsTenantIdRegistryHostnamesChallenge` operationId).
+func (c *ClientWithResponses) GetApiV1TenantsTenantIdRegistryHostnamesChallengeWithResponse(ctx context.Context, tenantId string, reqEditors ...RequestEditorFn) (*GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse, error) {
+	rsp, err := c.GetApiV1TenantsTenantIdRegistryHostnamesChallenge(ctx, tenantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse(rsp)
 }
 
 // DeleteApiV1TenantsTenantIdRegistryHostnamesHostnameWithResponse Release a registry hostname
@@ -88940,6 +89114,53 @@ func ParseGetApiV1TenantsTenantIdRegistriesRegistryIdTombstonesResponse(rsp *htt
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse parses an HTTP response from a GetApiV1TenantsTenantIdRegistryHostnamesChallengeWithResponse call
+func ParseGetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse(rsp *http.Response) (*GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiV1TenantsTenantIdRegistryHostnamesChallengeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostnameChallenge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiErrorResponse
