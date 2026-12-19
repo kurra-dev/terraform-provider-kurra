@@ -101,8 +101,9 @@ Data sources: `kurra_permissions`, `kurra_entitlements`, `kurra_usage`,
 (what `delivery_mode = "redirect"` can do per registry kind),
 `kurra_workload_identity_providers` (the CI providers a trust policy can name),
 `kurra_image_advisories` and `kurra_oci_build_info` (a container image's
-vulnerabilities and build provenance), `kurra_signing_keys`, `kurra_org_roles`,
-`kurra_tenant_roles` and `kurra_sso_org_role_rules`.
+vulnerabilities and build provenance), `kurra_registry_hostname_challenge` (the
+TXT record a custom registry hostname needs), `kurra_signing_keys`,
+`kurra_org_roles`, `kurra_tenant_roles` and `kurra_sso_org_role_rules`.
 
 Enterprise resources need the matching entitlement on your organization; kurra
 answers with a 403 or 501 otherwise and the provider reports it as-is.

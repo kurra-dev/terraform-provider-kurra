@@ -179,7 +179,8 @@ func (r *registryResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 					"OCI helm); empty otherwise. Set at creation, it becomes the primary host and the platform " +
 					"host `<slug>.<registry base domain>` keeps serving. A name under the registry base domain " +
 					"must be one label; any other name must be one the deployment can verify (a CNAME to the " +
-					"platform host) and counts against the registry's custom hostname limit (see " +
+					"platform host and the TXT record of `data.kurra_registry_hostname_challenge`, both in place " +
+					"before it is set) and counts against the registry's custom hostname limit (see " +
 					"`max_registry_hostnames` in `data.kurra_entitlements`). Changing it later makes the new " +
 					"host the primary (adding it first if needed); the previous primary keeps serving, since " +
 					"clients and lockfiles record the address.",

@@ -217,6 +217,7 @@ func (p *KurraProvider) DataSources(_ context.Context) []func() datasource.DataS
 		NewSSOOrgRoleRulesDataSource,
 		NewOrgRolesDataSource,
 		NewTenantRolesDataSource,
+		NewRegistryHostnameChallengeDataSource,
 	}
 }
 

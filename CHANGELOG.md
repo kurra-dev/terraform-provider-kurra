@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Tracks kurra `0566a6b6`** (main; enterprise `eeed248`). A custom registry
+  hostname outside the registry base domain now needs a TXT record as well as
+  the CNAME before kurra accepts it. New data source
+  `kurra_registry_hostname_challenge` returns the record, which is the same for
+  every hostname of a tenant and never changes. Hostnames already claimed are
+  not affected.
 - **Tracks kurra `1adb846d`** (main; enterprise `5f0328b`). Breaking, but this
   provider is still unreleased:
   - `kurra_sso_mapping_rule` is replaced by **`kurra_sso_binding`**: kurra

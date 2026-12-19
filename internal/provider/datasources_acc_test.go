@@ -84,6 +84,24 @@ data "kurra_usage" "t" { tenant_id = "tenant_1" }
 	})
 }
 
+func TestAccDataSources_registryHostnameChallenge(t *testing.T) {
+	_, srvURL := newCannedKurra(t, map[string]any{
+		"/api/v1/tenants/tenant_1/registry-hostnames/challenge": map[string]any{
+			"record_label": "_kurra-challenge", "record_value": "kurra-verify=abc",
+		},
+	})
+	resource.ParallelTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{{
+			Config: fakeProviderConfig(srvURL) + `data "kurra_registry_hostname_challenge" "t" { tenant_id = "tenant_1" }`,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr("data.kurra_registry_hostname_challenge.t", "record_label", "_kurra-challenge"),
+				resource.TestCheckResourceAttr("data.kurra_registry_hostname_challenge.t", "record_value", "kurra-verify=abc"),
+			),
+		}},
+	})
+}
+
 func TestAccDataSources_filteredLists(t *testing.T) {
 	canned, srvURL := newCannedKurra(t, map[string]any{
 		"/api/v1/tenants/tenant_1/security/advisories": map[string]any{
@@ -226,6 +244,7 @@ func TestAccDataSources_everyOneSurfacesAPIErrors(t *testing.T) {
 		"tenant_roles":                "data \"kurra_tenant_roles\" \"x\" {\n  organization_id = \"org_1\"\n  tenant_id = \"tenant_1\"\n}",
 		"image_advisories":            "data \"kurra_image_advisories\" \"x\" {\n  tenant_id = \"tenant_1\"\n  name = \"n\"\n  digest = \"sha256:x\"\n}",
 		"oci_build_info":              "data \"kurra_oci_build_info\" \"x\" {\n  tenant_id = \"tenant_1\"\n  name = \"n\"\n  digest = \"sha256:x\"\n}",
+		"registry_hostname_challenge": `data "kurra_registry_hostname_challenge" "x" { tenant_id = "tenant_1" }`,
 		"signing_keys":                `data "kurra_signing_keys" "x" { tenant_id = "tenant_1" }`,
 	}
 	for name, hcl := range sources {
